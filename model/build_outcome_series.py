@@ -105,6 +105,20 @@ INTERVENTIONS = {
     },
 }
 
+INTERVENTIONS["utilities"] = {
+    "dimension": "cohort_department",
+    "cohort": "Field services",
+    "kind": "roster",
+    "short_rest_factor": 0.3,
+    "late_finish_factor": 0.9,
+    "mechanism": (
+        "From the intervention period Field services' short rests between shifts fall by 70 "
+        "percent: a rest rule that gives anyone called out after midnight on standby a later "
+        "start next day. The absence that follows is whatever the data-generating process "
+        "produces from those inputs. No outcome is written in by hand."
+    ),
+}
+
 # Winter multiplier on absence, by calendar month. Infection-driven, so it moves
 # absence without moving any feature the model sees, which is exactly why a
 # before-and-after on the targeted cohort alone cannot be trusted.

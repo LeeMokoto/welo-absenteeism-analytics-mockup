@@ -33,6 +33,16 @@ export default async function Overview() {
       </header>
 
       <div className="section grid grid-2">
+        {m.fieldOperations ? (
+          <ModuleCard
+            href="/field"
+            tag="Field operations"
+            title="Crew and standby cover"
+            body="Where crews and the standby roster will be short of qualified cover in the next two weeks, what that costs in overtime, and the health causes behind it."
+            stats={[]}
+          />
+        ) : null}
+
         {m.absence ? (
           <ModuleCard
             href="/absence"

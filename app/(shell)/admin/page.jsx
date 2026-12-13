@@ -20,6 +20,7 @@ export default async function AdminPage() {
   const manifest = await getTenantManifest();
   const t = manifest.tenant;
   const modules = [
+    ["Field operations", manifest.modules.fieldOperations, "WELO_MODULE_FIELD_OPERATIONS"],
     ["Absence analytics", manifest.modules.absence, "WELO_MODULE_ABSENCE"],
     ["Sick leave", manifest.modules.sickLeave, "WELO_MODULE_SICK_LEAVE"],
     ["Control centre", manifest.modules.controlCentre, "WELO_MODULE_CONTROL_CENTRE"],

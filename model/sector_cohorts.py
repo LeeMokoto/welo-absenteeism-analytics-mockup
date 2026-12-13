@@ -98,6 +98,42 @@ SECTOR_PROFILES = {
              "short_rest_base": -0.8, "late_share_mean": -0.33, "split_rate": -1.0, "short_notice_rate": -1.0},
         ],
     )},
+    # An electricity distributor's field and substation workforce. Older, more
+    # male and longer-tenured than the other sectors; long drives between
+    # depots and sites; an after-hours standby roster whose call-outs break
+    # sleep and leave short rests before the next day's work, and faults that
+    # change the plan at short notice. Directional only, like hospitality:
+    # see the module docstring.
+    "utilities": {**_BASE, **dict(
+        label="utilities_sa", emp_base=500_000,
+        age_mean=41.0, age_std=9.5, gender_m=0.84,
+        smoking_p=[0.44, 0.22, 0.12, 0.22],
+        alcohol_p=[0.30, 0.42, 0.21, 0.07],
+        activity_mean=2.2, workload_mean=215.0, workload_std=45.0,
+        sleep_mean=6.4, overtime_scale=12.0, consec_lambda=7,
+        bmi_mean=28.0, distance_scale=12.0, tenure_shape=2.8, tenure_scale=4.0,
+        # Standby call-outs at night, then a normal day: short rests and
+        # changes at short notice when faults come in.
+        short_rest_base=1.2, late_share_mean=0.22, split_rate=0.2, short_notice_rate=1.5,
+        # Where each person works. Field services carries the standby roster
+        # and the faults; line maintenance and substations work planned jobs
+        # with storm call-outs; network control runs round the clock in a
+        # control room; metering and support keep office hours.
+        departments=[
+            {"label": "Field services", "share": 0.34, "workload": 15.0, "sleep": -0.4, "overtime": 1.35, "consec": 1,
+             "short_rest_base": 0.6, "late_share_mean": 0.08, "split_rate": 0.0, "short_notice_rate": 0.6},
+            {"label": "Line maintenance", "share": 0.22, "workload": 20.0, "sleep": -0.1, "overtime": 1.1, "consec": 0,
+             "short_rest_base": 0.1, "late_share_mean": -0.05, "split_rate": -0.1, "short_notice_rate": 0.2},
+            {"label": "Substations and protection", "share": 0.16, "workload": 5.0, "sleep": -0.2, "overtime": 1.1, "consec": 0,
+             "short_rest_base": 0.2, "late_share_mean": 0.0, "split_rate": -0.1, "short_notice_rate": 0.3},
+            {"label": "Network control", "share": 0.08, "workload": 0.0, "sleep": -0.3, "overtime": 0.9, "consec": 1,
+             "short_rest_base": 0.3, "late_share_mean": 0.15, "split_rate": -0.2, "short_notice_rate": -0.3},
+            {"label": "Metering and customer", "share": 0.12, "workload": -5.0, "sleep": 0.1, "overtime": 0.8, "consec": 0,
+             "short_rest_base": -0.5, "late_share_mean": -0.12, "split_rate": -0.2, "short_notice_rate": -0.5},
+            {"label": "Support and admin", "share": 0.08, "workload": -30.0, "sleep": 0.3, "overtime": 0.6, "consec": -2,
+             "short_rest_base": -0.9, "late_share_mean": -0.2, "split_rate": -0.2, "short_notice_rate": -1.2},
+        ],
+    )},
 }
 
 
