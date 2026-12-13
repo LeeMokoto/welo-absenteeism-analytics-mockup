@@ -1,4 +1,4 @@
-"""Build sector dashboard feeds (manufacturing, logistics, hospitality).
+"""Build sector dashboard feeds (manufacturing, logistics, hospitality, utilities).
 
 Generates a sector-calibrated synthetic cohort, scores it with the SAME
 persisted model as the base cohort (one model, different populations), then runs the
@@ -46,6 +46,20 @@ SECTOR_ECONOMICS = {
         "cover_share_by_department": {
             "Kitchen": 0.95, "Front of house": 0.85, "Housekeeping": 0.80,
             "Front office": 0.90, "Maintenance": 0.40, "Support and admin": 0.30,
+        },
+    },
+    # An electricity distributor's field workforce. A technical day rate above
+    # heavy industry's, and cover bought on overtime at time and a half. A
+    # field crew or standby slot left empty leaves faults waiting, so nearly
+    # every absence there is covered; metering and office work can wait a day.
+    # Directional, like hospitality's.
+    "utilities": {
+        "day_rate_rand": 1450.0,
+        "cover_premium_rand": 720.0,
+        "cover_share_by_cohort": {"High-intensity ops": 0.95, "Standard ops": 0.80, "Light duty": 0.35},
+        "cover_share_by_department": {
+            "Field services": 0.95, "Line maintenance": 0.75, "Substations and protection": 0.85,
+            "Network control": 1.0, "Metering and customer": 0.40, "Support and admin": 0.25,
         },
     },
 }
@@ -237,6 +251,9 @@ def build_sector(sector: str) -> dict:
 
 
 if __name__ == "__main__":
-    for s in ["manufacturing", "logistics", "hospitality"]:
+    # python build_sector_feeds.py            every sector
+    # python build_sector_feeds.py utilities  one sector
+    sectors = sys.argv[1:] or ["manufacturing", "logistics", "hospitality", "utilities"]
+    for s in sectors:
         build_sector(s)
     print("\ndone.")

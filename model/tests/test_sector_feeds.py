@@ -238,3 +238,20 @@ def test_a_pattern_of_the_wrong_length_is_refused():
     broken = {**SECTOR_DEMAND["hospitality"], "absence_multiplier": {**SECTOR_DEMAND["hospitality"]["absence_multiplier"], "week": [1.0] * 6}}
     with pytest.raises(ValueError, match="week"):
         demand.build({"cohorts": {"cohort_department": [{"label": "A", "count": 10, "absent_days_per_head_annual": 5}]}}, broken)
+
+
+# 4. The utilities cohort ------------------------------------------------------
+# An electricity distributor's field workforce, for a pinned deployment only.
+
+def test_utilities_rows_are_tagged_and_ids_do_not_collide(manufacturing):
+    utilities = sector_cohorts.generate_cohort("utilities", n_rows=6000, random_seed=7)
+    assert set(utilities["source_dataset"]) == {"synthetic_utilities_sa"}
+    assert not set(utilities["employee_id"]) & set(manufacturing["employee_id"])
+    assert "Field services" in set(utilities["department"])
+
+
+def test_utilities_feed_is_priced_at_its_own_rate():
+    feed = _feed("utilities")
+    h = feed["headline"]
+    assert h["absence_cost_exposure_rand"] == pytest.approx(round(h["predicted_absent_days_annual"] * 1450.0, 0))
+    assert feed["synthetic"] is True
