@@ -202,8 +202,18 @@ GLOBAL_IMPORTANCE = pd.DataFrame(_base["global_feature_importance"])
 METRICS = json.load(open(f"{ROOT}/reports/model_metrics.json"))
 
 
+# Rows in a sector's synthetic cohort, which is its covered lives on screen.
+# Utilities matches the field operations module's modelled field and substation
+# workforce (the sum of REGIONS[].workforce in modules/field-operations/model.js,
+# 8,630), so the two modules a distributor sees do not disagree on headcount.
+# A test holds the two together.
+SECTOR_ROWS = {"utilities": 8630}
+DEFAULT_ROWS = 6000
+
+
 def build_sector(sector: str) -> dict:
-    cohort = sector_cohorts.generate_cohort(sector, n_rows=6000, random_seed=7)
+    cohort = sector_cohorts.generate_cohort(
+        sector, n_rows=SECTOR_ROWS.get(sector, DEFAULT_ROWS), random_seed=7)
     bundle = build_features(cohort, THRESHOLDS)
     pred = score(bundle, models_dir=MODELS_DIR)
 

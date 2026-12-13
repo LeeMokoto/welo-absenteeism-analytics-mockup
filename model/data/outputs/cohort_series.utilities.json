@@ -36,7 +36,7 @@
       "cohorts": {
         "High-intensity ops": {
           "label": "High-intensity ops",
-          "count": 2071,
+          "count": 3063,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -44,104 +44,104 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 2071,
-              "absent_days_per_head_annual": 31.3,
-              "absent_days_total": 5406.9,
-              "mean_fatigue": 64.2
+              "count": 3063,
+              "absent_days_per_head_annual": 31.4,
+              "absent_days_total": 8003.1,
+              "mean_fatigue": 65.0
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 2071,
-              "absent_days_per_head_annual": 31.4,
-              "absent_days_total": 5416.0,
-              "mean_fatigue": 64.0
+              "count": 3063,
+              "absent_days_per_head_annual": 33.3,
+              "absent_days_total": 8512.0,
+              "mean_fatigue": 65.0
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 2071,
-              "absent_days_per_head_annual": 30.7,
-              "absent_days_total": 5290.6,
-              "mean_fatigue": 63.8
+              "count": 3063,
+              "absent_days_per_head_annual": 31.8,
+              "absent_days_total": 8122.4,
+              "mean_fatigue": 64.8
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 2071,
-              "absent_days_per_head_annual": 32.3,
-              "absent_days_total": 5568.3,
-              "mean_fatigue": 64.1
+              "count": 3063,
+              "absent_days_per_head_annual": 31.5,
+              "absent_days_total": 8032.3,
+              "mean_fatigue": 65.0
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 2071,
-              "absent_days_per_head_annual": 32.0,
-              "absent_days_total": 5523.9,
-              "mean_fatigue": 64.2
+              "count": 3063,
+              "absent_days_per_head_annual": 32.1,
+              "absent_days_total": 8182.8,
+              "mean_fatigue": 64.9
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 2071,
-              "absent_days_per_head_annual": 28.9,
-              "absent_days_total": 4994.1,
-              "mean_fatigue": 62.0
+              "count": 3063,
+              "absent_days_per_head_annual": 29.5,
+              "absent_days_total": 7539.8,
+              "mean_fatigue": 62.7
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 2071,
-              "absent_days_per_head_annual": 32.2,
-              "absent_days_total": 5558.7,
-              "mean_fatigue": 62.2
+              "count": 3063,
+              "absent_days_per_head_annual": 31.4,
+              "absent_days_total": 8020.4,
+              "mean_fatigue": 62.7
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 2071,
-              "absent_days_per_head_annual": 35.6,
-              "absent_days_total": 6144.0,
-              "mean_fatigue": 61.8
+              "count": 3063,
+              "absent_days_per_head_annual": 36.8,
+              "absent_days_total": 9398.6,
+              "mean_fatigue": 62.5
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 2071,
-              "absent_days_per_head_annual": 37.0,
-              "absent_days_total": 6391.9,
-              "mean_fatigue": 61.8
+              "count": 3063,
+              "absent_days_per_head_annual": 38.0,
+              "absent_days_total": 9692.9,
+              "mean_fatigue": 62.9
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 2071,
-              "absent_days_per_head_annual": 34.7,
-              "absent_days_total": 5997.1,
-              "mean_fatigue": 62.0
+              "count": 3063,
+              "absent_days_per_head_annual": 34.3,
+              "absent_days_total": 8762.2,
+              "mean_fatigue": 62.9
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 2071,
-              "absent_days_per_head_annual": 30.6,
-              "absent_days_total": 5283.3,
-              "mean_fatigue": 62.0
+              "count": 3063,
+              "absent_days_per_head_annual": 30.5,
+              "absent_days_total": 7791.2,
+              "mean_fatigue": 62.8
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 2071,
-              "absent_days_per_head_annual": 29.2,
-              "absent_days_total": 5034.0,
-              "mean_fatigue": 62.5
+              "count": 3063,
+              "absent_days_per_head_annual": 28.9,
+              "absent_days_total": 7385.5,
+              "mean_fatigue": 62.7
             }
           ]
         },
         "Standard ops": {
           "label": "Standard ops",
-          "count": 1293,
+          "count": 1920,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -149,104 +149,104 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 1293,
-              "absent_days_per_head_annual": 17.1,
-              "absent_days_total": 1839.3,
-              "mean_fatigue": 53.9
+              "count": 1920,
+              "absent_days_per_head_annual": 16.8,
+              "absent_days_total": 2693.0,
+              "mean_fatigue": 53.4
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 1293,
-              "absent_days_per_head_annual": 17.2,
-              "absent_days_total": 1853.5,
-              "mean_fatigue": 53.7
+              "count": 1920,
+              "absent_days_per_head_annual": 17.3,
+              "absent_days_total": 2770.7,
+              "mean_fatigue": 53.4
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 1293,
-              "absent_days_per_head_annual": 16.8,
-              "absent_days_total": 1811.2,
-              "mean_fatigue": 53.8
+              "count": 1920,
+              "absent_days_per_head_annual": 17.1,
+              "absent_days_total": 2734.2,
+              "mean_fatigue": 53.3
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 1293,
-              "absent_days_per_head_annual": 16.7,
-              "absent_days_total": 1801.9,
-              "mean_fatigue": 53.6
+              "count": 1920,
+              "absent_days_per_head_annual": 18.4,
+              "absent_days_total": 2944.9,
+              "mean_fatigue": 53.1
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 1293,
-              "absent_days_per_head_annual": 16.7,
-              "absent_days_total": 1804.1,
-              "mean_fatigue": 53.6
+              "count": 1920,
+              "absent_days_per_head_annual": 17.2,
+              "absent_days_total": 2758.4,
+              "mean_fatigue": 53.1
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 1293,
-              "absent_days_per_head_annual": 16.8,
-              "absent_days_total": 1808.5,
-              "mean_fatigue": 52.5
+              "count": 1920,
+              "absent_days_per_head_annual": 17.3,
+              "absent_days_total": 2775.0,
+              "mean_fatigue": 52.1
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 1293,
-              "absent_days_per_head_annual": 17.0,
-              "absent_days_total": 1836.2,
-              "mean_fatigue": 52.0
+              "count": 1920,
+              "absent_days_per_head_annual": 16.8,
+              "absent_days_total": 2683.6,
+              "mean_fatigue": 51.8
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 1293,
-              "absent_days_per_head_annual": 19.1,
-              "absent_days_total": 2054.5,
-              "mean_fatigue": 52.3
+              "count": 1920,
+              "absent_days_per_head_annual": 21.0,
+              "absent_days_total": 3365.0,
+              "mean_fatigue": 52.1
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 1293,
-              "absent_days_per_head_annual": 21.2,
-              "absent_days_total": 2281.9,
-              "mean_fatigue": 52.4
+              "count": 1920,
+              "absent_days_per_head_annual": 20.9,
+              "absent_days_total": 3346.6,
+              "mean_fatigue": 52.0
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 1293,
-              "absent_days_per_head_annual": 19.7,
-              "absent_days_total": 2127.1,
-              "mean_fatigue": 52.6
+              "count": 1920,
+              "absent_days_per_head_annual": 20.5,
+              "absent_days_total": 3277.4,
+              "mean_fatigue": 52.2
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 1293,
-              "absent_days_per_head_annual": 17.3,
-              "absent_days_total": 1861.7,
-              "mean_fatigue": 52.5
+              "count": 1920,
+              "absent_days_per_head_annual": 17.6,
+              "absent_days_total": 2823.0,
+              "mean_fatigue": 51.9
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 1293,
-              "absent_days_per_head_annual": 15.6,
-              "absent_days_total": 1682.7,
-              "mean_fatigue": 52.5
+              "count": 1920,
+              "absent_days_per_head_annual": 15.9,
+              "absent_days_total": 2541.4,
+              "mean_fatigue": 52.1
             }
           ]
         },
         "Light duty": {
           "label": "Light duty",
-          "count": 2436,
+          "count": 3647,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -254,98 +254,98 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 2436,
-              "absent_days_per_head_annual": 10.4,
-              "absent_days_total": 2110.9,
-              "mean_fatigue": 44.0
+              "count": 3647,
+              "absent_days_per_head_annual": 10.3,
+              "absent_days_total": 3133.6,
+              "mean_fatigue": 43.9
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 2436,
-              "absent_days_per_head_annual": 10.2,
-              "absent_days_total": 2071.9,
-              "mean_fatigue": 44.1
+              "count": 3647,
+              "absent_days_per_head_annual": 10.1,
+              "absent_days_total": 3073.7,
+              "mean_fatigue": 43.8
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 2436,
-              "absent_days_per_head_annual": 10.1,
-              "absent_days_total": 2058.1,
-              "mean_fatigue": 43.9
+              "count": 3647,
+              "absent_days_per_head_annual": 10.4,
+              "absent_days_total": 3163.4,
+              "mean_fatigue": 43.8
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 2436,
-              "absent_days_per_head_annual": 9.9,
-              "absent_days_total": 2016.3,
-              "mean_fatigue": 44.0
+              "count": 3647,
+              "absent_days_per_head_annual": 10.6,
+              "absent_days_total": 3215.1,
+              "mean_fatigue": 43.8
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 2436,
-              "absent_days_per_head_annual": 10.5,
-              "absent_days_total": 2122.5,
-              "mean_fatigue": 43.9
+              "count": 3647,
+              "absent_days_per_head_annual": 10.1,
+              "absent_days_total": 3071.6,
+              "mean_fatigue": 43.7
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 2436,
-              "absent_days_per_head_annual": 9.5,
-              "absent_days_total": 1919.3,
-              "mean_fatigue": 43.1
+              "count": 3647,
+              "absent_days_per_head_annual": 10.1,
+              "absent_days_total": 3072.9,
+              "mean_fatigue": 43.3
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 2436,
-              "absent_days_per_head_annual": 10.9,
-              "absent_days_total": 2215.3,
-              "mean_fatigue": 43.2
+              "count": 3647,
+              "absent_days_per_head_annual": 10.7,
+              "absent_days_total": 3245.5,
+              "mean_fatigue": 43.0
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 2436,
-              "absent_days_per_head_annual": 11.6,
-              "absent_days_total": 2345.4,
+              "count": 3647,
+              "absent_days_per_head_annual": 12.0,
+              "absent_days_total": 3633.8,
               "mean_fatigue": 43.1
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 2436,
-              "absent_days_per_head_annual": 12.6,
-              "absent_days_total": 2561.8,
-              "mean_fatigue": 43.1
+              "count": 3647,
+              "absent_days_per_head_annual": 13.0,
+              "absent_days_total": 3940.7,
+              "mean_fatigue": 43.0
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 2436,
+              "count": 3647,
               "absent_days_per_head_annual": 11.6,
-              "absent_days_total": 2353.0,
-              "mean_fatigue": 43.2
+              "absent_days_total": 3538.3,
+              "mean_fatigue": 43.3
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 2436,
+              "count": 3647,
               "absent_days_per_head_annual": 10.1,
-              "absent_days_total": 2049.5,
-              "mean_fatigue": 43.0
+              "absent_days_total": 3059.6,
+              "mean_fatigue": 43.2
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 2436,
-              "absent_days_per_head_annual": 9.6,
-              "absent_days_total": 1941.7,
-              "mean_fatigue": 43.3
+              "count": 3647,
+              "absent_days_per_head_annual": 9.7,
+              "absent_days_total": 2944.9,
+              "mean_fatigue": 43.0
             }
           ]
         }
@@ -358,7 +358,7 @@
       "cohorts": {
         "Critical": {
           "label": "Critical",
-          "count": 857,
+          "count": 1281,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -366,104 +366,104 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 857,
-              "absent_days_per_head_annual": 45.6,
-              "absent_days_total": 3253.9,
-              "mean_fatigue": 74.6
+              "count": 1281,
+              "absent_days_per_head_annual": 44.6,
+              "absent_days_total": 4764.8,
+              "mean_fatigue": 74.7
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 857,
-              "absent_days_per_head_annual": 46.1,
-              "absent_days_total": 3292.4,
-              "mean_fatigue": 74.3
+              "count": 1281,
+              "absent_days_per_head_annual": 47.6,
+              "absent_days_total": 5077.7,
+              "mean_fatigue": 74.9
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 857,
-              "absent_days_per_head_annual": 44.5,
-              "absent_days_total": 3178.7,
-              "mean_fatigue": 74.2
+              "count": 1281,
+              "absent_days_per_head_annual": 46.3,
+              "absent_days_total": 4945.7,
+              "mean_fatigue": 74.7
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 857,
-              "absent_days_per_head_annual": 48.4,
-              "absent_days_total": 3453.6,
-              "mean_fatigue": 74.4
+              "count": 1281,
+              "absent_days_per_head_annual": 46.3,
+              "absent_days_total": 4938.8,
+              "mean_fatigue": 74.9
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 857,
-              "absent_days_per_head_annual": 47.9,
-              "absent_days_total": 3419.0,
+              "count": 1281,
+              "absent_days_per_head_annual": 46.3,
+              "absent_days_total": 4937.9,
               "mean_fatigue": 74.7
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 857,
-              "absent_days_per_head_annual": 42.1,
-              "absent_days_total": 3003.7,
-              "mean_fatigue": 71.1
+              "count": 1281,
+              "absent_days_per_head_annual": 42.5,
+              "absent_days_total": 4539.4,
+              "mean_fatigue": 71.7
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 857,
-              "absent_days_per_head_annual": 46.1,
-              "absent_days_total": 3293.3,
-              "mean_fatigue": 71.3
+              "count": 1281,
+              "absent_days_per_head_annual": 45.1,
+              "absent_days_total": 4818.8,
+              "mean_fatigue": 71.7
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 857,
-              "absent_days_per_head_annual": 52.6,
-              "absent_days_total": 3756.3,
-              "mean_fatigue": 71.1
+              "count": 1281,
+              "absent_days_per_head_annual": 54.7,
+              "absent_days_total": 5839.3,
+              "mean_fatigue": 71.5
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 857,
-              "absent_days_per_head_annual": 54.1,
-              "absent_days_total": 3865.9,
-              "mean_fatigue": 71.0
+              "count": 1281,
+              "absent_days_per_head_annual": 55.3,
+              "absent_days_total": 5901.3,
+              "mean_fatigue": 71.8
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 857,
-              "absent_days_per_head_annual": 50.5,
-              "absent_days_total": 3607.5,
-              "mean_fatigue": 71.6
+              "count": 1281,
+              "absent_days_per_head_annual": 49.2,
+              "absent_days_total": 5248.9,
+              "mean_fatigue": 72.2
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 857,
-              "absent_days_per_head_annual": 46.5,
-              "absent_days_total": 3321.2,
-              "mean_fatigue": 71.1
+              "count": 1281,
+              "absent_days_per_head_annual": 44.5,
+              "absent_days_total": 4748.2,
+              "mean_fatigue": 71.7
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 857,
-              "absent_days_per_head_annual": 44.8,
-              "absent_days_total": 3199.4,
+              "count": 1281,
+              "absent_days_per_head_annual": 41.6,
+              "absent_days_total": 4443.8,
               "mean_fatigue": 71.8
             }
           ]
         },
         "High": {
           "label": "High",
-          "count": 2390,
+          "count": 3543,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -471,104 +471,104 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 2390,
-              "absent_days_per_head_annual": 20.9,
-              "absent_days_total": 4170.5,
+              "count": 3543,
+              "absent_days_per_head_annual": 21.4,
+              "absent_days_total": 6329.9,
               "mean_fatigue": 58.4
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 2390,
-              "absent_days_per_head_annual": 21.0,
-              "absent_days_total": 4173.6,
-              "mean_fatigue": 58.3
+              "count": 3543,
+              "absent_days_per_head_annual": 22.3,
+              "absent_days_total": 6570.5,
+              "mean_fatigue": 58.5
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 2390,
-              "absent_days_per_head_annual": 21.0,
-              "absent_days_total": 4187.9,
-              "mean_fatigue": 58.0
+              "count": 3543,
+              "absent_days_per_head_annual": 21.3,
+              "absent_days_total": 6296.2,
+              "mean_fatigue": 58.3
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 2390,
-              "absent_days_per_head_annual": 20.9,
-              "absent_days_total": 4158.9,
-              "mean_fatigue": 58.2
+              "count": 3543,
+              "absent_days_per_head_annual": 21.7,
+              "absent_days_total": 6398.9,
+              "mean_fatigue": 58.3
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 2390,
-              "absent_days_per_head_annual": 21.1,
-              "absent_days_total": 4193.9,
-              "mean_fatigue": 58.2
+              "count": 3543,
+              "absent_days_per_head_annual": 21.5,
+              "absent_days_total": 6338.3,
+              "mean_fatigue": 58.3
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 2390,
-              "absent_days_per_head_annual": 19.7,
-              "absent_days_total": 3929.5,
+              "count": 3543,
+              "absent_days_per_head_annual": 20.6,
+              "absent_days_total": 6094.0,
               "mean_fatigue": 56.8
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 2390,
-              "absent_days_per_head_annual": 21.8,
-              "absent_days_total": 4334.8,
+              "count": 3543,
+              "absent_days_per_head_annual": 21.2,
+              "absent_days_total": 6263.6,
               "mean_fatigue": 56.6
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 2390,
-              "absent_days_per_head_annual": 23.5,
-              "absent_days_total": 4678.2,
-              "mean_fatigue": 56.8
+              "count": 3543,
+              "absent_days_per_head_annual": 24.6,
+              "absent_days_total": 7252.8,
+              "mean_fatigue": 56.7
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 2390,
-              "absent_days_per_head_annual": 25.0,
-              "absent_days_total": 4978.8,
-              "mean_fatigue": 56.5
+              "count": 3543,
+              "absent_days_per_head_annual": 25.6,
+              "absent_days_total": 7552.3,
+              "mean_fatigue": 56.8
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 2390,
-              "absent_days_per_head_annual": 23.7,
-              "absent_days_total": 4726.3,
-              "mean_fatigue": 56.5
+              "count": 3543,
+              "absent_days_per_head_annual": 24.5,
+              "absent_days_total": 7230.5,
+              "mean_fatigue": 56.8
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 2390,
-              "absent_days_per_head_annual": 20.0,
-              "absent_days_total": 3973.4,
+              "count": 3543,
+              "absent_days_per_head_annual": 20.9,
+              "absent_days_total": 6165.5,
               "mean_fatigue": 56.7
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 2390,
-              "absent_days_per_head_annual": 18.4,
-              "absent_days_total": 3674.0,
-              "mean_fatigue": 56.8
+              "count": 3543,
+              "absent_days_per_head_annual": 19.7,
+              "absent_days_total": 5810.1,
+              "mean_fatigue": 56.7
             }
           ]
         },
         "Moderate": {
           "label": "Moderate",
-          "count": 2186,
+          "count": 3320,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -576,104 +576,104 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 2186,
-              "absent_days_per_head_annual": 9.8,
-              "absent_days_total": 1793.2,
-              "mean_fatigue": 43.5
+              "count": 3320,
+              "absent_days_per_head_annual": 9.4,
+              "absent_days_total": 2593.9,
+              "mean_fatigue": 43.4
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 2186,
-              "absent_days_per_head_annual": 9.7,
-              "absent_days_total": 1760.7,
-              "mean_fatigue": 43.5
+              "count": 3320,
+              "absent_days_per_head_annual": 9.3,
+              "absent_days_total": 2570.9,
+              "mean_fatigue": 43.2
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 2186,
-              "absent_days_per_head_annual": 9.2,
-              "absent_days_total": 1672.1,
-              "mean_fatigue": 43.6
+              "count": 3320,
+              "absent_days_per_head_annual": 9.5,
+              "absent_days_total": 2638.5,
+              "mean_fatigue": 43.2
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 2186,
-              "absent_days_per_head_annual": 9.0,
-              "absent_days_total": 1641.3,
-              "mean_fatigue": 43.4
+              "count": 3320,
+              "absent_days_per_head_annual": 9.7,
+              "absent_days_total": 2696.1,
+              "mean_fatigue": 43.2
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 2186,
+              "count": 3320,
               "absent_days_per_head_annual": 9.4,
-              "absent_days_total": 1721.0,
-              "mean_fatigue": 43.5
+              "absent_days_total": 2593.7,
+              "mean_fatigue": 43.1
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 2186,
-              "absent_days_per_head_annual": 9.2,
-              "absent_days_total": 1671.9,
+              "count": 3320,
+              "absent_days_per_head_annual": 9.4,
+              "absent_days_total": 2611.7,
               "mean_fatigue": 42.8
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 2186,
-              "absent_days_per_head_annual": 10.2,
-              "absent_days_total": 1856.6,
-              "mean_fatigue": 42.8
+              "count": 3320,
+              "absent_days_per_head_annual": 9.8,
+              "absent_days_total": 2700.6,
+              "mean_fatigue": 42.6
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 2186,
-              "absent_days_per_head_annual": 10.8,
-              "absent_days_total": 1960.0,
-              "mean_fatigue": 42.7
+              "count": 3320,
+              "absent_days_per_head_annual": 11.3,
+              "absent_days_total": 3128.6,
+              "mean_fatigue": 42.5
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 2186,
-              "absent_days_per_head_annual": 12.2,
-              "absent_days_total": 2217.1,
-              "mean_fatigue": 42.8
+              "count": 3320,
+              "absent_days_per_head_annual": 12.1,
+              "absent_days_total": 3337.8,
+              "mean_fatigue": 42.5
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 2186,
-              "absent_days_per_head_annual": 11.0,
-              "absent_days_total": 1999.0,
-              "mean_fatigue": 43.1
+              "count": 3320,
+              "absent_days_per_head_annual": 10.6,
+              "absent_days_total": 2939.9,
+              "mean_fatigue": 42.9
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 2186,
-              "absent_days_per_head_annual": 9.7,
-              "absent_days_total": 1775.4,
-              "mean_fatigue": 42.8
+              "count": 3320,
+              "absent_days_per_head_annual": 9.4,
+              "absent_days_total": 2604.2,
+              "mean_fatigue": 42.7
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 2186,
-              "absent_days_per_head_annual": 9.1,
-              "absent_days_total": 1654.6,
-              "mean_fatigue": 43.1
+              "count": 3320,
+              "absent_days_per_head_annual": 9.0,
+              "absent_days_total": 2487.7,
+              "mean_fatigue": 42.7
             }
           ]
         },
         "Low": {
           "label": "Low",
-          "count": 367,
+          "count": 486,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -681,98 +681,98 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 367,
-              "absent_days_per_head_annual": 4.6,
-              "absent_days_total": 139.5,
-              "mean_fatigue": 30.5
+              "count": 486,
+              "absent_days_per_head_annual": 3.5,
+              "absent_days_total": 141.2,
+              "mean_fatigue": 30.9
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 367,
-              "absent_days_per_head_annual": 3.8,
-              "absent_days_total": 114.9,
+              "count": 486,
+              "absent_days_per_head_annual": 3.4,
+              "absent_days_total": 137.3,
               "mean_fatigue": 30.4
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 367,
-              "absent_days_per_head_annual": 4.0,
-              "absent_days_total": 121.2,
-              "mean_fatigue": 30.3
+              "count": 486,
+              "absent_days_per_head_annual": 3.4,
+              "absent_days_total": 139.6,
+              "mean_fatigue": 30.4
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 367,
-              "absent_days_per_head_annual": 4.3,
-              "absent_days_total": 132.7,
-              "mean_fatigue": 30.9
+              "count": 486,
+              "absent_days_per_head_annual": 3.9,
+              "absent_days_total": 158.5,
+              "mean_fatigue": 31.1
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 367,
-              "absent_days_per_head_annual": 3.8,
-              "absent_days_total": 116.6,
-              "mean_fatigue": 30.2
+              "count": 486,
+              "absent_days_per_head_annual": 3.5,
+              "absent_days_total": 142.8,
+              "mean_fatigue": 30.8
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 367,
-              "absent_days_per_head_annual": 3.8,
-              "absent_days_total": 116.7,
-              "mean_fatigue": 30.1
+              "count": 486,
+              "absent_days_per_head_annual": 3.5,
+              "absent_days_total": 142.7,
+              "mean_fatigue": 30.4
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 367,
+              "count": 486,
               "absent_days_per_head_annual": 4.1,
-              "absent_days_total": 125.4,
-              "mean_fatigue": 30.7
+              "absent_days_total": 166.4,
+              "mean_fatigue": 30.2
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 367,
-              "absent_days_per_head_annual": 4.9,
-              "absent_days_total": 149.4,
-              "mean_fatigue": 29.0
+              "count": 486,
+              "absent_days_per_head_annual": 4.4,
+              "absent_days_total": 176.7,
+              "mean_fatigue": 31.2
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 367,
-              "absent_days_per_head_annual": 5.7,
-              "absent_days_total": 173.8,
-              "mean_fatigue": 30.4
+              "count": 486,
+              "absent_days_per_head_annual": 4.7,
+              "absent_days_total": 188.7,
+              "mean_fatigue": 30.8
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 367,
-              "absent_days_per_head_annual": 4.7,
-              "absent_days_total": 144.5,
-              "mean_fatigue": 29.9
+              "count": 486,
+              "absent_days_per_head_annual": 3.9,
+              "absent_days_total": 158.7,
+              "mean_fatigue": 30.6
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 367,
-              "absent_days_per_head_annual": 4.1,
-              "absent_days_total": 124.6,
-              "mean_fatigue": 29.9
+              "count": 486,
+              "absent_days_per_head_annual": 3.9,
+              "absent_days_total": 156.0,
+              "mean_fatigue": 30.5
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 367,
-              "absent_days_per_head_annual": 4.3,
+              "count": 486,
+              "absent_days_per_head_annual": 3.2,
               "absent_days_total": 130.3,
-              "mean_fatigue": 30.5
+              "mean_fatigue": 30.0
             }
           ]
         }
@@ -785,7 +785,7 @@
       "cohorts": {
         "Under 30": {
           "label": "Under 30",
-          "count": 651,
+          "count": 971,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -793,104 +793,104 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 651,
-              "absent_days_per_head_annual": 12.6,
-              "absent_days_total": 685.2,
-              "mean_fatigue": 53.5
+              "count": 971,
+              "absent_days_per_head_annual": 10.8,
+              "absent_days_total": 876.8,
+              "mean_fatigue": 53.2
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 651,
-              "absent_days_per_head_annual": 11.8,
-              "absent_days_total": 641.2,
-              "mean_fatigue": 53.4
+              "count": 971,
+              "absent_days_per_head_annual": 10.4,
+              "absent_days_total": 840.6,
+              "mean_fatigue": 52.7
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 651,
-              "absent_days_per_head_annual": 11.1,
-              "absent_days_total": 602.8,
-              "mean_fatigue": 53.3
+              "count": 971,
+              "absent_days_per_head_annual": 10.9,
+              "absent_days_total": 879.2,
+              "mean_fatigue": 53.4
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 651,
-              "absent_days_per_head_annual": 11.0,
-              "absent_days_total": 598.7,
-              "mean_fatigue": 53.6
+              "count": 971,
+              "absent_days_per_head_annual": 10.5,
+              "absent_days_total": 848.2,
+              "mean_fatigue": 52.9
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 651,
-              "absent_days_per_head_annual": 12.3,
-              "absent_days_total": 667.6,
-              "mean_fatigue": 53.7
+              "count": 971,
+              "absent_days_per_head_annual": 11.2,
+              "absent_days_total": 904.5,
+              "mean_fatigue": 53.1
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 651,
-              "absent_days_per_head_annual": 9.9,
-              "absent_days_total": 537.2,
-              "mean_fatigue": 52.3
+              "count": 971,
+              "absent_days_per_head_annual": 10.0,
+              "absent_days_total": 805.6,
+              "mean_fatigue": 51.6
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 651,
-              "absent_days_per_head_annual": 11.3,
-              "absent_days_total": 613.0,
-              "mean_fatigue": 52.1
+              "count": 971,
+              "absent_days_per_head_annual": 10.8,
+              "absent_days_total": 871.1,
+              "mean_fatigue": 51.6
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 651,
-              "absent_days_per_head_annual": 12.8,
-              "absent_days_total": 696.2,
-              "mean_fatigue": 51.8
+              "count": 971,
+              "absent_days_per_head_annual": 12.6,
+              "absent_days_total": 1021.1,
+              "mean_fatigue": 51.7
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 651,
-              "absent_days_per_head_annual": 13.7,
-              "absent_days_total": 744.7,
-              "mean_fatigue": 52.0
+              "count": 971,
+              "absent_days_per_head_annual": 13.1,
+              "absent_days_total": 1059.2,
+              "mean_fatigue": 51.3
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 651,
-              "absent_days_per_head_annual": 13.3,
-              "absent_days_total": 720.2,
-              "mean_fatigue": 52.2
+              "count": 971,
+              "absent_days_per_head_annual": 11.7,
+              "absent_days_total": 950.5,
+              "mean_fatigue": 51.6
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 651,
-              "absent_days_per_head_annual": 11.8,
-              "absent_days_total": 640.9,
-              "mean_fatigue": 51.8
+              "count": 971,
+              "absent_days_per_head_annual": 10.4,
+              "absent_days_total": 844.0,
+              "mean_fatigue": 51.9
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 651,
-              "absent_days_per_head_annual": 10.4,
-              "absent_days_total": 565.9,
-              "mean_fatigue": 51.9
+              "count": 971,
+              "absent_days_per_head_annual": 9.0,
+              "absent_days_total": 725.2,
+              "mean_fatigue": 51.5
             }
           ]
         },
         "30-39": {
           "label": "30-39",
-          "count": 1928,
+          "count": 2857,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -898,104 +898,104 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 1928,
-              "absent_days_per_head_annual": 15.8,
-              "absent_days_total": 2530.6,
+              "count": 2857,
+              "absent_days_per_head_annual": 15.1,
+              "absent_days_total": 3590.0,
               "mean_fatigue": 53.3
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 1928,
-              "absent_days_per_head_annual": 14.9,
-              "absent_days_total": 2392.6,
-              "mean_fatigue": 53.0
+              "count": 2857,
+              "absent_days_per_head_annual": 16.3,
+              "absent_days_total": 3869.6,
+              "mean_fatigue": 53.4
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 1928,
-              "absent_days_per_head_annual": 15.3,
-              "absent_days_total": 2462.1,
-              "mean_fatigue": 53.1
+              "count": 2857,
+              "absent_days_per_head_annual": 15.7,
+              "absent_days_total": 3743.9,
+              "mean_fatigue": 53.3
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 1928,
-              "absent_days_per_head_annual": 15.3,
-              "absent_days_total": 2461.1,
-              "mean_fatigue": 53.3
+              "count": 2857,
+              "absent_days_per_head_annual": 16.5,
+              "absent_days_total": 3936.5,
+              "mean_fatigue": 53.4
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 1928,
-              "absent_days_per_head_annual": 15.0,
-              "absent_days_total": 2412.7,
+              "count": 2857,
+              "absent_days_per_head_annual": 15.4,
+              "absent_days_total": 3665.5,
               "mean_fatigue": 52.9
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 1928,
-              "absent_days_per_head_annual": 14.8,
-              "absent_days_total": 2378.4,
-              "mean_fatigue": 52.0
+              "count": 2857,
+              "absent_days_per_head_annual": 14.9,
+              "absent_days_total": 3544.3,
+              "mean_fatigue": 52.1
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 1928,
-              "absent_days_per_head_annual": 15.8,
-              "absent_days_total": 2533.8,
-              "mean_fatigue": 51.8
+              "count": 2857,
+              "absent_days_per_head_annual": 15.9,
+              "absent_days_total": 3777.1,
+              "mean_fatigue": 51.9
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 1928,
-              "absent_days_per_head_annual": 16.6,
-              "absent_days_total": 2663.4,
-              "mean_fatigue": 51.7
+              "count": 2857,
+              "absent_days_per_head_annual": 18.2,
+              "absent_days_total": 4335.5,
+              "mean_fatigue": 51.9
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 1928,
-              "absent_days_per_head_annual": 18.2,
-              "absent_days_total": 2924.5,
-              "mean_fatigue": 51.8
+              "count": 2857,
+              "absent_days_per_head_annual": 18.7,
+              "absent_days_total": 4460.8,
+              "mean_fatigue": 52.3
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 1928,
-              "absent_days_per_head_annual": 17.1,
-              "absent_days_total": 2755.2,
-              "mean_fatigue": 51.9
+              "count": 2857,
+              "absent_days_per_head_annual": 17.3,
+              "absent_days_total": 4118.4,
+              "mean_fatigue": 52.0
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 1928,
-              "absent_days_per_head_annual": 14.7,
-              "absent_days_total": 2367.7,
-              "mean_fatigue": 51.8
+              "count": 2857,
+              "absent_days_per_head_annual": 15.3,
+              "absent_days_total": 3638.6,
+              "mean_fatigue": 52.0
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 1928,
-              "absent_days_per_head_annual": 13.7,
-              "absent_days_total": 2197.3,
-              "mean_fatigue": 52.2
+              "count": 2857,
+              "absent_days_per_head_annual": 15.1,
+              "absent_days_total": 3590.8,
+              "mean_fatigue": 52.0
             }
           ]
         },
         "40-49": {
           "label": "40-49",
-          "count": 2163,
+          "count": 3250,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -1003,104 +1003,104 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 2163,
-              "absent_days_per_head_annual": 21.2,
-              "absent_days_total": 3825.8,
-              "mean_fatigue": 53.6
+              "count": 3250,
+              "absent_days_per_head_annual": 20.9,
+              "absent_days_total": 5653.3,
+              "mean_fatigue": 53.9
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 2163,
-              "absent_days_per_head_annual": 21.4,
-              "absent_days_total": 3848.5,
-              "mean_fatigue": 53.6
+              "count": 3250,
+              "absent_days_per_head_annual": 21.2,
+              "absent_days_total": 5734.1,
+              "mean_fatigue": 53.8
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 2163,
-              "absent_days_per_head_annual": 20.6,
-              "absent_days_total": 3705.4,
-              "mean_fatigue": 53.4
+              "count": 3250,
+              "absent_days_per_head_annual": 20.7,
+              "absent_days_total": 5604.4,
+              "mean_fatigue": 53.5
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 2163,
+              "count": 3250,
               "absent_days_per_head_annual": 21.0,
-              "absent_days_total": 3784.7,
-              "mean_fatigue": 53.2
+              "absent_days_total": 5676.8,
+              "mean_fatigue": 53.7
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 2163,
+              "count": 3250,
               "absent_days_per_head_annual": 21.3,
-              "absent_days_total": 3844.1,
-              "mean_fatigue": 53.4
+              "absent_days_total": 5761.7,
+              "mean_fatigue": 53.8
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 2163,
-              "absent_days_per_head_annual": 19.5,
-              "absent_days_total": 3518.5,
-              "mean_fatigue": 51.9
+              "count": 3250,
+              "absent_days_per_head_annual": 20.4,
+              "absent_days_total": 5511.8,
+              "mean_fatigue": 52.4
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 2163,
-              "absent_days_per_head_annual": 21.6,
-              "absent_days_total": 3892.6,
-              "mean_fatigue": 51.9
+              "count": 3250,
+              "absent_days_per_head_annual": 20.5,
+              "absent_days_total": 5544.2,
+              "mean_fatigue": 52.3
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 2163,
-              "absent_days_per_head_annual": 24.0,
-              "absent_days_total": 4323.7,
-              "mean_fatigue": 51.7
+              "count": 3250,
+              "absent_days_per_head_annual": 24.3,
+              "absent_days_total": 6578.9,
+              "mean_fatigue": 52.2
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 2163,
-              "absent_days_per_head_annual": 25.7,
-              "absent_days_total": 4635.9,
-              "mean_fatigue": 51.9
+              "count": 3250,
+              "absent_days_per_head_annual": 24.8,
+              "absent_days_total": 6704.2,
+              "mean_fatigue": 52.2
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 2163,
-              "absent_days_per_head_annual": 23.4,
-              "absent_days_total": 4225.2,
-              "mean_fatigue": 52.0
+              "count": 3250,
+              "absent_days_per_head_annual": 23.7,
+              "absent_days_total": 6427.0,
+              "mean_fatigue": 52.6
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 2163,
-              "absent_days_per_head_annual": 20.8,
-              "absent_days_total": 3747.6,
+              "count": 3250,
+              "absent_days_per_head_annual": 20.4,
+              "absent_days_total": 5527.6,
               "mean_fatigue": 52.2
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 2163,
-              "absent_days_per_head_annual": 19.3,
-              "absent_days_total": 3471.3,
+              "count": 3250,
+              "absent_days_per_head_annual": 19.1,
+              "absent_days_total": 5170.5,
               "mean_fatigue": 52.2
             }
           ]
         },
         "50+": {
           "label": "50+",
-          "count": 1058,
+          "count": 1552,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -1108,98 +1108,98 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 1058,
-              "absent_days_per_head_annual": 26.3,
-              "absent_days_total": 2315.4,
-              "mean_fatigue": 53.3
+              "count": 1552,
+              "absent_days_per_head_annual": 28.7,
+              "absent_days_total": 3709.6,
+              "mean_fatigue": 53.2
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 1058,
-              "absent_days_per_head_annual": 27.9,
-              "absent_days_total": 2459.2,
+              "count": 1552,
+              "absent_days_per_head_annual": 30.2,
+              "absent_days_total": 3912.0,
               "mean_fatigue": 53.4
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 1058,
-              "absent_days_per_head_annual": 27.1,
-              "absent_days_total": 2389.7,
-              "mean_fatigue": 53.1
+              "count": 1552,
+              "absent_days_per_head_annual": 29.3,
+              "absent_days_total": 3792.5,
+              "mean_fatigue": 53.3
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 1058,
+              "count": 1552,
               "absent_days_per_head_annual": 28.8,
-              "absent_days_total": 2542.0,
+              "absent_days_total": 3730.9,
               "mean_fatigue": 53.2
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 1058,
-              "absent_days_per_head_annual": 28.7,
-              "absent_days_total": 2526.1,
-              "mean_fatigue": 53.4
+              "count": 1552,
+              "absent_days_per_head_annual": 28.5,
+              "absent_days_total": 3681.1,
+              "mean_fatigue": 53.1
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 1058,
-              "absent_days_per_head_annual": 25.9,
-              "absent_days_total": 2287.6,
-              "mean_fatigue": 51.8
+              "count": 1552,
+              "absent_days_per_head_annual": 27.3,
+              "absent_days_total": 3526.0,
+              "mean_fatigue": 52.0
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 1058,
-              "absent_days_per_head_annual": 29.2,
-              "absent_days_total": 2570.8,
-              "mean_fatigue": 52.3
+              "count": 1552,
+              "absent_days_per_head_annual": 29.0,
+              "absent_days_total": 3757.0,
+              "mean_fatigue": 51.6
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 1058,
-              "absent_days_per_head_annual": 32.4,
-              "absent_days_total": 2860.7,
-              "mean_fatigue": 52.3
+              "count": 1552,
+              "absent_days_per_head_annual": 34.5,
+              "absent_days_total": 4462.0,
+              "mean_fatigue": 51.7
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 1058,
-              "absent_days_per_head_annual": 33.2,
-              "absent_days_total": 2930.6,
+              "count": 1552,
+              "absent_days_per_head_annual": 36.8,
+              "absent_days_total": 4755.9,
               "mean_fatigue": 51.8
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 1058,
-              "absent_days_per_head_annual": 31.5,
-              "absent_days_total": 2776.8,
-              "mean_fatigue": 52.1
+              "count": 1552,
+              "absent_days_per_head_annual": 31.6,
+              "absent_days_total": 4082.1,
+              "mean_fatigue": 52.4
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 1058,
-              "absent_days_per_head_annual": 27.7,
-              "absent_days_total": 2438.3,
-              "mean_fatigue": 51.8
+              "count": 1552,
+              "absent_days_per_head_annual": 28.3,
+              "absent_days_total": 3663.7,
+              "mean_fatigue": 52.0
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 1058,
-              "absent_days_per_head_annual": 27.5,
-              "absent_days_total": 2423.8,
-              "mean_fatigue": 52.3
+              "count": 1552,
+              "absent_days_per_head_annual": 26.2,
+              "absent_days_total": 3385.4,
+              "mean_fatigue": 51.9
             }
           ]
         }
@@ -1212,7 +1212,7 @@
       "cohorts": {
         "New (<2y)": {
           "label": "New (<2y)",
-          "count": 118,
+          "count": 179,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -1220,104 +1220,104 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 118,
-              "absent_days_per_head_annual": 22.1,
-              "absent_days_total": 217.6,
-              "mean_fatigue": 53.3
+              "count": 179,
+              "absent_days_per_head_annual": 22.8,
+              "absent_days_total": 340.3,
+              "mean_fatigue": 53.0
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 118,
-              "absent_days_per_head_annual": 22.9,
-              "absent_days_total": 225.6,
-              "mean_fatigue": 52.8
+              "count": 179,
+              "absent_days_per_head_annual": 23.6,
+              "absent_days_total": 351.9,
+              "mean_fatigue": 53.3
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 118,
-              "absent_days_per_head_annual": 23.2,
-              "absent_days_total": 228.4,
-              "mean_fatigue": 51.9
+              "count": 179,
+              "absent_days_per_head_annual": 19.1,
+              "absent_days_total": 285.7,
+              "mean_fatigue": 52.3
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 118,
-              "absent_days_per_head_annual": 20.9,
-              "absent_days_total": 205.5,
-              "mean_fatigue": 51.8
+              "count": 179,
+              "absent_days_per_head_annual": 22.6,
+              "absent_days_total": 337.2,
+              "mean_fatigue": 53.5
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 118,
-              "absent_days_per_head_annual": 26.3,
-              "absent_days_total": 258.9,
-              "mean_fatigue": 52.3
+              "count": 179,
+              "absent_days_per_head_annual": 20.4,
+              "absent_days_total": 303.9,
+              "mean_fatigue": 53.3
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 118,
-              "absent_days_per_head_annual": 23.8,
-              "absent_days_total": 234.0,
-              "mean_fatigue": 50.9
+              "count": 179,
+              "absent_days_per_head_annual": 17.5,
+              "absent_days_total": 260.5,
+              "mean_fatigue": 51.8
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 118,
-              "absent_days_per_head_annual": 23.3,
-              "absent_days_total": 229.1,
-              "mean_fatigue": 51.2
+              "count": 179,
+              "absent_days_per_head_annual": 22.1,
+              "absent_days_total": 330.1,
+              "mean_fatigue": 51.3
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 118,
-              "absent_days_per_head_annual": 22.6,
-              "absent_days_total": 222.5,
-              "mean_fatigue": 50.5
+              "count": 179,
+              "absent_days_per_head_annual": 23.6,
+              "absent_days_total": 351.6,
+              "mean_fatigue": 52.1
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 118,
-              "absent_days_per_head_annual": 27.7,
-              "absent_days_total": 272.0,
-              "mean_fatigue": 51.1
+              "count": 179,
+              "absent_days_per_head_annual": 25.6,
+              "absent_days_total": 381.5,
+              "mean_fatigue": 52.6
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 118,
-              "absent_days_per_head_annual": 25.1,
-              "absent_days_total": 246.8,
-              "mean_fatigue": 51.3
+              "count": 179,
+              "absent_days_per_head_annual": 22.8,
+              "absent_days_total": 339.5,
+              "mean_fatigue": 51.9
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 118,
-              "absent_days_per_head_annual": 25.8,
-              "absent_days_total": 253.7,
-              "mean_fatigue": 50.8
+              "count": 179,
+              "absent_days_per_head_annual": 21.5,
+              "absent_days_total": 320.5,
+              "mean_fatigue": 51.6
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 118,
-              "absent_days_per_head_annual": 22.9,
-              "absent_days_total": 225.5,
-              "mean_fatigue": 51.6
+              "count": 179,
+              "absent_days_per_head_annual": 21.1,
+              "absent_days_total": 314.4,
+              "mean_fatigue": 51.9
             }
           ]
         },
         "Established (2-5y)": {
           "label": "Established (2-5y)",
-          "count": 820,
+          "count": 1232,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -1325,209 +1325,104 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 820,
-              "absent_days_per_head_annual": 18.2,
-              "absent_days_total": 1242.8,
-              "mean_fatigue": 53.5
+              "count": 1232,
+              "absent_days_per_head_annual": 19.4,
+              "absent_days_total": 1996.1,
+              "mean_fatigue": 54.0
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 820,
-              "absent_days_per_head_annual": 18.0,
-              "absent_days_total": 1231.8,
-              "mean_fatigue": 53.4
-            },
-            {
-              "period_start": "2026-01-01",
-              "data_as_of": "2026-01-01",
-              "count": 820,
-              "absent_days_per_head_annual": 18.6,
-              "absent_days_total": 1269.8,
-              "mean_fatigue": 52.7
-            },
-            {
-              "period_start": "2026-02-01",
-              "data_as_of": "2026-02-01",
-              "count": 820,
-              "absent_days_per_head_annual": 18.5,
-              "absent_days_total": 1261.7,
-              "mean_fatigue": 53.2
-            },
-            {
-              "period_start": "2026-03-01",
-              "data_as_of": "2026-03-01",
-              "count": 820,
-              "absent_days_per_head_annual": 19.0,
-              "absent_days_total": 1300.8,
-              "mean_fatigue": 53.3
-            },
-            {
-              "period_start": "2026-04-01",
-              "data_as_of": "2026-04-01",
-              "count": 820,
-              "absent_days_per_head_annual": 16.8,
-              "absent_days_total": 1149.8,
-              "mean_fatigue": 51.7
-            },
-            {
-              "period_start": "2026-05-01",
-              "data_as_of": "2026-05-01",
-              "count": 820,
-              "absent_days_per_head_annual": 19.5,
-              "absent_days_total": 1329.9,
-              "mean_fatigue": 51.9
-            },
-            {
-              "period_start": "2026-06-01",
-              "data_as_of": "2026-06-01",
-              "count": 820,
+              "count": 1232,
               "absent_days_per_head_annual": 20.3,
-              "absent_days_total": 1387.1,
-              "mean_fatigue": 51.8
-            },
-            {
-              "period_start": "2026-07-01",
-              "data_as_of": "2026-07-01",
-              "count": 820,
-              "absent_days_per_head_annual": 22.3,
-              "absent_days_total": 1526.9,
-              "mean_fatigue": 51.9
-            },
-            {
-              "period_start": "2026-08-01",
-              "data_as_of": "2026-08-01",
-              "count": 820,
-              "absent_days_per_head_annual": 19.9,
-              "absent_days_total": 1358.3,
-              "mean_fatigue": 52.0
-            },
-            {
-              "period_start": "2026-09-01",
-              "data_as_of": "2026-09-01",
-              "count": 820,
-              "absent_days_per_head_annual": 17.6,
-              "absent_days_total": 1206.0,
-              "mean_fatigue": 51.5
-            },
-            {
-              "period_start": "2026-10-01",
-              "data_as_of": "2026-10-01",
-              "count": 820,
-              "absent_days_per_head_annual": 16.5,
-              "absent_days_total": 1127.0,
-              "mean_fatigue": 52.0
-            }
-          ]
-        },
-        "Experienced (5-10y)": {
-          "label": "Experienced (5-10y)",
-          "count": 1979,
-          "membership": "frozen at baseline",
-          "suppressed": false,
-          "suppressed_below": null,
-          "periods": [
-            {
-              "period_start": "2025-11-01",
-              "data_as_of": "2025-11-01",
-              "count": 1979,
-              "absent_days_per_head_annual": 18.9,
-              "absent_days_total": 3118.4,
-              "mean_fatigue": 53.4
-            },
-            {
-              "period_start": "2025-12-01",
-              "data_as_of": "2025-12-01",
-              "count": 1979,
-              "absent_days_per_head_annual": 19.3,
-              "absent_days_total": 3182.7,
-              "mean_fatigue": 53.5
-            },
-            {
-              "period_start": "2026-01-01",
-              "data_as_of": "2026-01-01",
-              "count": 1979,
-              "absent_days_per_head_annual": 19.1,
-              "absent_days_total": 3142.0,
+              "absent_days_total": 2085.2,
               "mean_fatigue": 53.6
             },
             {
+              "period_start": "2026-01-01",
+              "data_as_of": "2026-01-01",
+              "count": 1232,
+              "absent_days_per_head_annual": 19.6,
+              "absent_days_total": 2014.5,
+              "mean_fatigue": 54.1
+            },
+            {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 1979,
-              "absent_days_per_head_annual": 20.3,
-              "absent_days_total": 3340.4,
-              "mean_fatigue": 53.4
+              "count": 1232,
+              "absent_days_per_head_annual": 19.7,
+              "absent_days_total": 2019.5,
+              "mean_fatigue": 53.6
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 1979,
-              "absent_days_per_head_annual": 19.1,
-              "absent_days_total": 3146.4,
-              "mean_fatigue": 53.4
+              "count": 1232,
+              "absent_days_per_head_annual": 19.9,
+              "absent_days_total": 2043.4,
+              "mean_fatigue": 53.6
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 1979,
-              "absent_days_per_head_annual": 17.5,
-              "absent_days_total": 2890.8,
+              "count": 1232,
+              "absent_days_per_head_annual": 18.8,
+              "absent_days_total": 1930.4,
               "mean_fatigue": 52.4
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 1979,
-              "absent_days_per_head_annual": 20.0,
-              "absent_days_total": 3298.0,
-              "mean_fatigue": 52.0
+              "count": 1232,
+              "absent_days_per_head_annual": 19.8,
+              "absent_days_total": 2035.4,
+              "mean_fatigue": 52.2
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 1979,
-              "absent_days_per_head_annual": 21.9,
-              "absent_days_total": 3614.7,
-              "mean_fatigue": 52.0
+              "count": 1232,
+              "absent_days_per_head_annual": 23.3,
+              "absent_days_total": 2388.4,
+              "mean_fatigue": 52.4
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 1979,
-              "absent_days_per_head_annual": 22.8,
-              "absent_days_total": 3766.0,
-              "mean_fatigue": 51.8
+              "count": 1232,
+              "absent_days_per_head_annual": 23.8,
+              "absent_days_total": 2447.5,
+              "mean_fatigue": 52.5
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 1979,
-              "absent_days_per_head_annual": 21.5,
-              "absent_days_total": 3540.2,
-              "mean_fatigue": 52.1
+              "count": 1232,
+              "absent_days_per_head_annual": 20.0,
+              "absent_days_total": 2057.3,
+              "mean_fatigue": 52.5
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 1979,
-              "absent_days_per_head_annual": 18.9,
-              "absent_days_total": 3118.4,
-              "mean_fatigue": 52.0
+              "count": 1232,
+              "absent_days_per_head_annual": 19.8,
+              "absent_days_total": 2029.5,
+              "mean_fatigue": 52.4
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 1979,
-              "absent_days_per_head_annual": 18.3,
-              "absent_days_total": 3011.8,
-              "mean_fatigue": 52.2
+              "count": 1232,
+              "absent_days_per_head_annual": 18.4,
+              "absent_days_total": 1892.2,
+              "mean_fatigue": 52.3
             }
           ]
         },
-        "Veteran (10y+)": {
-          "label": "Veteran (10y+)",
-          "count": 2883,
+        "Experienced (5-10y)": {
+          "label": "Experienced (5-10y)",
+          "count": 2965,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -1535,98 +1430,203 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 2883,
-              "absent_days_per_head_annual": 19.9,
-              "absent_days_total": 4778.2,
+              "count": 2965,
+              "absent_days_per_head_annual": 19.0,
+              "absent_days_total": 4688.6,
               "mean_fatigue": 53.4
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 2883,
-              "absent_days_per_head_annual": 19.6,
-              "absent_days_total": 4701.5,
+              "count": 2965,
+              "absent_days_per_head_annual": 19.8,
+              "absent_days_total": 4887.3,
               "mean_fatigue": 53.3
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 2883,
-              "absent_days_per_head_annual": 18.8,
-              "absent_days_total": 4519.7,
-              "mean_fatigue": 53.2
+              "count": 2965,
+              "absent_days_per_head_annual": 19.5,
+              "absent_days_total": 4814.0,
+              "mean_fatigue": 53.5
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 2883,
-              "absent_days_per_head_annual": 19.1,
-              "absent_days_total": 4578.9,
-              "mean_fatigue": 53.3
+              "count": 2965,
+              "absent_days_per_head_annual": 19.3,
+              "absent_days_total": 4763.6,
+              "mean_fatigue": 53.2
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 2883,
-              "absent_days_per_head_annual": 19.7,
-              "absent_days_total": 4744.4,
+              "count": 2965,
+              "absent_days_per_head_annual": 19.3,
+              "absent_days_total": 4760.3,
+              "mean_fatigue": 53.2
+            },
+            {
+              "period_start": "2026-04-01",
+              "data_as_of": "2026-04-01",
+              "count": 2965,
+              "absent_days_per_head_annual": 18.8,
+              "absent_days_total": 4649.1,
+              "mean_fatigue": 52.2
+            },
+            {
+              "period_start": "2026-05-01",
+              "data_as_of": "2026-05-01",
+              "count": 2965,
+              "absent_days_per_head_annual": 19.1,
+              "absent_days_total": 4727.1,
+              "mean_fatigue": 52.1
+            },
+            {
+              "period_start": "2026-06-01",
+              "data_as_of": "2026-06-01",
+              "count": 2965,
+              "absent_days_per_head_annual": 22.1,
+              "absent_days_total": 5455.9,
+              "mean_fatigue": 51.9
+            },
+            {
+              "period_start": "2026-07-01",
+              "data_as_of": "2026-07-01",
+              "count": 2965,
+              "absent_days_per_head_annual": 23.5,
+              "absent_days_total": 5794.9,
+              "mean_fatigue": 52.0
+            },
+            {
+              "period_start": "2026-08-01",
+              "data_as_of": "2026-08-01",
+              "count": 2965,
+              "absent_days_per_head_annual": 22.3,
+              "absent_days_total": 5509.5,
+              "mean_fatigue": 52.3
+            },
+            {
+              "period_start": "2026-09-01",
+              "data_as_of": "2026-09-01",
+              "count": 2965,
+              "absent_days_per_head_annual": 19.4,
+              "absent_days_total": 4803.7,
+              "mean_fatigue": 52.1
+            },
+            {
+              "period_start": "2026-10-01",
+              "data_as_of": "2026-10-01",
+              "count": 2965,
+              "absent_days_per_head_annual": 17.6,
+              "absent_days_total": 4336.4,
+              "mean_fatigue": 52.1
+            }
+          ]
+        },
+        "Veteran (10y+)": {
+          "label": "Veteran (10y+)",
+          "count": 4254,
+          "membership": "frozen at baseline",
+          "suppressed": false,
+          "suppressed_below": null,
+          "periods": [
+            {
+              "period_start": "2025-11-01",
+              "data_as_of": "2025-11-01",
+              "count": 4254,
+              "absent_days_per_head_annual": 19.2,
+              "absent_days_total": 6804.9,
+              "mean_fatigue": 53.4
+            },
+            {
+              "period_start": "2025-12-01",
+              "data_as_of": "2025-12-01",
+              "count": 4254,
+              "absent_days_per_head_annual": 19.8,
+              "absent_days_total": 7032.0,
+              "mean_fatigue": 53.5
+            },
+            {
+              "period_start": "2026-01-01",
+              "data_as_of": "2026-01-01",
+              "count": 4254,
+              "absent_days_per_head_annual": 19.5,
+              "absent_days_total": 6905.9,
+              "mean_fatigue": 53.1
+            },
+            {
+              "period_start": "2026-02-01",
+              "data_as_of": "2026-02-01",
+              "count": 4254,
+              "absent_days_per_head_annual": 19.9,
+              "absent_days_total": 7072.1,
+              "mean_fatigue": 53.5
+            },
+            {
+              "period_start": "2026-03-01",
+              "data_as_of": "2026-03-01",
+              "count": 4254,
+              "absent_days_per_head_annual": 19.5,
+              "absent_days_total": 6905.2,
               "mean_fatigue": 53.3
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 2883,
+              "count": 4254,
               "absent_days_per_head_annual": 18.5,
-              "absent_days_total": 4447.2,
-              "mean_fatigue": 51.8
+              "absent_days_total": 6547.7,
+              "mean_fatigue": 52.1
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 2883,
-              "absent_days_per_head_annual": 19.8,
-              "absent_days_total": 4753.2,
-              "mean_fatigue": 52.0
+              "count": 4254,
+              "absent_days_per_head_annual": 19.3,
+              "absent_days_total": 6856.8,
+              "mean_fatigue": 51.9
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 2883,
-              "absent_days_per_head_annual": 22.1,
-              "absent_days_total": 5319.6,
-              "mean_fatigue": 51.8
+              "count": 4254,
+              "absent_days_per_head_annual": 23.1,
+              "absent_days_total": 8201.6,
+              "mean_fatigue": 51.9
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 2883,
+              "count": 4254,
               "absent_days_per_head_annual": 23.6,
-              "absent_days_total": 5670.7,
-              "mean_fatigue": 51.9
+              "absent_days_total": 8356.2,
+              "mean_fatigue": 52.0
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 2883,
-              "absent_days_per_head_annual": 22.2,
-              "absent_days_total": 5332.1,
-              "mean_fatigue": 52.0
+              "count": 4254,
+              "absent_days_per_head_annual": 21.6,
+              "absent_days_total": 7671.8,
+              "mean_fatigue": 52.2
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 2883,
-              "absent_days_per_head_annual": 19.2,
-              "absent_days_total": 4616.4,
-              "mean_fatigue": 52.0
+              "count": 4254,
+              "absent_days_per_head_annual": 18.4,
+              "absent_days_total": 6520.1,
+              "mean_fatigue": 51.9
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 2883,
+              "count": 4254,
               "absent_days_per_head_annual": 17.9,
-              "absent_days_total": 4294.0,
-              "mean_fatigue": 52.2
+              "absent_days_total": 6328.9,
+              "mean_fatigue": 51.9
             }
           ]
         }
@@ -1639,7 +1639,7 @@
       "cohorts": {
         "Smoker + drinker": {
           "label": "Smoker + drinker",
-          "count": 564,
+          "count": 842,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -1647,209 +1647,209 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 564,
-              "absent_days_per_head_annual": 48.2,
-              "absent_days_total": 2266.2,
-              "mean_fatigue": 53.6
+              "count": 842,
+              "absent_days_per_head_annual": 44.3,
+              "absent_days_total": 3109.4,
+              "mean_fatigue": 53.4
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 564,
-              "absent_days_per_head_annual": 45.6,
-              "absent_days_total": 2142.7,
-              "mean_fatigue": 53.5
+              "count": 842,
+              "absent_days_per_head_annual": 44.8,
+              "absent_days_total": 3145.1,
+              "mean_fatigue": 53.3
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 564,
-              "absent_days_per_head_annual": 47.6,
-              "absent_days_total": 2235.0,
-              "mean_fatigue": 53.6
+              "count": 842,
+              "absent_days_per_head_annual": 42.1,
+              "absent_days_total": 2951.0,
+              "mean_fatigue": 53.2
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 564,
-              "absent_days_per_head_annual": 47.2,
-              "absent_days_total": 2219.1,
-              "mean_fatigue": 53.7
+              "count": 842,
+              "absent_days_per_head_annual": 45.1,
+              "absent_days_total": 3166.4,
+              "mean_fatigue": 53.2
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 564,
-              "absent_days_per_head_annual": 45.8,
-              "absent_days_total": 2151.2,
-              "mean_fatigue": 53.4
+              "count": 842,
+              "absent_days_per_head_annual": 44.4,
+              "absent_days_total": 3115.5,
+              "mean_fatigue": 53.6
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 564,
-              "absent_days_per_head_annual": 42.8,
-              "absent_days_total": 2011.5,
-              "mean_fatigue": 52.0
+              "count": 842,
+              "absent_days_per_head_annual": 43.4,
+              "absent_days_total": 3048.2,
+              "mean_fatigue": 52.4
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 564,
-              "absent_days_per_head_annual": 50.2,
-              "absent_days_total": 2361.7,
+              "count": 842,
+              "absent_days_per_head_annual": 45.1,
+              "absent_days_total": 3165.2,
+              "mean_fatigue": 52.0
+            },
+            {
+              "period_start": "2026-06-01",
+              "data_as_of": "2026-06-01",
+              "count": 842,
+              "absent_days_per_head_annual": 51.9,
+              "absent_days_total": 3643.5,
+              "mean_fatigue": 51.7
+            },
+            {
+              "period_start": "2026-07-01",
+              "data_as_of": "2026-07-01",
+              "count": 842,
+              "absent_days_per_head_annual": 54.9,
+              "absent_days_total": 3853.0,
               "mean_fatigue": 51.9
             },
             {
-              "period_start": "2026-06-01",
-              "data_as_of": "2026-06-01",
-              "count": 564,
-              "absent_days_per_head_annual": 53.5,
-              "absent_days_total": 2514.6,
-              "mean_fatigue": 51.8
-            },
-            {
-              "period_start": "2026-07-01",
-              "data_as_of": "2026-07-01",
-              "count": 564,
-              "absent_days_per_head_annual": 54.4,
-              "absent_days_total": 2556.0,
-              "mean_fatigue": 51.5
-            },
-            {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 564,
-              "absent_days_per_head_annual": 52.1,
-              "absent_days_total": 2446.9,
-              "mean_fatigue": 52.1
+              "count": 842,
+              "absent_days_per_head_annual": 47.7,
+              "absent_days_total": 3346.9,
+              "mean_fatigue": 52.3
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 564,
-              "absent_days_per_head_annual": 47.1,
-              "absent_days_total": 2211.4,
-              "mean_fatigue": 52.1
-            },
-            {
-              "period_start": "2026-10-01",
-              "data_as_of": "2026-10-01",
-              "count": 564,
-              "absent_days_per_head_annual": 43.4,
-              "absent_days_total": 2041.0,
-              "mean_fatigue": 52.0
-            }
-          ]
-        },
-        "Smoker": {
-          "label": "Smoker",
-          "count": 1431,
-          "membership": "frozen at baseline",
-          "suppressed": false,
-          "suppressed_below": null,
-          "periods": [
-            {
-              "period_start": "2025-11-01",
-              "data_as_of": "2025-11-01",
-              "count": 1431,
-              "absent_days_per_head_annual": 27.4,
-              "absent_days_total": 3266.7,
-              "mean_fatigue": 53.6
-            },
-            {
-              "period_start": "2025-12-01",
-              "data_as_of": "2025-12-01",
-              "count": 1431,
-              "absent_days_per_head_annual": 26.0,
-              "absent_days_total": 3100.1,
-              "mean_fatigue": 53.7
-            },
-            {
-              "period_start": "2026-01-01",
-              "data_as_of": "2026-01-01",
-              "count": 1431,
-              "absent_days_per_head_annual": 25.9,
-              "absent_days_total": 3094.1,
-              "mean_fatigue": 53.4
-            },
-            {
-              "period_start": "2026-02-01",
-              "data_as_of": "2026-02-01",
-              "count": 1431,
-              "absent_days_per_head_annual": 27.3,
-              "absent_days_total": 3250.5,
-              "mean_fatigue": 53.5
-            },
-            {
-              "period_start": "2026-03-01",
-              "data_as_of": "2026-03-01",
-              "count": 1431,
-              "absent_days_per_head_annual": 27.4,
-              "absent_days_total": 3266.7,
-              "mean_fatigue": 53.6
-            },
-            {
-              "period_start": "2026-04-01",
-              "data_as_of": "2026-04-01",
-              "count": 1431,
-              "absent_days_per_head_annual": 25.4,
-              "absent_days_total": 3034.5,
-              "mean_fatigue": 52.5
-            },
-            {
-              "period_start": "2026-05-01",
-              "data_as_of": "2026-05-01",
-              "count": 1431,
-              "absent_days_per_head_annual": 27.7,
-              "absent_days_total": 3306.2,
-              "mean_fatigue": 52.4
-            },
-            {
-              "period_start": "2026-06-01",
-              "data_as_of": "2026-06-01",
-              "count": 1431,
-              "absent_days_per_head_annual": 30.6,
-              "absent_days_total": 3648.5,
-              "mean_fatigue": 52.1
-            },
-            {
-              "period_start": "2026-07-01",
-              "data_as_of": "2026-07-01",
-              "count": 1431,
-              "absent_days_per_head_annual": 32.8,
-              "absent_days_total": 3906.6,
-              "mean_fatigue": 52.4
-            },
-            {
-              "period_start": "2026-08-01",
-              "data_as_of": "2026-08-01",
-              "count": 1431,
-              "absent_days_per_head_annual": 30.4,
-              "absent_days_total": 3625.4,
-              "mean_fatigue": 52.5
-            },
-            {
-              "period_start": "2026-09-01",
-              "data_as_of": "2026-09-01",
-              "count": 1431,
-              "absent_days_per_head_annual": 26.9,
-              "absent_days_total": 3212.3,
+              "count": 842,
+              "absent_days_per_head_annual": 44.4,
+              "absent_days_total": 3112.1,
               "mean_fatigue": 52.3
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 1431,
-              "absent_days_per_head_annual": 25.5,
-              "absent_days_total": 3037.7,
-              "mean_fatigue": 52.4
+              "count": 842,
+              "absent_days_per_head_annual": 42.0,
+              "absent_days_total": 2949.0,
+              "mean_fatigue": 52.5
+            }
+          ]
+        },
+        "Smoker": {
+          "label": "Smoker",
+          "count": 2132,
+          "membership": "frozen at baseline",
+          "suppressed": false,
+          "suppressed_below": null,
+          "periods": [
+            {
+              "period_start": "2025-11-01",
+              "data_as_of": "2025-11-01",
+              "count": 2132,
+              "absent_days_per_head_annual": 26.3,
+              "absent_days_total": 4676.0,
+              "mean_fatigue": 53.0
+            },
+            {
+              "period_start": "2025-12-01",
+              "data_as_of": "2025-12-01",
+              "count": 2132,
+              "absent_days_per_head_annual": 28.4,
+              "absent_days_total": 5038.1,
+              "mean_fatigue": 53.4
+            },
+            {
+              "period_start": "2026-01-01",
+              "data_as_of": "2026-01-01",
+              "count": 2132,
+              "absent_days_per_head_annual": 28.0,
+              "absent_days_total": 4969.6,
+              "mean_fatigue": 53.3
+            },
+            {
+              "period_start": "2026-02-01",
+              "data_as_of": "2026-02-01",
+              "count": 2132,
+              "absent_days_per_head_annual": 27.6,
+              "absent_days_total": 4910.6,
+              "mean_fatigue": 53.4
+            },
+            {
+              "period_start": "2026-03-01",
+              "data_as_of": "2026-03-01",
+              "count": 2132,
+              "absent_days_per_head_annual": 26.8,
+              "absent_days_total": 4770.2,
+              "mean_fatigue": 53.1
+            },
+            {
+              "period_start": "2026-04-01",
+              "data_as_of": "2026-04-01",
+              "count": 2132,
+              "absent_days_per_head_annual": 26.3,
+              "absent_days_total": 4665.7,
+              "mean_fatigue": 51.6
+            },
+            {
+              "period_start": "2026-05-01",
+              "data_as_of": "2026-05-01",
+              "count": 2132,
+              "absent_days_per_head_annual": 26.8,
+              "absent_days_total": 4767.4,
+              "mean_fatigue": 51.6
+            },
+            {
+              "period_start": "2026-06-01",
+              "data_as_of": "2026-06-01",
+              "count": 2132,
+              "absent_days_per_head_annual": 31.7,
+              "absent_days_total": 5634.7,
+              "mean_fatigue": 51.6
+            },
+            {
+              "period_start": "2026-07-01",
+              "data_as_of": "2026-07-01",
+              "count": 2132,
+              "absent_days_per_head_annual": 34.1,
+              "absent_days_total": 6063.8,
+              "mean_fatigue": 51.8
+            },
+            {
+              "period_start": "2026-08-01",
+              "data_as_of": "2026-08-01",
+              "count": 2132,
+              "absent_days_per_head_annual": 31.3,
+              "absent_days_total": 5552.4,
+              "mean_fatigue": 52.1
+            },
+            {
+              "period_start": "2026-09-01",
+              "data_as_of": "2026-09-01",
+              "count": 2132,
+              "absent_days_per_head_annual": 27.0,
+              "absent_days_total": 4788.3,
+              "mean_fatigue": 51.8
+            },
+            {
+              "period_start": "2026-10-01",
+              "data_as_of": "2026-10-01",
+              "count": 2132,
+              "absent_days_per_head_annual": 24.6,
+              "absent_days_total": 4364.1,
+              "mean_fatigue": 51.7
             }
           ]
         },
         "Regular drinker": {
           "label": "Regular drinker",
-          "count": 1049,
+          "count": 1623,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -1857,104 +1857,104 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 1049,
-              "absent_days_per_head_annual": 18.0,
-              "absent_days_total": 1573.3,
-              "mean_fatigue": 53.0
+              "count": 1623,
+              "absent_days_per_head_annual": 19.0,
+              "absent_days_total": 2565.1,
+              "mean_fatigue": 54.2
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 1049,
-              "absent_days_per_head_annual": 18.9,
-              "absent_days_total": 1654.4,
-              "mean_fatigue": 53.0
+              "count": 1623,
+              "absent_days_per_head_annual": 19.5,
+              "absent_days_total": 2631.8,
+              "mean_fatigue": 54.1
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 1049,
-              "absent_days_per_head_annual": 18.8,
-              "absent_days_total": 1643.7,
-              "mean_fatigue": 52.7
+              "count": 1623,
+              "absent_days_per_head_annual": 19.3,
+              "absent_days_total": 2615.4,
+              "mean_fatigue": 54.1
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 1049,
-              "absent_days_per_head_annual": 18.2,
-              "absent_days_total": 1592.7,
-              "mean_fatigue": 53.3
+              "count": 1623,
+              "absent_days_per_head_annual": 19.0,
+              "absent_days_total": 2576.1,
+              "mean_fatigue": 54.0
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 1049,
-              "absent_days_per_head_annual": 18.2,
-              "absent_days_total": 1590.5,
-              "mean_fatigue": 53.3
+              "count": 1623,
+              "absent_days_per_head_annual": 19.5,
+              "absent_days_total": 2636.1,
+              "mean_fatigue": 53.8
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 1049,
-              "absent_days_per_head_annual": 17.3,
-              "absent_days_total": 1513.1,
-              "mean_fatigue": 51.6
+              "count": 1623,
+              "absent_days_per_head_annual": 18.2,
+              "absent_days_total": 2465.8,
+              "mean_fatigue": 52.6
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 1049,
-              "absent_days_per_head_annual": 19.3,
-              "absent_days_total": 1689.4,
-              "mean_fatigue": 51.8
+              "count": 1623,
+              "absent_days_per_head_annual": 19.0,
+              "absent_days_total": 2567.0,
+              "mean_fatigue": 52.5
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 1049,
-              "absent_days_per_head_annual": 20.2,
-              "absent_days_total": 1764.8,
-              "mean_fatigue": 51.6
+              "count": 1623,
+              "absent_days_per_head_annual": 23.5,
+              "absent_days_total": 3172.2,
+              "mean_fatigue": 52.5
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 1049,
-              "absent_days_per_head_annual": 24.2,
-              "absent_days_total": 2118.3,
-              "mean_fatigue": 51.8
+              "count": 1623,
+              "absent_days_per_head_annual": 22.0,
+              "absent_days_total": 2969.3,
+              "mean_fatigue": 52.7
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 1049,
-              "absent_days_per_head_annual": 21.6,
-              "absent_days_total": 1886.4,
-              "mean_fatigue": 51.6
+              "count": 1623,
+              "absent_days_per_head_annual": 20.9,
+              "absent_days_total": 2832.6,
+              "mean_fatigue": 53.0
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 1049,
-              "absent_days_per_head_annual": 17.8,
-              "absent_days_total": 1559.5,
-              "mean_fatigue": 51.5
+              "count": 1623,
+              "absent_days_per_head_annual": 18.4,
+              "absent_days_total": 2482.7,
+              "mean_fatigue": 52.5
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 1049,
-              "absent_days_per_head_annual": 17.3,
-              "absent_days_total": 1508.3,
-              "mean_fatigue": 51.9
+              "count": 1623,
+              "absent_days_per_head_annual": 17.7,
+              "absent_days_total": 2397.2,
+              "mean_fatigue": 52.4
             }
           ]
         },
         "Low lifestyle risk": {
           "label": "Low lifestyle risk",
-          "count": 2756,
+          "count": 4033,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -1962,98 +1962,98 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 2756,
-              "absent_days_per_head_annual": 9.8,
-              "absent_days_total": 2250.9,
+              "count": 4033,
+              "absent_days_per_head_annual": 10.4,
+              "absent_days_total": 3479.3,
               "mean_fatigue": 53.4
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 2756,
-              "absent_days_per_head_annual": 10.6,
-              "absent_days_total": 2444.3,
+              "count": 4033,
+              "absent_days_per_head_annual": 10.5,
+              "absent_days_total": 3541.4,
               "mean_fatigue": 53.3
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 2756,
-              "absent_days_per_head_annual": 9.5,
-              "absent_days_total": 2187.2,
-              "mean_fatigue": 53.3
+              "count": 4033,
+              "absent_days_per_head_annual": 10.4,
+              "absent_days_total": 3484.0,
+              "mean_fatigue": 53.2
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 2756,
-              "absent_days_per_head_annual": 10.1,
-              "absent_days_total": 2324.2,
-              "mean_fatigue": 53.1
+              "count": 4033,
+              "absent_days_per_head_annual": 10.5,
+              "absent_days_total": 3539.3,
+              "mean_fatigue": 53.3
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 2756,
-              "absent_days_per_head_annual": 10.6,
-              "absent_days_total": 2442.1,
+              "count": 4033,
+              "absent_days_per_head_annual": 10.4,
+              "absent_days_total": 3491.0,
               "mean_fatigue": 53.1
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 2756,
-              "absent_days_per_head_annual": 9.4,
-              "absent_days_total": 2162.8,
-              "mean_fatigue": 51.8
+              "count": 4033,
+              "absent_days_per_head_annual": 9.5,
+              "absent_days_total": 3208.1,
+              "mean_fatigue": 52.2
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 2756,
-              "absent_days_per_head_annual": 9.8,
-              "absent_days_total": 2252.9,
-              "mean_fatigue": 51.8
+              "count": 4033,
+              "absent_days_per_head_annual": 10.3,
+              "absent_days_total": 3449.8,
+              "mean_fatigue": 52.0
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 2756,
-              "absent_days_per_head_annual": 11.4,
-              "absent_days_total": 2616.0,
-              "mean_fatigue": 51.8
+              "count": 4033,
+              "absent_days_per_head_annual": 11.7,
+              "absent_days_total": 3947.1,
+              "mean_fatigue": 52.0
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 2756,
-              "absent_days_per_head_annual": 11.6,
-              "absent_days_total": 2654.7,
-              "mean_fatigue": 51.6
+              "count": 4033,
+              "absent_days_per_head_annual": 12.2,
+              "absent_days_total": 4094.0,
+              "mean_fatigue": 52.0
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 2756,
-              "absent_days_per_head_annual": 11.0,
-              "absent_days_total": 2518.6,
-              "mean_fatigue": 51.9
+              "count": 4033,
+              "absent_days_per_head_annual": 11.4,
+              "absent_days_total": 3846.2,
+              "mean_fatigue": 52.0
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 2756,
-              "absent_days_per_head_annual": 9.6,
-              "absent_days_total": 2211.3,
-              "mean_fatigue": 51.9
+              "count": 4033,
+              "absent_days_per_head_annual": 9.8,
+              "absent_days_total": 3290.8,
+              "mean_fatigue": 52.0
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 2756,
-              "absent_days_per_head_annual": 9.0,
-              "absent_days_total": 2071.3,
-              "mean_fatigue": 52.2
+              "count": 4033,
+              "absent_days_per_head_annual": 9.4,
+              "absent_days_total": 3161.5,
+              "mean_fatigue": 51.9
             }
           ]
         }
@@ -2066,7 +2066,7 @@
       "cohorts": {
         "Field services": {
           "label": "Field services",
-          "count": 1955,
+          "count": 2922,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -2074,104 +2074,104 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 1955,
-              "absent_days_per_head_annual": 25.4,
-              "absent_days_total": 4137.8,
-              "mean_fatigue": 60.9
+              "count": 2922,
+              "absent_days_per_head_annual": 24.3,
+              "absent_days_total": 5921.9,
+              "mean_fatigue": 60.8
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 1955,
-              "absent_days_per_head_annual": 24.6,
-              "absent_days_total": 4015.5,
-              "mean_fatigue": 60.6
+              "count": 2922,
+              "absent_days_per_head_annual": 25.9,
+              "absent_days_total": 6311.7,
+              "mean_fatigue": 60.8
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 1955,
-              "absent_days_per_head_annual": 24.7,
-              "absent_days_total": 4023.3,
-              "mean_fatigue": 60.2
+              "count": 2922,
+              "absent_days_per_head_annual": 24.9,
+              "absent_days_total": 6053.6,
+              "mean_fatigue": 60.8
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 1955,
-              "absent_days_per_head_annual": 25.4,
-              "absent_days_total": 4144.1,
-              "mean_fatigue": 60.5
+              "count": 2922,
+              "absent_days_per_head_annual": 25.6,
+              "absent_days_total": 6238.6,
+              "mean_fatigue": 60.8
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 1955,
-              "absent_days_per_head_annual": 25.0,
-              "absent_days_total": 4073.4,
-              "mean_fatigue": 60.9
+              "count": 2922,
+              "absent_days_per_head_annual": 24.9,
+              "absent_days_total": 6052.1,
+              "mean_fatigue": 60.6
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 1955,
-              "absent_days_per_head_annual": 21.2,
-              "absent_days_total": 3459.2,
+              "count": 2922,
+              "absent_days_per_head_annual": 22.0,
+              "absent_days_total": 5367.6,
               "mean_fatigue": 56.8
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 1955,
-              "absent_days_per_head_annual": 23.1,
-              "absent_days_total": 3757.2,
-              "mean_fatigue": 56.5
+              "count": 2922,
+              "absent_days_per_head_annual": 23.0,
+              "absent_days_total": 5609.3,
+              "mean_fatigue": 56.7
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 1955,
-              "absent_days_per_head_annual": 25.7,
-              "absent_days_total": 4192.0,
+              "count": 2922,
+              "absent_days_per_head_annual": 27.1,
+              "absent_days_total": 6608.0,
               "mean_fatigue": 56.6
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 1955,
-              "absent_days_per_head_annual": 26.9,
-              "absent_days_total": 4388.0,
-              "mean_fatigue": 56.4
+              "count": 2922,
+              "absent_days_per_head_annual": 28.3,
+              "absent_days_total": 6891.4,
+              "mean_fatigue": 56.7
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 1955,
-              "absent_days_per_head_annual": 25.8,
-              "absent_days_total": 4196.6,
-              "mean_fatigue": 56.8
+              "count": 2922,
+              "absent_days_per_head_annual": 26.2,
+              "absent_days_total": 6387.4,
+              "mean_fatigue": 57.0
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 1955,
-              "absent_days_per_head_annual": 23.5,
-              "absent_days_total": 3828.3,
-              "mean_fatigue": 56.5
+              "count": 2922,
+              "absent_days_per_head_annual": 22.9,
+              "absent_days_total": 5566.6,
+              "mean_fatigue": 56.8
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 1955,
-              "absent_days_per_head_annual": 21.7,
-              "absent_days_total": 3534.5,
-              "mean_fatigue": 57.1
+              "count": 2922,
+              "absent_days_per_head_annual": 21.1,
+              "absent_days_total": 5134.1,
+              "mean_fatigue": 56.6
             }
           ]
         },
         "Line maintenance": {
           "label": "Line maintenance",
-          "count": 1256,
+          "count": 1881,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -2179,104 +2179,104 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 1256,
-              "absent_days_per_head_annual": 19.9,
-              "absent_days_total": 2086.5,
-              "mean_fatigue": 53.3
+              "count": 1881,
+              "absent_days_per_head_annual": 21.4,
+              "absent_days_total": 3348.4,
+              "mean_fatigue": 53.0
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 1256,
-              "absent_days_per_head_annual": 20.1,
-              "absent_days_total": 2107.4,
-              "mean_fatigue": 52.9
+              "count": 1881,
+              "absent_days_per_head_annual": 21.7,
+              "absent_days_total": 3395.0,
+              "mean_fatigue": 52.8
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 1256,
-              "absent_days_per_head_annual": 19.5,
-              "absent_days_total": 2036.3,
-              "mean_fatigue": 53.1
+              "count": 1881,
+              "absent_days_per_head_annual": 20.8,
+              "absent_days_total": 3262.0,
+              "mean_fatigue": 52.7
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 1256,
-              "absent_days_per_head_annual": 18.5,
-              "absent_days_total": 1932.6,
-              "mean_fatigue": 52.8
+              "count": 1881,
+              "absent_days_per_head_annual": 22.2,
+              "absent_days_total": 3474.5,
+              "mean_fatigue": 52.7
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 1256,
-              "absent_days_per_head_annual": 20.5,
-              "absent_days_total": 2150.0,
+              "count": 1881,
+              "absent_days_per_head_annual": 21.2,
+              "absent_days_total": 3328.9,
               "mean_fatigue": 52.9
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 1256,
-              "absent_days_per_head_annual": 19.4,
-              "absent_days_total": 2032.7,
-              "mean_fatigue": 53.0
+              "count": 1881,
+              "absent_days_per_head_annual": 21.7,
+              "absent_days_total": 3401.5,
+              "mean_fatigue": 52.9
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 1256,
-              "absent_days_per_head_annual": 22.2,
-              "absent_days_total": 2325.3,
-              "mean_fatigue": 53.0
+              "count": 1881,
+              "absent_days_per_head_annual": 22.6,
+              "absent_days_total": 3535.0,
+              "mean_fatigue": 52.7
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 1256,
-              "absent_days_per_head_annual": 24.5,
-              "absent_days_total": 2560.9,
-              "mean_fatigue": 53.0
+              "count": 1881,
+              "absent_days_per_head_annual": 26.1,
+              "absent_days_total": 4094.6,
+              "mean_fatigue": 52.8
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 1256,
-              "absent_days_per_head_annual": 24.8,
-              "absent_days_total": 2595.7,
-              "mean_fatigue": 52.9
+              "count": 1881,
+              "absent_days_per_head_annual": 27.0,
+              "absent_days_total": 4228.1,
+              "mean_fatigue": 52.8
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 1256,
-              "absent_days_per_head_annual": 24.1,
-              "absent_days_total": 2524.9,
-              "mean_fatigue": 52.9
+              "count": 1881,
+              "absent_days_per_head_annual": 24.8,
+              "absent_days_total": 3894.2,
+              "mean_fatigue": 53.2
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 1256,
-              "absent_days_per_head_annual": 19.4,
-              "absent_days_total": 2031.2,
+              "count": 1881,
+              "absent_days_per_head_annual": 21.7,
+              "absent_days_total": 3399.5,
               "mean_fatigue": 52.8
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 1256,
-              "absent_days_per_head_annual": 18.9,
-              "absent_days_total": 1974.9,
-              "mean_fatigue": 53.1
+              "count": 1881,
+              "absent_days_per_head_annual": 20.4,
+              "absent_days_total": 3202.9,
+              "mean_fatigue": 53.0
             }
           ]
         },
         "Substations and protection": {
           "label": "Substations and protection",
-          "count": 926,
+          "count": 1382,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -2284,104 +2284,104 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 926,
+              "count": 1382,
               "absent_days_per_head_annual": 17.4,
-              "absent_days_total": 1344.2,
-              "mean_fatigue": 52.6
+              "absent_days_total": 2002.7,
+              "mean_fatigue": 53.1
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 926,
-              "absent_days_per_head_annual": 17.5,
-              "absent_days_total": 1347.9,
-              "mean_fatigue": 52.7
+              "count": 1382,
+              "absent_days_per_head_annual": 18.2,
+              "absent_days_total": 2098.1,
+              "mean_fatigue": 53.1
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 926,
-              "absent_days_per_head_annual": 16.7,
-              "absent_days_total": 1285.6,
-              "mean_fatigue": 52.8
+              "count": 1382,
+              "absent_days_per_head_annual": 18.9,
+              "absent_days_total": 2176.7,
+              "mean_fatigue": 53.3
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 926,
-              "absent_days_per_head_annual": 17.8,
-              "absent_days_total": 1370.2,
-              "mean_fatigue": 52.7
+              "count": 1382,
+              "absent_days_per_head_annual": 18.0,
+              "absent_days_total": 2069.5,
+              "mean_fatigue": 53.0
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 926,
-              "absent_days_per_head_annual": 17.2,
-              "absent_days_total": 1325.1,
-              "mean_fatigue": 52.6
+              "count": 1382,
+              "absent_days_per_head_annual": 18.8,
+              "absent_days_total": 2160.0,
+              "mean_fatigue": 53.1
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 926,
-              "absent_days_per_head_annual": 17.5,
-              "absent_days_total": 1351.6,
-              "mean_fatigue": 52.8
+              "count": 1382,
+              "absent_days_per_head_annual": 18.6,
+              "absent_days_total": 2137.6,
+              "mean_fatigue": 52.9
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 926,
-              "absent_days_per_head_annual": 18.7,
-              "absent_days_total": 1443.9,
-              "mean_fatigue": 52.9
+              "count": 1382,
+              "absent_days_per_head_annual": 19.0,
+              "absent_days_total": 2190.0,
+              "mean_fatigue": 53.0
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 926,
-              "absent_days_per_head_annual": 21.0,
-              "absent_days_total": 1624.2,
-              "mean_fatigue": 52.9
+              "count": 1382,
+              "absent_days_per_head_annual": 23.1,
+              "absent_days_total": 2658.0,
+              "mean_fatigue": 53.1
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 926,
-              "absent_days_per_head_annual": 24.2,
-              "absent_days_total": 1867.3,
-              "mean_fatigue": 52.7
+              "count": 1382,
+              "absent_days_per_head_annual": 22.7,
+              "absent_days_total": 2618.5,
+              "mean_fatigue": 53.2
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 926,
-              "absent_days_per_head_annual": 21.4,
-              "absent_days_total": 1655.1,
-              "mean_fatigue": 52.8
+              "count": 1382,
+              "absent_days_per_head_annual": 21.1,
+              "absent_days_total": 2431.2,
+              "mean_fatigue": 53.1
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 926,
-              "absent_days_per_head_annual": 17.6,
-              "absent_days_total": 1359.4,
-              "mean_fatigue": 53.2
+              "count": 1382,
+              "absent_days_per_head_annual": 18.0,
+              "absent_days_total": 2072.7,
+              "mean_fatigue": 53.1
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 926,
-              "absent_days_per_head_annual": 16.1,
-              "absent_days_total": 1240.5,
-              "mean_fatigue": 52.5
+              "count": 1382,
+              "absent_days_per_head_annual": 17.4,
+              "absent_days_total": 2008.7,
+              "mean_fatigue": 53.1
             }
           ]
         },
         "Metering and customer": {
           "label": "Metering and customer",
-          "count": 687,
+          "count": 997,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -2389,104 +2389,104 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 687,
-              "absent_days_per_head_annual": 13.6,
-              "absent_days_total": 780.7,
-              "mean_fatigue": 44.5
+              "count": 997,
+              "absent_days_per_head_annual": 12.1,
+              "absent_days_total": 1009.4,
+              "mean_fatigue": 45.0
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 687,
-              "absent_days_per_head_annual": 14.2,
-              "absent_days_total": 815.8,
-              "mean_fatigue": 44.7
+              "count": 997,
+              "absent_days_per_head_annual": 12.2,
+              "absent_days_total": 1011.4,
+              "mean_fatigue": 44.9
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 687,
-              "absent_days_per_head_annual": 12.6,
-              "absent_days_total": 720.3,
-              "mean_fatigue": 44.7
+              "count": 997,
+              "absent_days_per_head_annual": 11.8,
+              "absent_days_total": 978.6,
+              "mean_fatigue": 44.6
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 687,
-              "absent_days_per_head_annual": 13.3,
-              "absent_days_total": 761.0,
-              "mean_fatigue": 44.8
+              "count": 997,
+              "absent_days_per_head_annual": 11.4,
+              "absent_days_total": 944.8,
+              "mean_fatigue": 45.1
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 687,
-              "absent_days_per_head_annual": 14.1,
-              "absent_days_total": 805.4,
-              "mean_fatigue": 44.0
+              "count": 997,
+              "absent_days_per_head_annual": 11.6,
+              "absent_days_total": 966.6,
+              "mean_fatigue": 44.8
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 687,
-              "absent_days_per_head_annual": 14.0,
-              "absent_days_total": 802.8,
-              "mean_fatigue": 44.5
+              "count": 997,
+              "absent_days_per_head_annual": 11.4,
+              "absent_days_total": 946.4,
+              "mean_fatigue": 45.2
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 687,
-              "absent_days_per_head_annual": 14.8,
-              "absent_days_total": 850.1,
-              "mean_fatigue": 44.7
+              "count": 997,
+              "absent_days_per_head_annual": 13.2,
+              "absent_days_total": 1094.9,
+              "mean_fatigue": 44.9
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 687,
-              "absent_days_per_head_annual": 16.5,
-              "absent_days_total": 945.9,
-              "mean_fatigue": 44.4
+              "count": 997,
+              "absent_days_per_head_annual": 14.1,
+              "absent_days_total": 1175.2,
+              "mean_fatigue": 45.1
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 687,
-              "absent_days_per_head_annual": 17.8,
-              "absent_days_total": 1021.4,
-              "mean_fatigue": 44.6
+              "count": 997,
+              "absent_days_per_head_annual": 16.3,
+              "absent_days_total": 1358.1,
+              "mean_fatigue": 45.0
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 687,
-              "absent_days_per_head_annual": 15.6,
-              "absent_days_total": 893.5,
-              "mean_fatigue": 44.7
+              "count": 997,
+              "absent_days_per_head_annual": 14.1,
+              "absent_days_total": 1172.2,
+              "mean_fatigue": 45.3
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 687,
-              "absent_days_per_head_annual": 15.0,
-              "absent_days_total": 860.6,
-              "mean_fatigue": 44.7
+              "count": 997,
+              "absent_days_per_head_annual": 12.4,
+              "absent_days_total": 1034.2,
+              "mean_fatigue": 44.9
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 687,
-              "absent_days_per_head_annual": 14.2,
-              "absent_days_total": 813.4,
+              "count": 997,
+              "absent_days_per_head_annual": 11.8,
+              "absent_days_total": 982.4,
               "mean_fatigue": 45.0
             }
           ]
         },
         "Network control": {
           "label": "Network control",
-          "count": 490,
+          "count": 729,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -2494,104 +2494,104 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 490,
-              "absent_days_per_head_annual": 18.2,
-              "absent_days_total": 742.2,
-              "mean_fatigue": 55.3
+              "count": 729,
+              "absent_days_per_head_annual": 18.8,
+              "absent_days_total": 1141.0,
+              "mean_fatigue": 55.1
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 490,
-              "absent_days_per_head_annual": 19.5,
-              "absent_days_total": 796.2,
-              "mean_fatigue": 55.4
+              "count": 729,
+              "absent_days_per_head_annual": 18.7,
+              "absent_days_total": 1136.1,
+              "mean_fatigue": 55.1
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 490,
-              "absent_days_per_head_annual": 19.8,
-              "absent_days_total": 806.7,
-              "mean_fatigue": 55.2
+              "count": 729,
+              "absent_days_per_head_annual": 18.7,
+              "absent_days_total": 1135.8,
+              "mean_fatigue": 54.9
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 490,
-              "absent_days_per_head_annual": 22.0,
-              "absent_days_total": 898.8,
-              "mean_fatigue": 55.8
+              "count": 729,
+              "absent_days_per_head_annual": 17.2,
+              "absent_days_total": 1043.9,
+              "mean_fatigue": 54.8
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 490,
-              "absent_days_per_head_annual": 20.0,
-              "absent_days_total": 818.1,
-              "mean_fatigue": 55.3
+              "count": 729,
+              "absent_days_per_head_annual": 18.0,
+              "absent_days_total": 1093.4,
+              "mean_fatigue": 54.9
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 490,
-              "absent_days_per_head_annual": 19.7,
-              "absent_days_total": 803.4,
-              "mean_fatigue": 54.9
+              "count": 729,
+              "absent_days_per_head_annual": 18.0,
+              "absent_days_total": 1090.8,
+              "mean_fatigue": 55.1
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 490,
-              "absent_days_per_head_annual": 23.2,
-              "absent_days_total": 947.5,
-              "mean_fatigue": 55.3
+              "count": 729,
+              "absent_days_per_head_annual": 17.6,
+              "absent_days_total": 1069.9,
+              "mean_fatigue": 54.8
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 490,
-              "absent_days_per_head_annual": 22.2,
-              "absent_days_total": 905.2,
-              "mean_fatigue": 54.4
+              "count": 729,
+              "absent_days_per_head_annual": 21.9,
+              "absent_days_total": 1333.0,
+              "mean_fatigue": 54.5
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 490,
-              "absent_days_per_head_annual": 24.1,
-              "absent_days_total": 983.5,
+              "count": 729,
+              "absent_days_per_head_annual": 22.2,
+              "absent_days_total": 1346.7,
               "mean_fatigue": 55.0
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 490,
-              "absent_days_per_head_annual": 22.5,
-              "absent_days_total": 917.0,
-              "mean_fatigue": 55.1
+              "count": 729,
+              "absent_days_per_head_annual": 20.4,
+              "absent_days_total": 1240.2,
+              "mean_fatigue": 54.7
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 490,
-              "absent_days_per_head_annual": 20.7,
-              "absent_days_total": 846.7,
-              "mean_fatigue": 54.8
+              "count": 729,
+              "absent_days_per_head_annual": 18.7,
+              "absent_days_total": 1138.3,
+              "mean_fatigue": 54.7
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 490,
-              "absent_days_per_head_annual": 20.9,
-              "absent_days_total": 854.4,
-              "mean_fatigue": 55.6
+              "count": 729,
+              "absent_days_per_head_annual": 18.4,
+              "absent_days_total": 1116.3,
+              "mean_fatigue": 54.9
             }
           ]
         },
         "Support and admin": {
           "label": "Support and admin",
-          "count": 486,
+          "count": 719,
           "membership": "frozen at baseline",
           "suppressed": false,
           "suppressed_below": null,
@@ -2599,98 +2599,98 @@
             {
               "period_start": "2025-11-01",
               "data_as_of": "2025-11-01",
-              "count": 486,
-              "absent_days_per_head_annual": 6.6,
-              "absent_days_total": 265.7,
+              "count": 719,
+              "absent_days_per_head_annual": 6.8,
+              "absent_days_total": 406.2,
               "mean_fatigue": 36.0
             },
             {
               "period_start": "2025-12-01",
               "data_as_of": "2025-12-01",
-              "count": 486,
-              "absent_days_per_head_annual": 6.4,
-              "absent_days_total": 258.6,
-              "mean_fatigue": 36.7
+              "count": 719,
+              "absent_days_per_head_annual": 6.7,
+              "absent_days_total": 404.1,
+              "mean_fatigue": 35.9
             },
             {
               "period_start": "2026-01-01",
               "data_as_of": "2026-01-01",
-              "count": 486,
-              "absent_days_per_head_annual": 7.1,
-              "absent_days_total": 287.8,
-              "mean_fatigue": 36.3
+              "count": 719,
+              "absent_days_per_head_annual": 6.9,
+              "absent_days_total": 413.3,
+              "mean_fatigue": 35.9
             },
             {
               "period_start": "2026-02-01",
               "data_as_of": "2026-02-01",
-              "count": 486,
-              "absent_days_per_head_annual": 6.9,
-              "absent_days_total": 279.9,
-              "mean_fatigue": 36.2
+              "count": 719,
+              "absent_days_per_head_annual": 7.0,
+              "absent_days_total": 421.0,
+              "mean_fatigue": 36.1
             },
             {
               "period_start": "2026-03-01",
               "data_as_of": "2026-03-01",
-              "count": 486,
+              "count": 719,
               "absent_days_per_head_annual": 6.9,
-              "absent_days_total": 278.5,
-              "mean_fatigue": 36.4
+              "absent_days_total": 411.8,
+              "mean_fatigue": 35.6
             },
             {
               "period_start": "2026-04-01",
               "data_as_of": "2026-04-01",
-              "count": 486,
-              "absent_days_per_head_annual": 6.7,
-              "absent_days_total": 272.2,
-              "mean_fatigue": 35.6
+              "count": 719,
+              "absent_days_per_head_annual": 7.4,
+              "absent_days_total": 443.8,
+              "mean_fatigue": 36.2
             },
             {
               "period_start": "2026-05-01",
               "data_as_of": "2026-05-01",
-              "count": 486,
-              "absent_days_per_head_annual": 7.1,
-              "absent_days_total": 286.2,
-              "mean_fatigue": 36.1
+              "count": 719,
+              "absent_days_per_head_annual": 7.5,
+              "absent_days_total": 450.4,
+              "mean_fatigue": 35.7
             },
             {
               "period_start": "2026-06-01",
               "data_as_of": "2026-06-01",
-              "count": 486,
-              "absent_days_per_head_annual": 7.8,
-              "absent_days_total": 315.7,
-              "mean_fatigue": 35.4
+              "count": 719,
+              "absent_days_per_head_annual": 8.8,
+              "absent_days_total": 528.5,
+              "mean_fatigue": 35.9
             },
             {
               "period_start": "2026-07-01",
               "data_as_of": "2026-07-01",
-              "count": 486,
-              "absent_days_per_head_annual": 9.4,
-              "absent_days_total": 379.6,
-              "mean_fatigue": 36.1
+              "count": 719,
+              "absent_days_per_head_annual": 9.0,
+              "absent_days_total": 537.3,
+              "mean_fatigue": 35.8
             },
             {
               "period_start": "2026-08-01",
               "data_as_of": "2026-08-01",
-              "count": 486,
-              "absent_days_per_head_annual": 7.2,
-              "absent_days_total": 290.3,
-              "mean_fatigue": 35.8
+              "count": 719,
+              "absent_days_per_head_annual": 7.6,
+              "absent_days_total": 452.8,
+              "mean_fatigue": 36.1
             },
             {
               "period_start": "2026-09-01",
               "data_as_of": "2026-09-01",
-              "count": 486,
-              "absent_days_per_head_annual": 6.6,
-              "absent_days_total": 268.3,
-              "mean_fatigue": 36.1
+              "count": 719,
+              "absent_days_per_head_annual": 7.7,
+              "absent_days_total": 462.6,
+              "mean_fatigue": 36.0
             },
             {
               "period_start": "2026-10-01",
               "data_as_of": "2026-10-01",
-              "count": 486,
-              "absent_days_per_head_annual": 5.9,
-              "absent_days_total": 240.7,
-              "mean_fatigue": 36.0
+              "count": 719,
+              "absent_days_per_head_annual": 7.1,
+              "absent_days_total": 427.4,
+              "mean_fatigue": 35.9
             }
           ]
         }

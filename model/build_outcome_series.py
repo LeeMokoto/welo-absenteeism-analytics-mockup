@@ -57,6 +57,10 @@ from welo_pipeline import roster  # noqa: E402
 from welo_pipeline.adapters.synthetic import SyntheticWorkforceAdapter  # noqa: E402
 
 N_ROWS = 5800
+# A sector whose workforce size is set elsewhere. Utilities matches the field
+# operations module and the utilities dashboard feed (8,630), so the control
+# centre's cohort counts agree with the rest of that tenant's screens.
+SECTOR_ROWS = {"utilities": 8630}
 SEED = 7
 
 # Twelve monthly periods. A month is the period because that is the cadence an
@@ -174,7 +178,8 @@ def build(sector=None):
     """
     if sector:
         import sector_cohorts
-        base_df = sector_cohorts.generate_cohort(sector, n_rows=N_ROWS, random_seed=SEED).reset_index(drop=True)
+        base_df = sector_cohorts.generate_cohort(
+            sector, n_rows=SECTOR_ROWS.get(sector, N_ROWS), random_seed=SEED).reset_index(drop=True)
     else:
         adapter = SyntheticWorkforceAdapter(
             n_rows=N_ROWS, random_seed=SEED, cohort="sa_shift_workforce"

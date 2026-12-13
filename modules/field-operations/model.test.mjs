@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   CHAPTERS,
   OVERTIME_CATEGORIES,
@@ -153,4 +154,13 @@ test("nothing in the view is written with an em dash", () => {
 test("today is taken in South African time", () => {
   assert.equal(todaySast(new Date("2026-12-13T22:30:00Z")), "2026-12-14");
   assert.equal(todaySast(new Date("2026-12-13T21:30:00Z")), "2026-12-13");
+});
+
+test("the field workforce and the utilities absence feed count the same people", () => {
+  const field = REGIONS.reduce((n, r) => n + r.workforce, 0);
+  const feed = JSON.parse(
+    readFileSync(new URL("../../model/data/outputs/dashboard_feed.utilities.json", import.meta.url), "utf8")
+  );
+  assert.equal(field, 8630);
+  assert.equal(feed.headline.covered_lives, field);
 });
