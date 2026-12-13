@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import ModuleTabs from "@/components/platform/ModuleTabs";
 import absenceModule from "@/modules/absence/module";
 import { getTenantManifest } from "@/lib/platform/tenantContext";
+import { offeredScreens } from "@/lib/platform/manifest";
 
 // Module layout: the header and screen tabs shared by every absence screen,
 // taken from the module definition so the tabs and the sidebar cannot disagree.
@@ -22,7 +23,7 @@ export default async function AbsenceLayout({ children }) {
         </p>
       </header>
 
-      <ModuleTabs screens={absenceModule.screens} />
+      <ModuleTabs screens={offeredScreens(manifest, absenceModule.screens)} />
       <div style={{ marginTop: 24 }}>{children}</div>
     </div>
   );
