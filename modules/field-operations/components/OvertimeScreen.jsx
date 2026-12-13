@@ -34,7 +34,7 @@ export default function OvertimeScreen({ history, cover, rate }) {
       <div className="grid grid-4">
         <Tile label="Overtime, last 12 months" value={<Money zar={total} compact />} unit="All regions, modelled" />
         <Tile label="Driven by absence cover" value={<Money zar={absence} compact />} unit={`${Math.round(share * 100)}% of the bill`} />
-        <Tile label="Cover overtime, next 14 days" value={<Money zar={forecast} compact />} unit={`${num(forecastHours)} hours, from the cover forecast`} />
+        <Tile label="Critical role call-in, next 14 days" value={<Money zar={forecast} compact />} unit={`${num(forecastHours)} hours, five critical roles only`} />
         <Tile label="If absence cover fell by a tenth" value={<Money zar={absence * 0.1} compact />} unit="A year, illustrative" />
       </div>
 
@@ -86,7 +86,7 @@ export default function OvertimeScreen({ history, cover, rate }) {
                 ))}
                 <th style={{ cursor: "default" }}>Total</th>
                 <th style={{ cursor: "default" }}>Absence share</th>
-                <th style={{ cursor: "default" }}>Next 14 days</th>
+                <th style={{ cursor: "default" }}>Critical role call-in, 14 days</th>
               </tr>
             </thead>
             <tbody>
@@ -109,9 +109,8 @@ export default function OvertimeScreen({ history, cover, rate }) {
           </table>
         </div>
         <p className="card-note" style={{ marginTop: 12, marginBottom: 0 }}>
-          Next 14 days is the call-in and borrowed overtime the cover forecast needs, at{" "}
-          <Money zar={rate} /> an hour. Overtime is costed at time and a half on a modelled rate,
-          not a pay scale.
+          Critical role call-in is the overtime the cover forecast needs in the next 14 days for the five critical roles, after spare people on the roster are used. It is not all absence cover. All overtime here is costed at{" "}
+          <Money zar={rate} /> an hour, time and a half on a modelled rate, not a pay scale.
         </p>
       </div>
 
