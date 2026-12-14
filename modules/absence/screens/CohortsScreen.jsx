@@ -145,7 +145,7 @@ export default function CohortsScreen({ portfolio }) {
               )}
             </tbody>
           </table>
-          <div className="indicative" style={{ marginTop: 10 }}>
+          <div className="demo-note indicative" style={{ marginTop: 10 }}>
             Cost figures indicative. Risk is modelled, not live.
           </div>
           <CurrencyNote />

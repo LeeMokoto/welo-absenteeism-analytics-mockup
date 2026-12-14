@@ -56,7 +56,7 @@ export default function AbsencePortfolioScreen({ portfolio, lens = "cohort_load"
           }
         />
       </div>
-      <div className="indicative" style={{ marginTop: 10 }}>
+      <div className="demo-note indicative" style={{ marginTop: 10 }}>
         Cost figures are indicative and pre-data. Risk is modelled, not live.
       </div>
 
@@ -169,7 +169,7 @@ export default function AbsencePortfolioScreen({ portfolio, lens = "cohort_load"
               )}
             </tbody>
           </table>
-          <div className="indicative" style={{ marginTop: 10 }}>Cost figures indicative.</div>
+          <div className="demo-note indicative" style={{ marginTop: 10 }}>Cost figures indicative.</div>
           <CurrencyNote />
         </div>
       </div>

@@ -87,7 +87,7 @@ export default function InterventionsScreen({
         ))}
       </div>
 
-      <div className="indicative long" style={{ marginTop: 10 }}>
+      <div className="demo-note indicative long" style={{ marginTop: 10 }}>
         The actions store is mocked in this tenant. Records you create are held in this browser
         only: they survive navigation, and they are gone for the next visitor. Nothing here is
         filed anywhere.
@@ -196,7 +196,7 @@ function InterventionCard({ record, dimensions, series }) {
       <Outcome record={record} series={series} />
 
       {record.source === "local" ? (
-        <div className="indicative" style={{ marginTop: 10 }}>
+        <div className="demo-note indicative" style={{ marginTop: 10 }}>
           Held in this browser only.
         </div>
       ) : null}

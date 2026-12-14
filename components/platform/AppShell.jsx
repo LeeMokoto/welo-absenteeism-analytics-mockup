@@ -79,7 +79,7 @@ export default function AppShell({ manifest, navigation, session, rate, tenants 
 
   return (
     <CurrencyProvider rate={rate}>
-    <div className="shell">
+    <div className={"shell" + (t.quietNotes ? " quiet-notes" : "")}>
       <header className="shell-header">
         <div className="shell-brand">
           <Link href="/" className="shell-mark">welo.</Link>
@@ -90,7 +90,7 @@ export default function AppShell({ manifest, navigation, session, rate, tenants 
           <span className={"shell-env " + (t.synthetic ? "is-synthetic" : "is-live")}>
             {t.environment}
           </span>
-          {t.synthetic ? (
+          {t.synthetic && !t.quietNotes ? (
             <span className="shell-synthetic">Synthetic data</span>
           ) : null}
           {t.switchable ? <TenantSwitch current={t.key} tenants={tenants} modulePaths={modulePaths} /> : null}

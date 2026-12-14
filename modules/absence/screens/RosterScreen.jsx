@@ -72,7 +72,7 @@ export default function RosterScreen({ groups }) {
     <section>
       <SectionHeader title="Roster check" sub="Rest and fatigue rules, applied to everyone on the roster" />
 
-      <div className="indicative">
+      <div className={loaded ? "indicative" : "demo-note indicative"}>
         {loaded
           ? `Checking ${loaded.name}. It was read in this browser and has not been sent anywhere.`
           : "Checking an example roster generated for this demo: four weeks, synthetic staff references. Load your own to check it instead; it is read in this browser and not sent anywhere."}

@@ -187,7 +187,7 @@ function RuleCard({ rule, result, dimensions }) {
       ) : null}
 
       {rule.source === "local" ? (
-        <div className="indicative" style={{ marginTop: 10 }}>Held in this browser only.</div>
+        <div className="demo-note indicative" style={{ marginTop: 10 }}>Held in this browser only.</div>
       ) : null}
     </div>
   );

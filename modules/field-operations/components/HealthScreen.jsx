@@ -170,11 +170,6 @@ export default function HealthScreen({ regions, depots, regionKey, regionOptions
         </div>
       </div>
 
-      <div className="indicative long" style={{ marginTop: 18 }}>
-        Modelled from directional assumptions on synthetic data. Chapter level only, cohort level
-        only: no person is named, flagged or scored, and nothing here judges whether an absence is
-        genuine. Injury on duty is counted apart and never added to sick leave.
-      </div>
     </div>
   );
 }

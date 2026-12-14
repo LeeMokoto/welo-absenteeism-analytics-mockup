@@ -83,7 +83,7 @@ export default function PlaybooksScreen({ session, canCreate, canApprove, agents
         ))}
       </div>
 
-      <div className="indicative long" style={{ marginTop: 10 }}>
+      <div className="demo-note indicative long" style={{ marginTop: 10 }}>
         The agent proposes and a person decides. Nothing here is a decision taken by the model:
         POPIA section 71 restricts decisions based solely on automated processing, and the
         approver is never the drafter. Playbooks drafted in this walkthrough are held in this
