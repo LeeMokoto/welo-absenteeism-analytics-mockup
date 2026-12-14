@@ -97,7 +97,7 @@ export default function ProposalsScreen({
         ))}
       </div>
 
-      <div className="indicative long" style={{ marginTop: 10 }}>
+      <div className="demo-note indicative long" style={{ marginTop: 10 }}>
         An agent drafts and a person decides. No agent can approve, book or send anything, and the
         person who asked for a draft cannot approve it. Proposals made in this walkthrough are held in
         this browser only; the ones marked as examples ship with the demo.
@@ -200,7 +200,7 @@ function TrackRecord({ record }) {
           </tr>
         </tbody>
       </table>
-      <div className="indicative long" style={{ marginTop: 10 }}>
+      <div className="demo-note indicative long" style={{ marginTop: 10 }}>
         A delivered saving is an observed difference against comparable cohorts, not proof the action
         caused it.
       </div>

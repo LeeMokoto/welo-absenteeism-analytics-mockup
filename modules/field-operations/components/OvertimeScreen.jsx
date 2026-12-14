@@ -32,10 +32,10 @@ export default function OvertimeScreen({ history, cover, rate }) {
   return (
     <div>
       <div className="grid grid-4">
-        <Tile label="Overtime, last 12 months" value={<Money zar={total} compact />} unit="All regions, modelled" />
+        <Tile label="Overtime, last 12 months" value={<Money zar={total} compact />} unit="All regions" />
         <Tile label="Driven by absence cover" value={<Money zar={absence} compact />} unit={`${Math.round(share * 100)}% of the bill`} />
         <Tile label="Critical role call-in, next 14 days" value={<Money zar={forecast} compact />} unit={`${num(forecastHours)} hours, five critical roles only`} />
-        <Tile label="If absence cover fell by a tenth" value={<Money zar={absence * 0.1} compact />} unit="A year, illustrative" />
+        <Tile label="If absence cover fell by a tenth" value={<Money zar={absence * 0.1} compact />} unit="A year" />
       </div>
 
       <div className="card section">
@@ -110,16 +110,11 @@ export default function OvertimeScreen({ history, cover, rate }) {
         </div>
         <p className="card-note" style={{ marginTop: 12, marginBottom: 0 }}>
           Critical role call-in is the overtime the cover forecast needs in the next 14 days for the five critical roles, after spare people on the roster are used. It is not all absence cover. All overtime here is costed at{" "}
-          <Money zar={rate} /> an hour, time and a half on a modelled rate, not a pay scale.
+          <Money zar={rate} /> an hour, time and a half.
         </p>
       </div>
 
       <CurrencyNote />
-      <div className="indicative long" style={{ marginTop: 18 }}>
-        Modelled from directional assumptions on synthetic data. The split by cause is what a
-        timesheet with an overtime reason code would give; the share of the bill that is
-        addressable is the absence cover share only.
-      </div>
     </div>
   );
 }

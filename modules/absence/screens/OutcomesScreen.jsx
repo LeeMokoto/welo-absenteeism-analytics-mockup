@@ -94,7 +94,7 @@ export default function AbsenceOutcomesScreen({ portfolio }) {
           arithmetic with nothing in it. Which one renders is decided by the
           feed's own basis field, so the screen cannot claim a targeting the
           pipeline did not do. */}
-      <div className="indicative long" style={{ marginTop: 10 }}>
+      <div className="demo-note indicative long" style={{ marginTop: 10 }}>
         Projected, not yet measured.{" "}
         {h.addressable_reduction == null ? (
           <>A benchmark reduction applied to predicted absence.</>
@@ -124,7 +124,7 @@ export default function AbsenceOutcomesScreen({ portfolio }) {
           </p>
           <Bar label="Current annual absence exposure" value={exposure} max={exposure} tone="baseline" />
           <Bar label="Projected addressable saving" value={saving} max={exposure} tone="saving" />
-          <div className="indicative" style={{ marginTop: 14 }}>
+          <div className="demo-note indicative" style={{ marginTop: 14 }}>
             The saving is a projection from a benchmark, not an outcome that has been measured.
             Measured outcomes need a baseline period and a comparison, which arrive with the
             control centre.
@@ -211,7 +211,7 @@ export default function AbsenceOutcomesScreen({ portfolio }) {
               <tr><td>ROC AUC, macro</td><td>{clf.cv_roc_auc_macro_ovr}</td></tr>
             </tbody>
           </table>
-          <div className="indicative" style={{ marginTop: 10 }}>
+          <div className="demo-note indicative" style={{ marginTop: 10 }}>
             Cross-validated on the training cohort, which is not a backtest: there is no
             held-out period, because the extract carries no time axis. The solution design
             requires a tenant model to clear a naive baseline on its own history before it
@@ -239,8 +239,8 @@ export default function AbsenceOutcomesScreen({ portfolio }) {
           </table>
           <p className="card-note" style={{ marginTop: 14, marginBottom: 0 }}>
             {num(assume.work_days_per_year)} work days per year at a day rate of{" "}
-            <Money zar={assume.day_rate_rand} />. No client data has been used to train this
-            model.
+            <Money zar={assume.day_rate_rand} />.
+            <span className="demo-note"> No client data has been used to train this model.</span>
           </p>
           <CurrencyNote />
         </div>

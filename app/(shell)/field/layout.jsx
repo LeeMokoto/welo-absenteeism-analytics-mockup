@@ -22,7 +22,7 @@ export default async function FieldLayout({ children }) {
 
   return (
     <div className="page">
-      <SyntheticBanner synthetic={manifest.tenant.synthetic} />
+      <SyntheticBanner synthetic={manifest.tenant.synthetic && !manifest.tenant.quietNotes} />
       <header style={{ paddingTop: 36, maxWidth: 760 }}>
         <div className="eyebrow">{fieldOperationsModule.label}</div>
         <h1 style={{ fontSize: 28, marginTop: 10, letterSpacing: "-0.03em" }}>
@@ -31,7 +31,7 @@ export default async function FieldLayout({ children }) {
         <p style={{ marginTop: 10, color: "var(--ink-mute)", fontSize: 14.5 }}>
           {manifest.tenant.descriptor}. Which depots will be short of qualified cover in the next
           two weeks, what that costs in overtime, and where care should go first. Every figure is
-          cohort level, modelled, and suppressed below {manifest.suppressionThreshold}.
+          cohort level, and suppressed below {manifest.suppressionThreshold}.
         </p>
       </header>
 

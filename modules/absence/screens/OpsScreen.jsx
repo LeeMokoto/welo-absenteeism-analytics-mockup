@@ -64,7 +64,7 @@ export default function AbsenceOpsScreen({ portfolio, agentsAvailable = false, t
           unit="open caseload"
         />
       </div>
-      <div className="indicative" style={{ marginTop: 10 }}>
+      <div className="demo-note indicative" style={{ marginTop: 10 }}>
         Cost figures indicative. Cover and overtime are modelled projections, not live.
       </div>
 
@@ -129,7 +129,7 @@ export default function AbsenceOpsScreen({ portfolio, agentsAvailable = false, t
               ))}
             </tbody>
           </table>
-          <div className="indicative" style={{ marginTop: 10 }}>
+          <div className="demo-note indicative" style={{ marginTop: 10 }}>
             Band names are inherited from the pipeline and are under review.
           </div>
         </div>

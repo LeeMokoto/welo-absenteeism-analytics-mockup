@@ -1103,3 +1103,10 @@ select.input {
   line-height: 1.55;
   color: var(--ink-faint);
 }
+
+/* A tenant presented without the demo's disclosure notes (quietNotes in
+   tenants.js) hides each note marked demo-note. Functional notes, such as
+   problems, notices and suppression, carry no such mark and stay. */
+.quiet-notes .demo-note {
+  display: none;
+}

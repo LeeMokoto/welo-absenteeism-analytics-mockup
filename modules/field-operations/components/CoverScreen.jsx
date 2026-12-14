@@ -56,7 +56,7 @@ export default function CoverScreen({ grid, dates, cover, rate }) {
         <Tile label="Shifts short, next 14 days" value={totals.short} unit="No qualified cover left" />
         <Tile label="Standby nights short" value={totals.standby} unit="Faults wait longer" />
         <Tile label="Shifts covered on overtime" value={overtimeShifts} unit="Call-in or borrowed" />
-        <Tile label="Cover overtime, next 14 days" value={<Money zar={totals.rand} compact />} unit={`${totals.hours} hours, modelled`} />
+        <Tile label="Cover overtime, next 14 days" value={<Money zar={totals.rand} compact />} unit={`${totals.hours} hours`} />
       </div>
 
       <div className="card section">
@@ -157,11 +157,6 @@ export default function CoverScreen({ grid, dates, cover, rate }) {
 
       {region && day ? <DayDetail region={region} day={day} rate={rate} /> : null}
 
-      <div className="indicative long" style={{ marginTop: 18 }}>
-        Modelled from directional assumptions on synthetic data. Regions are named for the
-        provinces they serve; depots, headcounts and every figure are illustrative. This screen
-        shows roles and gaps only: it never shows who is off, or why.
-      </div>
     </div>
   );
 }
