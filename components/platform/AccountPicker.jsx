@@ -61,7 +61,7 @@ export default function AccountPicker({ accounts }) {
 
         <div className="signin-brand">
           <span className="shell-mark">welo.</span>
-          <span className="shell-product">Workforce Health Platform</span>
+          <span className="shell-product">Workforce Capacity Platform</span>
         </div>
 
         <h1 className="signin-title">Pick an account</h1>

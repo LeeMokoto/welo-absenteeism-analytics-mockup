@@ -740,6 +740,13 @@ select.input {
   color: var(--ink-faint);
   padding: 0 10px 7px;
 }
+/* A module's name, where one navigation group holds more than one module. */
+.nav-module {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  padding: 6px 10px 3px;
+}
 .nav-item {
   display: flex;
   align-items: center;
@@ -820,6 +827,9 @@ select.input {
   }
   .nav-item {
     white-space: nowrap;
+  }
+  .nav-module {
+    display: none;
   }
   .nav-foot {
     display: none;

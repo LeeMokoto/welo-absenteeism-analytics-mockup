@@ -7,7 +7,7 @@ import { PERMISSIONS } from "@/lib/platform/roles";
 import { getTenantManifest } from "@/lib/platform/tenantContext";
 
 export const metadata = {
-  title: "Overview | Welo Workforce Health Platform",
+  title: "Overview | Welo Workforce Capacity Platform",
 };
 
 // The platform's landing screen: what this tenant runs and where the weight
