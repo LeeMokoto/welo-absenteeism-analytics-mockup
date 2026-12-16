@@ -1,0 +1,15 @@
+run_name: capacity_garment_v1
+random_seed: 7
+
+source:
+  adapter: garment
+  path: data/public/garment/garments_worker_productivity.csv
+
+# Starting parameters. The fatigue slope is re-estimated from the data by
+# capacity.validate.calibrate; heat and presenteeism have no data in this source.
+params:
+  overtime_allowance_h: 2.0
+
+output:
+  series_csv: data/outputs/capacity_series.garment.csv
+  report_json: reports/capacity_validation.garment.json

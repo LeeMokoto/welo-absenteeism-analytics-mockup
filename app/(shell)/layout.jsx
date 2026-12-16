@@ -7,6 +7,7 @@ import { readRate } from "@/lib/platform/currency";
 import { availableTenants, getTenantManifest } from "@/lib/platform/tenantContext";
 import { getManifest } from "@/lib/platform/manifest";
 import { ALL_MODULES } from "@/modules/registry";
+import { moduleEnabled } from "@/lib/platform/navigation";
 
 /*
   Server layout: reads the tenant manifest and the session, and hands the shell
@@ -39,7 +40,7 @@ export default async function ShellLayout({ children }) {
   const modulePaths = Object.fromEntries(
     tenants.map(({ key }) => {
       const m = getManifest({ tenant: key }).modules;
-      const off = ALL_MODULES.filter((mod) => !m[mod.enabledBy]);
+      const off = ALL_MODULES.filter((mod) => !moduleEnabled(mod, { modules: m }));
       // A module's screens share its first path segment (/sick-leave/...).
       return [key, off.map((mod) => "/" + String(mod.screens?.[0]?.href || "").split("/")[1]).filter((p) => p !== "/")];
     })
