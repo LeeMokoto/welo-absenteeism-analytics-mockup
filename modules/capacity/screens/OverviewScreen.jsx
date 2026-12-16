@@ -209,14 +209,14 @@ export default function CapacityOverview({ feed, tenant }) {
               <div className="cap-card-action">{o.action}</div>
               <div className="cap-card-foot">
                 <strong>+{hours(o.recoverable_hours_month)} a month</strong>
-                <Link href="/control-centre" className="cap-link">Review →</Link>
+                <Link href={`/actions?action=open-${o.driver}`} className="cap-link">Review →</Link>
               </div>
             </div>
           ))}
         </div>
         <p className="cap-foot">
           Each figure is the capacity the change recovers on the hours already planned, worked out by running
-          the same model with and without it. Proposals go to the control centre for approval.
+          the same model with and without it. Each one waits in the control centre for a person to approve it.
         </p>
       </section>
 

@@ -46,6 +46,7 @@ test("percentages, hours and points read the way the canvas shows them", () => {
   assert.equal(pct(0.88, 0), "88%");
   assert.equal(pct(null), "n/a");
   assert.equal(hours(32510), "32,510 h");
+  assert.equal(hours(-10), "\u221210 h");
   assert.equal(points(-0.7), "−0.7 pts");
   assert.equal(points(1.24), "+1.2 pts");
   assert.equal(points(-0.04), "0.0 pts");

@@ -38,6 +38,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import minimize_scalar
 
+import capacity_sections as C
 from capacity import synthetic as S
 from capacity.compute import CapacityParams, compute_capacity
 
@@ -45,7 +46,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "data" / "outputs"
 
 AS_OF = date(2026, 12, 16)
-HISTORY_DAYS = 182
+HISTORY_DAYS = 350
 FORECAST_DAYS = 14
 HEATMAP_DAYS = 14
 THRESHOLD = 5
@@ -374,6 +375,8 @@ def opportunities(cap: pd.DataFrame, crews: pd.DataFrame, profile: S.TenantProfi
                      f"crews {names} run {pat.cycle.count(1)} in a row with {int(round(pat.short_rests_28d))} short rests",
             "action": f"Move the site's night crews to a 4-on, 4-off pattern from {start.day} {start:%B}",
             "crews": int(len(long)),
+            "owner": "Mine manager" if "Mine" in site else "Site manager",
+            "group_label": f"{site} night crews",
             "scenario": {"pattern_swap": {cid: "night4" for cid in long["crew_id"]}},
         })
 
@@ -394,6 +397,10 @@ def opportunities(cap: pd.DataFrame, crews: pd.DataFrame, profile: S.TenantProfi
             "title": f"Sick leave in {site_name} {w['unit'].lower()} crews is up {rise:.1f} points over 3 weeks",
             "action": "Run the respiratory check with occupational health and pre-book relief cover",
             "crews": int(((crews["site"] == w["site"]) & (crews["unit"] == w["unit"])).sum()),
+            "owner": "Occupational health",
+            "clinical": "occupational health",
+            "crew_ids": crews.loc[(crews["site"] == w["site"]) & (crews["unit"] == w["unit"])
+                                  & (crews["size"] >= THRESHOLD), "crew_id"].tolist(),
             "scenario": {"wave_relief": 0.6},
         })
 
@@ -414,6 +421,8 @@ def opportunities(cap: pd.DataFrame, crews: pd.DataFrame, profile: S.TenantProfi
         "title": f"{site_name} reports the highest at-work impairment in the {month_label} pulse",
         "action": f"Offer the on-site musculoskeletal clinic and re-pulse in {next_pulse}",
         "crews": len(hot),
+        "owner": "Occupational health",
+        "clinical": "occupational health",
         "scenario": {"impairment_scale": {c: 0.6 for c in hot}},
     })
 
@@ -423,22 +432,59 @@ def opportunities(cap: pd.DataFrame, crews: pd.DataFrame, profile: S.TenantProfi
     # as recovered (or lost) would price the roster, not the health effect.
     horizon = pd.date_range(start=start, periods=ACTION_HORIZON_DAYS)
     base_acc, _ = _sum_effective(profile, crews, horizon, rates, params, S.Scenario(), ACTION_DRAWS, 101)
+    names = {x.key: x.name for x in profile.sites}
     for o in found:
         sc = S.Scenario(start=start, **o["scenario"])
         acc, _ = _sum_effective(profile, crews, horizon, rates, params, sc, ACTION_DRAWS, 101)
-        o["recoverable_hours_month"] = recovered_hours(base_acc, acc)
+        o["recoverable_hours_month"], o["recoverable_range"] = recovered_range(base_acc, acc)
         o["start"] = start.isoformat()
+        o["site_name"] = names[o["site"]]
+        o["key"] = f"open-{o['driver']}"
+        o["crew_ids"] = sorted(set(o["scenario"].get("pattern_swap", {})) | set(o["scenario"].get("impairment_scale", {}))
+                               | set(o.get("crew_ids", [])))
+        if o["driver"] == "fatigue":
+            ids = o["crew_ids"]
+            mask = np.isin(crews["crew_id"].to_numpy(), ids)
+            o["after_fatigue_share"] = float(acc["fatigue"][:, mask, :].sum() / acc["planned"][:, mask, :].sum())
     return found
 
 
 def recovered_hours(before: dict, after: dict, mask=None) -> int:
     """Capacity regained, in hours, on the planned hours before the change."""
+    return recovered_range(before, after, mask)[0]
+
+
+def recovered_range(before: dict, after: dict, mask=None) -> tuple[int, list]:
+    """The mean recovery and its 10th to 90th percentile across paired draws.
+
+    Both runs use the same seed, so draw k with the change is compared with
+    draw k without it, and the range is the uncertainty in the change, not the
+    noise between two unrelated runs."""
     sl = (slice(None), mask if mask is not None else slice(None), slice(None))
-    p0, e0 = before["planned"][sl].sum(axis=(1, 2)).mean(), before["effective"][sl].sum(axis=(1, 2)).mean()
-    p1, e1 = after["planned"][sl].sum(axis=(1, 2)).mean(), after["effective"][sl].sum(axis=(1, 2)).mean()
-    if not p0 or not p1:
-        return 0
-    return int(round(_h((e1 / p1 - e0 / p0) * p0), -2))
+    p0, e0 = before["planned"][sl].sum(axis=(1, 2)), before["effective"][sl].sum(axis=(1, 2))
+    p1, e1 = after["planned"][sl].sum(axis=(1, 2)), after["effective"][sl].sum(axis=(1, 2))
+    if not p0.mean() or not p1.mean():
+        return 0, [0, 0]
+    mean = _h((e1.mean() / p1.mean() - e0.mean() / p0.mean()) * p0.mean())
+    per = np.array([_h((e1[k] / p1[k] - e0[k] / p0[k]) * p0[k]) for k in range(len(p0))])
+    lo, hi = np.percentile(per, RANGE)
+    return int(round(mean, -1)), [int(round(lo, -1)), int(round(hi, -1))]
+
+
+def price_past_actions(profile, crews, rates, params) -> dict:
+    """What each past action was expected to return, priced at its start: the
+    model run over the following 28 days with the action and without it."""
+    out = {}
+    for a in profile.past_actions:
+        horizon = pd.date_range(start=pd.Timestamp(a.start), periods=ACTION_HORIZON_DAYS)
+        mask = np.isin(crews["crew_id"].to_numpy(), a.crew_ids(crews))
+        sim_kw = dict(draws=ACTION_DRAWS)
+        without = S.simulate(profile, crews, horizon, AS_OF, rates, np.random.default_rng(303), None,
+                             exclude=frozenset({a.key}), **sim_kw)
+        with_ = S.simulate(profile, crews, horizon, AS_OF, rates, np.random.default_rng(303), None, **sim_kw)
+        hours_, rng_ = recovered_range(capacity_arrays(without, params), capacity_arrays(with_, params), mask)
+        out[a.key] = {"hours": hours_, "range": rng_}
+    return out
 
 
 def _combined(found: list) -> S.Scenario:
@@ -581,8 +627,21 @@ def build(tenant: str = "base") -> dict:
     windows = {k: window_summary(cap, crews, profile, end, n, WINDOW_LABELS[k]) for k, n in WINDOWS.items()}
     found = opportunities(cap, crews, profile, rates, params, end, month_label)
     fc = forecast(crews, profile, rates, params, found)
+
+    returning = set(days[sim["returning"]])
+    fatigue_opp = next((o for o in found if o["driver"] == "fatigue"), None)
+    check = C.roster_check(cap, crews, end, fatigue_opp, fatigue_opp["after_fatigue_share"]) if fatigue_opp else None
+    measured = C.measure_actions(cap, crews, profile, end, price_past_actions(profile, crews, rates, params),
+                                 profile.cost_per_hour_rand)
+    drivers = {
+        "absence": C.absence_section(cap, crews, profile, end, returning),
+        "fatigue": C.fatigue_section(cap, crews, profile, end, found, check),
+        "pulse": C.pulse_section(cap, crews, profile, end, sim, days),
+    }
+    queue = C.action_queue(found, measured, crews)
     for o in found:
-        o.pop("scenario")
+        for k in ("scenario", "crew_ids", "after_fatigue_share", "group_label", "clinical"):
+            o.pop(k, None)
 
     reportable = crews[crews["size"] >= THRESHOLD]
     return {
@@ -607,6 +666,9 @@ def build(tenant: str = "base") -> dict:
         "opportunities": found,
         "recoverable_hours_month": int(sum(o["recoverable_hours_month"] for o in found)),
         "forecast": fc,
+        "drivers": drivers,
+        "actions": queue,
+        "recovered": measured,
         "method": method,
     }
 

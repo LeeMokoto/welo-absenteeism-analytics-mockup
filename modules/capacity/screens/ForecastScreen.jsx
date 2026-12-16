@@ -151,7 +151,7 @@ export default function ForecastScreen({ feed, tenant }) {
                   <td className="num strong is-low">{pct(p.ratio)}</td>
                   <td className="num">{groupInt(p.short_hours)} h</td>
                   <td>{p.driver}</td>
-                  <td><Link href="/control-centre" className="cap-link">{p.response}</Link></td>
+                  <td><Link href="/actions" className="cap-link">{p.response}</Link></td>
                 </tr>
               ))}
             </tbody>

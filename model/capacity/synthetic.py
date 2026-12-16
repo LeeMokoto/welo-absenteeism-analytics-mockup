@@ -44,7 +44,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # South African public holidays across the history and forecast windows. A
 # holiday that falls on a Sunday is observed on the Monday.
 SA_PUBLIC_HOLIDAYS = {
-    "2026-03-21", "2026-04-03", "2026-04-06", "2026-04-27", "2026-05-01",
+    "2026-01-01", "2026-03-21", "2026-04-03", "2026-04-06", "2026-04-27", "2026-05-01",
     "2026-06-16", "2026-08-10", "2026-09-24", "2026-12-16", "2026-12-25",
     "2026-12-26", "2027-01-01", "2027-03-22",
 }
@@ -130,6 +130,39 @@ class Site:
 
 
 @dataclass
+class PastAction:
+    """An action already taken, built into the history so it can be measured.
+
+    The crews' roster and rates today are the state after the action. Before
+    ``start`` they were in the before-state: an older roster pattern, or extra
+    fatigue points. After it, absence or at-work impairment may be scaled.
+    Leaving an action out of a run (``exclude`` in ``simulate``) means it never
+    happened: the before-state holds throughout. That is how an action's
+    expected effect is priced, and why it is the counterfactual the
+    measurement in build_capacity_feeds estimates.
+    """
+
+    key: str
+    title: str
+    driver: str
+    site: str
+    start: str                       # ISO date
+    patterns: tuple = ()             # which of the site's crews: by pattern; empty means all
+    change: str = ""                 # what changed, in a sentence
+    owner: str = "Site manager"      # a role, never a person
+    pattern_before: str | None = None
+    fatigue_points_before: float = 0.0
+    absence_scale: float = 1.0
+    impairment_scale: float = 1.0
+
+    def crew_ids(self, crews: pd.DataFrame) -> list:
+        m = crews["site"] == self.site
+        if self.patterns:
+            m &= crews["pattern"].isin(self.patterns)
+        return crews.loc[m, "crew_id"].tolist()
+
+
+@dataclass
 class TenantProfile:
     key: str
     name: str
@@ -152,6 +185,11 @@ class TenantProfile:
     # crews with high at-work impairment, by site key: (count, impairment)
     impaired: dict = field(default_factory=dict)
     pulse_response_rate: float = 0.64
+    # what the pulse says impairment comes from, by site: cause -> share
+    pulse_causes: dict = field(default_factory=dict)
+    # share who worked while unwell at least twice in 4 weeks, by site
+    worked_unwell: dict = field(default_factory=dict)
+    past_actions: list = field(default_factory=list)
     seed: int = 41
 
 
@@ -186,9 +224,50 @@ MINING_AND_POWER = TenantProfile(
     disruption_note="Breakdowns, load curtailment, waiting",
     fatigue_note="Short rests and long night runs",
     impaired={"mine-a-ug": (4, 0.045)},
+    pulse_causes={
+        "mine-a-ug": {"Sleep": 0.34, "Back, neck": 0.36, "Colds, flu": 0.14, "Stress": 0.16},
+        "mine-b-oc": {"Sleep": 0.26, "Back, neck": 0.38, "Colds, flu": 0.18, "Stress": 0.18},
+        "ps-2": {"Sleep": 0.24, "Back, neck": 0.22, "Colds, flu": 0.32, "Stress": 0.22},
+        "ps-1": {"Sleep": 0.26, "Back, neck": 0.24, "Colds, flu": 0.24, "Stress": 0.26},
+        "mine-a-pp": {"Sleep": 0.28, "Back, neck": 0.30, "Colds, flu": 0.20, "Stress": 0.22},
+        "eng": {"Sleep": 0.22, "Back, neck": 0.30, "Colds, flu": 0.20, "Stress": 0.28},
+    },
+    worked_unwell={"mine-a-ug": 0.41, "mine-b-oc": 0.36, "ps-2": 0.38, "ps-1": 0.33,
+                   "mine-a-pp": 0.34, "eng": 0.29},
+    past_actions=[
+        PastAction("flu-ps1", "Flu vaccination drive, Power Station 1", "absence", "ps-1", "2026-05-04",
+                   change="On-site flu vaccination for every crew before winter",
+                   owner="Occupational health", absence_scale=0.86),
+        PastAction("standby-eng", "Standby rota capped at 1 week in 3, engineering", "fatigue", "eng",
+                   "2026-09-07", patterns=("swing",),
+                   change="No crew on standby more than one week in three", owner="Engineering manager",
+                   fatigue_points_before=9.0),
+        PastAction("plant-nights", "Plant crews moved off 10-night runs", "fatigue", "mine-a-pp", "2026-10-05",
+                   patterns=("night4",), change="Night crews moved from 10 on, 4 off to 4 on, 4 off",
+                   owner="Plant manager", pattern_before="night10"),
+        PastAction("back-clinic-oc", "Pre-shift stretch and back clinic, Mine B opencast", "presenteeism",
+                   "mine-b-oc", "2026-11-02", change="A physiotherapist on site twice a week",
+                   owner="Occupational health", impairment_scale=0.92),
+        PastAction("swing-lock-ug", "Swing roster locked 48 hours ahead, Mine A underground", "fatigue",
+                   "mine-a-ug", "2026-12-07", patterns=("swing",),
+                   change="Swing shifts fixed 48 hours before they start", owner="Mine manager",
+                   fatigue_points_before=3.0),
+    ],
 )
 
 PROFILES = {"base": MINING_AND_POWER}
+
+# How each pattern reads on a screen.
+PATTERN_NAMES = {
+    "day5": "Day, 5 on 2 off",
+    "day6": "Day, 6 on 1 off",
+    "cont4": "Day, 4 on 4 off",
+    "night4": "Night, 4 on 4 off",
+    "night7": "Night, 7 on 7 off",
+    "night10": "Night, 10 on 4 off",
+    "night11": "Night, 11 on 3 off",
+    "swing": "Swing shift",
+}
 
 # Crew letters, without I and O, which read as numbers.
 _LETTERS = [c for c in "ABCDEFGHJKLMNPQRSTUVWXYZ"]
@@ -330,6 +409,7 @@ def simulate(
     rng: np.random.Generator,
     scenario: Scenario | None = None,
     draws: int = 1,
+    exclude: frozenset = frozenset(),
 ) -> dict:
     """Draw crew-days. Returns arrays shaped (draws, crews, days) plus the
     deterministic inputs, so a forecast can take many draws at once."""
@@ -348,8 +428,30 @@ def simulate(
     notice = np.zeros((n_c, n_d))
     split = np.zeros((n_c, n_d))
     late = np.zeros((n_c, n_d))
+    # Past actions: before-state on days before each one started (or always,
+    # for an action left out of this run), after-state from its start.
+    ids = crews["crew_id"].to_numpy()
+    base_keys = np.empty((n_c, n_d), dtype=object)
+    base_keys[:] = crews["pattern"].to_numpy()[:, None]
+    fatigue_before = np.zeros((n_c, n_d))
+    absence_after = np.ones((n_c, n_d))
+    impairment_after = np.ones((n_c, n_d))
+    for a in profile.past_actions:
+        rows = np.isin(ids, a.crew_ids(crews))
+        after = np.zeros(n_d, dtype=bool) if a.key in exclude else np.asarray(days >= pd.Timestamp(a.start))
+        before = ~after
+        if a.pattern_before:
+            base_keys[np.ix_(rows, before)] = a.pattern_before
+        fatigue_before[np.ix_(rows, before)] += a.fatigue_points_before
+        absence_after[np.ix_(rows, after)] *= a.absence_scale
+        impairment_after[np.ix_(rows, after)] *= a.impairment_scale
+
     for i, c in enumerate(crews.itertuples()):
-        for key, mask in ((c.pattern, ~active), (sc.pattern_swap.get(c.crew_id, c.pattern), active)):
+        keys = base_keys[i].copy()
+        if c.crew_id in sc.pattern_swap:
+            keys[active] = sc.pattern_swap[c.crew_id]
+        for key in set(keys):
+            mask = keys == key
             p = PATTERNS[key]
             o = p.on(day_index, weekday, c.offset)
             r = p.run_length(day_index, weekday, c.offset)
@@ -375,7 +477,7 @@ def simulate(
     # draw: it is part of the measured score, not of the uncertainty.
     daily = np.random.default_rng([profile.seed, 5]).normal(0, DAILY_FATIGUE_SD, (n_c, n_d))
     # a crew's fatigue sits at its department's mean, moved by its roster
-    fatigue = np.clip(dept_fatigue + roster_points + run_points + daily, 0, 100)
+    fatigue = np.clip(dept_fatigue + roster_points + run_points + daily + fatigue_before, 0, 100)
 
     size = crews["size"].to_numpy()[:, None].astype(float)
     scheduled = np.where(on, size, 0.0)
@@ -390,10 +492,12 @@ def simulate(
         * np.where(returning, RETURN_FACTOR, 1.0)[None, :]
         * (1 + ABSENCE_PER_FATIGUE_POINT * (fatigue - dept_fatigue))
         * wave
+        * absence_after
     )
     p_abs = np.clip(p_abs, 0, 0.6)
 
     impairment, pulse_response = _impairment(profile, crews, days)
+    impairment = impairment * impairment_after
     for crew_id, k in sc.impairment_scale.items():
         i = int(np.flatnonzero(crews["crew_id"].to_numpy() == crew_id)[0])
         impairment[i, active] = impairment[i, active] * k

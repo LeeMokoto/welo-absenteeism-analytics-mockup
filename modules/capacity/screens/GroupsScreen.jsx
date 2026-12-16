@@ -161,7 +161,7 @@ export default function GroupsScreen({ feed, tenant, initialSite = null }) {
               <div>{sel.why}</div>
             </div>
             {sel.action !== "No action needed" ? (
-              <Link href="/control-centre" className="cap-button">{sel.action}</Link>
+              <Link href="/actions" className="cap-button">{sel.action}</Link>
             ) : (
               <div className="cap-sub">No action needed</div>
             )}

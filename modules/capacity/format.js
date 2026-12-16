@@ -18,7 +18,8 @@ function utc(iso) {
 
 export function groupInt(value) {
   const n = Math.round(Number(value) || 0);
-  const sign = n < 0 ? "-" : "";
+  // A true minus sign, which lines up with the digits and reads as a number.
+  const sign = n < 0 ? "\u2212" : "";
   return sign + Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
