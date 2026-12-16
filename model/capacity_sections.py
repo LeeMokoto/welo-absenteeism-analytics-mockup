@@ -1,0 +1,394 @@
+"""The driver, action and recovered sections of the capacity feed.
+
+Split from build_capacity_feeds.py, which assembles the feed. Everything here
+reads the measured crew-day history (``cap``, from capacity.compute) and, where
+a counterfactual is needed, runs the generator again with and without one
+change. Crew and site level only, and nothing here describes a person.
+
+- ``absence_section``, ``fatigue_section``, ``pulse_section``: the three driver
+  pages.
+- ``measure_actions``: what each past action returned, measured against
+  comparison crews (a difference in differences, with crews frozen at the
+  start), and confirmed only when its whole interval is above zero.
+- ``action_queue``: the control centre's list, open proposals and past actions
+  together, each with its expected recovery, how it will be measured and the
+  checks it passed.
+"""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+import pandas as pd
+
+from capacity import synthetic as S
+
+THRESHOLD = 5
+FATIGUE_THRESHOLD = 0.025      # a crew losing more than this share to fatigue is flagged
+MEASURE_DAYS = 90              # the window either side of an action's start
+MIN_POST_DAYS = 28             # an action needs this long before its first read
+N_BOOT = 300
+
+
+def _h(minutes) -> float:
+    return float(minutes) / 60.0
+
+
+def _share(part, whole):
+    return round(float(part) / float(whole), 4) if whole else None
+
+
+def _window(cap: pd.DataFrame, end: pd.Timestamp, days: int) -> pd.DataFrame:
+    start = end - pd.Timedelta(days=days - 1)
+    return cap[(cap["period_date"] >= start) & (cap["period_date"] <= end)]
+
+
+def _reportable(crews: pd.DataFrame) -> pd.DataFrame:
+    return crews[crews["size"] >= THRESHOLD]
+
+
+# --- Absence -------------------------------------------------------------------
+
+def absence_section(cap: pd.DataFrame, crews: pd.DataFrame, profile, end: pd.Timestamp, returning) -> dict:
+    last28 = _window(cap, end, 28)
+    hist = _window(cap, end, 91)
+    planned = last28["planned_minutes"].sum()
+    absent = (last28["scheduled_headcount"] - last28["present_headcount"]).clip(lower=0).sum()
+
+    # Weekly absence share by site, last 13 weeks.
+    weeks = pd.date_range(end=end, periods=13, freq="7D")
+    series = []
+    for s in profile.sites:
+        g = hist[hist["site"] == s.key]
+        vals = []
+        for w in weeks:
+            wk = g[(g["period_date"] > w - pd.Timedelta(days=7)) & (g["period_date"] <= w)]
+            vals.append(_share(wk["absence_minutes"].sum(), wk["planned_minutes"].sum()))
+        series.append({"site": s.name, "values": vals})
+
+    # Weekday pattern and the return after a public holiday, over the quarter.
+    wd = hist.assign(weekday=hist["period_date"].dt.weekday)
+    by_day = wd.groupby("weekday")[["absence_minutes", "planned_minutes"]].sum()
+    weekday = [_share(by_day.loc[i, "absence_minutes"], by_day.loc[i, "planned_minutes"]) if i in by_day.index
+               else None for i in range(7)]
+    year = cap.assign(ret=cap["period_date"].isin(returning), weekday=cap["period_date"].dt.weekday)
+    work = year[year["weekday"] < 5]
+    ret = work[work["ret"]]
+    usual = work[~work["ret"]]
+    return_uplift = (_share(ret["absence_minutes"].sum(), ret["planned_minutes"].sum()) or 0) / \
+        (_share(usual["absence_minutes"].sum(), usual["planned_minutes"].sum()) or 1) - 1
+
+    # Groups whose absence rose most: site by unit where a site has units,
+    # otherwise site by roster pattern. Reportable crews only.
+    rep = _reportable(crews).copy()
+    rep["group"] = np.where(rep["unit"].notna(), rep["site_name"] + " · " + rep["unit"].fillna("") + " crews",
+                            rep["site_name"] + " · " + rep["pattern"].map(S.PATTERN_NAMES).str.lower())
+    keyed = cap.merge(rep[["crew_id", "group"]], on="crew_id")
+    recent = _window(keyed, end, 21)
+    before = keyed[(keyed["period_date"] <= end - pd.Timedelta(days=21))
+                   & (keyed["period_date"] > end - pd.Timedelta(days=77))]
+    r = recent.groupby("group")[["absence_minutes", "planned_minutes"]].sum()
+    b = before.groupby("group")[["absence_minutes", "planned_minutes"]].sum()
+    crews_in = rep.groupby("group").size()
+    rising = []
+    for gname in r.index.intersection(b.index):
+        now = r.loc[gname, "absence_minutes"] / r.loc[gname, "planned_minutes"]
+        then = b.loc[gname, "absence_minutes"] / b.loc[gname, "planned_minutes"]
+        rising.append({"group": gname, "crews": int(crews_in[gname]), "now": round(float(now), 4),
+                       "before": round(float(then), 4), "rise_points": round(float(now - then) * 100, 1)})
+    rising.sort(key=lambda x: -x["rise_points"])
+
+    return {
+        "hours": round(_h(last28["absence_minutes"].sum())),
+        "share": _share(last28["absence_minutes"].sum(), planned),
+        "sick_share": _share(last28["sick_absent"].sum(), absent),
+        "monday_uplift": round(float(weekday[0] / np.mean([w for w in weekday[1:5] if w]) - 1), 3)
+        if weekday[0] else None,
+        "return_uplift": round(float(return_uplift), 3),
+        "weeks": [w.date().isoformat() for w in weeks],
+        "by_site": series,
+        "weekday": weekday,
+        "rising": [x for x in rising if x["rise_points"] > 0][:5],
+    }
+
+
+# --- Fatigue -------------------------------------------------------------------
+
+def _runs(pattern: str) -> int:
+    c = S.PATTERNS[pattern].cycle
+    best = cur = 0
+    for v in c + c:
+        cur = cur + 1 if v else 0
+        best = max(best, cur)
+    return min(best, len(c))
+
+
+def _on_share(pattern: str) -> float:
+    c = S.PATTERNS[pattern].cycle
+    return sum(c) / len(c)
+
+
+def fatigue_section(cap: pd.DataFrame, crews: pd.DataFrame, profile, end: pd.Timestamp, found: list,
+                    roster_check: dict | None) -> dict:
+    last28 = _window(cap, end, 28)
+    rep = _reportable(crews)
+    lr = last28[last28["crew_id"].isin(rep["crew_id"])]
+    planned = last28["planned_minutes"].sum()
+
+    per_crew = lr.groupby("crew_id")[["fatigue_minutes", "planned_minutes"]].sum()
+    per_crew = per_crew["fatigue_minutes"] / per_crew["planned_minutes"]
+    over = int((per_crew > FATIGUE_THRESHOLD).sum())
+
+    # Loss per shift by consecutive night, from the quarter's night shifts.
+    q = _window(cap, end, 91)
+    nights = q[q["crew_id"].isin(crews.loc[crews["pattern"].map(lambda k: S.PATTERNS[k].night), "crew_id"])]
+    nights = nights[nights["available_minutes"] > 0]
+    curve = []
+    for n, g in nights.groupby("run_length"):
+        if n >= 1 and len(g) >= 10:
+            curve.append({"night": int(n), "loss": round(float(g["fatigue_minutes"].sum() / g["available_minutes"].sum()), 4),
+                          "shifts": int(len(g))})
+
+    patterns = []
+    for key, g in rep.groupby("pattern"):
+        pat = S.PATTERNS[key]
+        lp = lr[lr["crew_id"].isin(g["crew_id"])]
+        patterns.append({
+            "pattern": S.PATTERN_NAMES[key],
+            "crews": int(len(g)),
+            "short_rests": round(pat.short_rests_28d, 1),
+            "late_finishes": 0.85 if pat.night else 0.10,
+            "longest_run": _runs(key),
+            "fatigue_loss": _share(lp["fatigue_minutes"].sum(), lp["planned_minutes"].sum()),
+        })
+    patterns.sort(key=lambda p: -(p["fatigue_loss"] or 0))
+
+    longest = rep.assign(run=rep["pattern"].map(_runs))
+    longest = longest[longest["pattern"].map(lambda k: S.PATTERNS[k].night)]
+    top = longest[longest["run"] == longest["run"].max()]
+
+    return {
+        "hours": round(_h(last28["fatigue_minutes"].sum())),
+        "share": _share(last28["fatigue_minutes"].sum(), planned),
+        "planned_hours": round(_h(planned)),
+        "crews_over_threshold": over,
+        "crews_reportable": int(len(rep)),
+        "threshold": FATIGUE_THRESHOLD,
+        "short_rests_28d": int(round(rep["pattern"].map(lambda k: S.PATTERNS[k].short_rests_28d).sum())),
+        "longest_night_run": int(top["run"].max()) if len(top) else 0,
+        "longest_run_crews": f"{top['site_name'].iloc[0]} crews " + " and ".join(top["crew"].str.replace("Crew ", "", regex=False))
+        if len(top) else None,
+        "curve": curve,
+        "patterns": patterns,
+        "roster_check": roster_check,
+    }
+
+
+def roster_check(cap: pd.DataFrame, crews: pd.DataFrame, end: pd.Timestamp, opportunity: dict,
+                 after_fatigue_share: float) -> dict:
+    """Now against proposed, for the fatigue opportunity's crews."""
+    ids = list(opportunity["scenario"]["pattern_swap"])
+    target = crews[crews["crew_id"].isin(ids)]
+    new = next(iter(opportunity["scenario"]["pattern_swap"].values()))
+    lr = _window(cap, end, 28)
+    lr = lr[lr["crew_id"].isin(ids)]
+    now_key = target["pattern"].mode().iloc[0]
+    # Keeping every night covered: crews needed rise with the share of nights each works less.
+    need = len(target) * (np.mean([_on_share(k) for k in target["pattern"]]) / _on_share(new))
+    extra = max(0, math.ceil(need - len(target) - 1e-9))
+    return {
+        "group": opportunity["group_label"],
+        "crews": int(len(target)),
+        "now": {"pattern": S.PATTERN_NAMES[now_key],
+                "short_rests": round(float(target["pattern"].map(lambda k: S.PATTERNS[k].short_rests_28d).mean()), 1),
+                "longest_run": int(target["pattern"].map(_runs).max()),
+                "fatigue_loss": _share(lr["fatigue_minutes"].sum(), lr["planned_minutes"].sum())},
+        "proposed": {"pattern": S.PATTERN_NAMES[new],
+                     "short_rests": S.PATTERNS[new].short_rests_28d,
+                     "longest_run": _runs(new),
+                     "fatigue_loss": round(after_fatigue_share, 4)},
+        "extra_crews_needed": extra,
+        "recoverable_hours_month": opportunity["recoverable_hours_month"],
+    }
+
+
+# --- Pulse ---------------------------------------------------------------------
+
+def pulse_section(cap: pd.DataFrame, crews: pd.DataFrame, profile, end: pd.Timestamp, sim: dict,
+                  days: pd.DatetimeIndex) -> dict:
+    rep = _reportable(crews)
+    months = pd.PeriodIndex(days, freq="M")
+    latest = months[-1]
+    month_list = sorted(set(months))[-6:]
+    trend = []
+    for m in month_list:
+        g = cap[pd.PeriodIndex(cap["period_date"], freq="M") == m]
+        trend.append({"month": m.strftime("%b"), "share": _share(g["presenteeism_minutes"].sum(), g["planned_minutes"].sum())})
+
+    j = np.flatnonzero(months == latest)[0]
+    rep_mask = np.isin(crews["crew_id"].to_numpy(), rep["crew_id"].to_numpy())
+    reported = int(np.sum(~np.isnan(sim["impairment"][rep_mask, j])))
+    people = int(rep["size"].sum())
+    rate = sim["pulse_response"].get(str(latest))
+
+    g = cap[pd.PeriodIndex(cap["period_date"], freq="M") == latest]
+    by_site = []
+    causes = None
+    for s in profile.sites:
+        gs = g[(g["site"] == s.key) & g["crew_id"].isin(rep["crew_id"])]
+        total = _share(gs["presenteeism_minutes"].sum(), gs["planned_minutes"].sum()) or 0
+        mix = profile.pulse_causes.get(s.key, {})
+        causes = causes or list(mix)
+        by_site.append({"site": s.name, "total": round(total, 4),
+                        "causes": {c: round(total * mix.get(c, 0), 4) for c in causes}})
+    by_site.sort(key=lambda r: -r["total"])
+    weights = {s.key: int(rep.loc[rep["site"] == s.key, "size"].sum()) for s in profile.sites}
+    unwell = sum(profile.worked_unwell.get(k, 0) * w for k, w in weights.items()) / max(sum(weights.values()), 1)
+    return {
+        "month": latest.strftime("%B"),
+        "answered": int(round(people * (rate or 0))),
+        "people": people,
+        "response_rate": rate,
+        "crews_reported": reported,
+        "crews_reportable": int(len(rep)),
+        "share": trend[-1]["share"],
+        "trend": trend,
+        "causes": causes or [],
+        "by_site": by_site,
+        "worked_unwell": round(unwell, 3),
+    }
+
+
+# --- Actions: measurement and the queue ----------------------------------------
+
+def _did(cap: pd.DataFrame, target: list, comparison: list, start: pd.Timestamp, end: pd.Timestamp,
+         rng: np.random.Generator) -> dict:
+    pre = cap[(cap["period_date"] < start) & (cap["period_date"] >= start - pd.Timedelta(days=MEASURE_DAYS))]
+    post_end = min(end, start + pd.Timedelta(days=MEASURE_DAYS))
+    post = cap[(cap["period_date"] >= start) & (cap["period_date"] <= post_end)]
+
+    def sums(frame, ids):
+        g = frame[frame["crew_id"].isin(ids)].groupby("crew_id")[["effective_minutes", "planned_minutes"]].sum()
+        return g.reindex(ids).fillna(0.0).to_numpy()
+
+    tp, tq, cp, cq = sums(pre, target), sums(post, target), sums(pre, comparison), sums(post, comparison)
+
+    def est(ti, ci):
+        r = lambda a: a[:, 0].sum() / a[:, 1].sum()  # noqa: E731
+        return (r(tq[ti]) - r(tp[ti])) - (r(cq[ci]) - r(cp[ci]))
+
+    point = est(np.arange(len(target)), np.arange(len(comparison)))
+    boots = [est(rng.integers(0, len(target), len(target)), rng.integers(0, len(comparison), len(comparison)))
+             for _ in range(N_BOOT)]
+    lo, hi = np.quantile(boots, [0.05, 0.95])
+    post_days = (post_end - start).days + 1
+    planned_month = tq[:, 1].sum() / post_days * 30
+    return {"points": point, "lo": lo, "hi": hi, "planned_month_minutes": planned_month, "post_days": post_days,
+            "post_planned_minutes": tq[:, 1].sum()}
+
+
+def _monthly(cap: pd.DataFrame, ids: list, months: list) -> list:
+    g = cap[cap["crew_id"].isin(ids)]
+    per = g.groupby(pd.PeriodIndex(g["period_date"], freq="M"))[["effective_minutes", "planned_minutes"]].sum()
+    return [_share(per.loc[m, "effective_minutes"], per.loc[m, "planned_minutes"]) if m in per.index else None
+            for m in months]
+
+
+def measure_actions(cap: pd.DataFrame, crews: pd.DataFrame, profile, end: pd.Timestamp, expected: dict,
+                    cost_per_hour: float, seed: int = 31) -> dict:
+    rng = np.random.default_rng(seed)
+    targeted = {cid for a in profile.past_actions for cid in a.crew_ids(crews)}
+    rep = _reportable(crews)
+    out, series = [], None
+    for a in profile.past_actions:
+        start = pd.Timestamp(a.start)
+        target = [c for c in a.crew_ids(crews) if c in set(rep["crew_id"])]
+        dept = crews.loc[crews["crew_id"].isin(target), "department"].iloc[0]
+        comparison = rep[(rep["department"] == dept) & ~rep["crew_id"].isin(targeted)]["crew_id"].tolist()
+        site = next(s.name for s in profile.sites if s.key == a.site)
+        row = {"key": a.key, "title": a.title, "driver": a.driver, "site": site, "start": a.start,
+               "crews": len(target), "comparison_crews": len(comparison), "change": a.change,
+               "owner": a.owner, "expected_hours_month": expected[a.key]["hours"],
+               "expected_range": expected[a.key]["range"]}
+        if (end - start).days + 1 < MIN_POST_DAYS:
+            row.update({"result": "Measuring",
+                        "first_read": (start + pd.Timedelta(days=30)).date().isoformat()})
+            out.append(row)
+            continue
+        d = _did(cap, target, comparison, start, end, rng)
+        month = d["planned_month_minutes"]
+
+        def h(x, month=month):
+            return int(round(_h(x * month), -1))
+        confirmed = d["lo"] > 0
+        row.update({
+            "result": "Confirmed" if confirmed else "Inconclusive",
+            "difference_points": round(d["points"] * 100, 2),
+            "measured_hours_month": h(d["points"]),
+            "measured_range": [h(d["lo"]), h(d["hi"])],
+            "recovered_hours": int(round(_h(d["points"] * d["post_planned_minutes"]), -1)) if confirmed else 0,
+            "post_days": d["post_days"],
+        })
+        out.append(row)
+        if confirmed and (series is None or d["points"] > series["difference"]):
+            months = pd.period_range(start - pd.DateOffset(months=3), end, freq="M")
+            series = {"key": a.key, "title": a.title, "difference": d["points"],
+                      "months": [m.strftime("%b") for m in months],
+                      "start_month": start.strftime("%b"),
+                      "target": _monthly(cap, target, list(months)),
+                      "comparison": _monthly(cap, comparison, list(months)),
+                      "target_label": f"{site} ({len(target)} crews)",
+                      "comparison_label": f"{len(comparison)} comparison crews in the same department"}
+    confirmed = [r for r in out if r["result"] == "Confirmed"]
+    recovered = sum(r["recovered_hours"] for r in confirmed)
+    measuring = [r for r in out if r["result"] == "Measuring"]
+    if series:
+        series.pop("difference")
+    return {
+        "since": profile.past_actions[0].start if profile.past_actions else None,
+        "hours_recovered": recovered,
+        "value_rand": round(recovered * cost_per_hour),
+        "measured": len(out) - len(measuring),
+        "confirmed": len(confirmed),
+        "inconclusive": sum(r["result"] == "Inconclusive" for r in out),
+        "measuring": len(measuring),
+        "first_read": measuring[0]["first_read"] if measuring else None,
+        "actions": out,
+        "series": series,
+    }
+
+
+def action_queue(found: list, measured: dict, crews: pd.DataFrame) -> list:
+    """The control centre's list: open proposals first, then past actions."""
+    rep = set(_reportable(crews)["crew_id"])
+    size = crews.set_index("crew_id")["size"]
+    queue = []
+    for o in found:
+        ids = o["crew_ids"]
+        queue.append({
+            "key": o["key"], "status": "Waiting for approval", "driver": o["driver"], "site": o["site_name"],
+            "title": o["action"], "why": o["title"], "change": o["action"],
+            "crews": o["crews"], "owner": o["owner"],
+            "expected_hours_month": o["recoverable_hours_month"], "expected_range": o["recoverable_range"],
+            "measured_by": "Capacity of these crews against comparison crews in the same department, "
+                           "with crews fixed at the start; first read 30 days after the change.",
+            "checks": {"crews_only": True,
+                       "min_group": bool(ids) and all(c in rep and size[c] >= THRESHOLD for c in ids),
+                       "clinical": o.get("clinical", "none")},
+        })
+    for a in measured["actions"]:
+        status = {"Measuring": "Measuring"}.get(a["result"], "Measured")
+        queue.append({
+            "key": a["key"], "status": status, "result": a["result"], "driver": a["driver"], "site": a["site"],
+            "title": a["title"], "why": None, "change": a["change"], "crews": a["crews"], "owner": a["owner"],
+            "start": a["start"], "expected_hours_month": a["expected_hours_month"],
+            "expected_range": a["expected_range"],
+            "measured_hours_month": a.get("measured_hours_month"), "measured_range": a.get("measured_range"),
+            "first_read": a.get("first_read"),
+            "measured_by": f"Capacity of these crews against {a['comparison_crews']} comparison crews in the same "
+                           "department, with crews fixed at the start.",
+            "checks": {"crews_only": True, "min_group": True,
+                       "clinical": "occupational health" if a["owner"] == "Occupational health" else "none"},
+        })
+    return queue

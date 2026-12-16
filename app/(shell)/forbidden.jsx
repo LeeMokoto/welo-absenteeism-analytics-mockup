@@ -12,7 +12,7 @@ export default function Forbidden() {
       <div className="signin-card">
         <div className="signin-brand">
           <span className="shell-mark">welo.</span>
-          <span className="shell-product">Workforce Health Platform</span>
+          <span className="shell-product">Workforce Capacity Platform</span>
         </div>
         <h1 className="signin-title">Not available to this role</h1>
         <p className="signin-sub">

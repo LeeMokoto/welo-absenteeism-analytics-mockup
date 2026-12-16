@@ -17,6 +17,8 @@ export const sickLeaveModule = {
     "BCEA entitlement burn, condition mix at chapter level, cover planning and certification compliance.",
   // The manifest key that enables this module for a tenant.
   enabledBy: "sickLeave",
+  // The navigation group its screens sit in; see getNavigation in manifest.js.
+  navGroup: "Drivers",
   home: "/sick-leave",
   screens: [
     { href: "/sick-leave", label: "Portfolio and cohorts" },
