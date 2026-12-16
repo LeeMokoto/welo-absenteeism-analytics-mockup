@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Money } from "@/components/platform/Currency";
-import { LOSS_META, dayMonth, hours, lossesFor, pct, points } from "../format";
+import { LOSS_META, dayLabel, dayMonth, hours, lossesFor, pct, points, temp, tempDelta } from "../format";
 
 /*
   Productive capacity overview.
@@ -22,8 +22,9 @@ const PERIODS = [
   ["four_weeks", "4 weeks"],
   ["quarter", "Quarter"],
 ];
-// How each period reads in a sentence.
+// How each period reads in a sentence. A season is read from its start.
 const SPAN = { week: "7 days", four_weeks: "4 weeks", quarter: "13 weeks" };
+const spanOf = (period, w) => (w.label === "Season" ? null : SPAN[period]);
 
 const LOSS_NOTES = {
   absence: (w) =>
@@ -42,7 +43,9 @@ const LOSS_NOTES = {
   disruption: (w, feed) => feed.notes?.disruption,
 };
 
-const DRIVER_TAG = { absence: "Absence", fatigue: "Fatigue", heat: "Heat", presenteeism: "Presenteeism" };
+const DRIVER_TAG = {
+  absence: "Absence", fatigue: "Fatigue", heat: "Heat", presenteeism: "Presenteeism", acclimatization: "Acclimatization",
+};
 
 export default function CapacityOverview({ feed, tenant }) {
   const [period, setPeriod] = useState("four_weeks");
@@ -52,6 +55,13 @@ export default function CapacityOverview({ feed, tenant }) {
   const units = [...new Set(w.sites.map((s) => s.output_unit))];
   const worst = w.sites[0];
   const quiet = tenant.quietNotes;
+  const span = spanOf(period, w);
+  const site = tenant.siteSingular;
+  const Site = site[0].toUpperCase() + site.slice(1);
+  const output = (feed.cost_basis || "").includes("output");
+  // "a month" or "this week": how far ahead the open actions are priced.
+  const horizon = feed.action_horizon || "a month";
+  const horizonTitle = horizon === "a month" ? "this month" : horizon;
 
   return (
     <>
@@ -59,14 +69,14 @@ export default function CapacityOverview({ feed, tenant }) {
         <div>
           <h1 className="cap-title">Productive capacity</h1>
           <p className="cap-sub">
-            {tenant.name} · {feed.sites} sites · {feed.crews} {tenant.groupLabel.toLowerCase()} ·{" "}
-            last {SPAN[period]} to {dayMonth(w.end)}
+            {tenant.name} · {feed.sites} {tenant.siteLabel.toLowerCase()} · {feed.crews} {tenant.groupLabel.toLowerCase()} ·{" "}
+            {span ? `last ${span}` : `${w.label.toLowerCase()} from ${dayMonth(w.start)}`} to {dayMonth(w.end)}
           </p>
         </div>
         <div className="cap-toggle" role="group" aria-label="Period">
           {PERIODS.map(([key, label]) => (
             <button key={key} type="button" aria-pressed={period === key} onClick={() => setPeriod(key)}>
-              {label}
+              {feed.windows[key]?.label || label}
             </button>
           ))}
         </div>
@@ -83,7 +93,7 @@ export default function CapacityOverview({ feed, tenant }) {
           <div className="cap-tile-label">Productive capacity</div>
           <div className="cap-tile-value">{pct(w.capacity_ratio)}</div>
           <div className={"cap-tile-foot" + (w.trend_points < 0 ? " is-down" : "")}>
-            {points(w.trend_points)} vs the previous {SPAN[period]}
+            {w.trend_points == null ? "no earlier period to compare" : `${points(w.trend_points)} vs the previous ${span}`}
           </div>
         </div>
         <div className="cap-tile">
@@ -94,16 +104,16 @@ export default function CapacityOverview({ feed, tenant }) {
           </div>
         </div>
         <div className="cap-tile">
-          <div className="cap-tile-label">Cost of lost capacity</div>
+          <div className="cap-tile-label">{output ? "Output lost to health" : "Cost of lost capacity"}</div>
           <div className="cap-tile-value"><Money zar={w.cost_rand} compact /></div>
           <div className="cap-tile-foot">
-            at <Money zar={feed.cost_per_hour_rand} /> per loaded hour
+            at <Money zar={feed.cost_per_hour_rand} /> {feed.cost_basis || "per loaded hour"}
           </div>
         </div>
         <div className="cap-tile is-dark">
           <div className="cap-tile-label">Recoverable with open actions</div>
           <div className="cap-tile-value">{hours(feed.recoverable_hours_month)}</div>
-          <div className="cap-tile-foot">a month, from {feed.opportunities.length} proposed actions</div>
+          <div className="cap-tile-foot">{horizon}, from {feed.opportunities.length} proposed actions</div>
         </div>
       </section>
 
@@ -151,9 +161,11 @@ export default function CapacityOverview({ feed, tenant }) {
         </div>
       </section>
 
+      {feed.drivers?.heat ? <HeatOutlook heat={feed.drivers.heat} units={tenant.units} /> : null}
+
       <section aria-labelledby="cap-sites" className="cap-panel is-flush">
         <div className="cap-panel-head is-padded">
-          <h2 id="cap-sites">By site</h2>
+          <h2 id="cap-sites">By {site}</h2>
           <Link href={`/capacity/groups?site=${worst.key}`} className="cap-link">
             Open {tenant.groupLabel.toLowerCase()} view →
           </Link>
@@ -162,7 +174,7 @@ export default function CapacityOverview({ feed, tenant }) {
           <table className="cap-table">
             <thead>
               <tr>
-                <th scope="col">Site</th>
+                <th scope="col">{Site}</th>
                 <th scope="col" className="num">{tenant.groupLabel}</th>
                 <th scope="col" className="num">Capacity</th>
                 {losses.filter((k) => k !== "disruption").map((k) => (
@@ -193,14 +205,14 @@ export default function CapacityOverview({ feed, tenant }) {
           </table>
         </div>
         <p className="cap-foot">
-          Output vs plan is measured in {units.join(", ").replace(/, ([^,]*)$/, " and $1")}, depending on the site.
-          Trend is points of capacity against the previous period. Red marks a site below the{" "}
+          Output vs plan is measured in {units.join(", ").replace(/, ([^,]*)$/, " and $1")}, depending on the {site}.
+          Trend is points of capacity against the previous period. Red marks a {site} below the{" "}
           {pct(feed.target_ratio, 0)} target.
         </p>
       </section>
 
       <section aria-labelledby="cap-act">
-        <h2 id="cap-act" className="cap-h2">Where capacity can be recovered this month</h2>
+        <h2 id="cap-act" className="cap-h2">Where capacity can be recovered {horizonTitle}</h2>
         <div className="cap-cards">
           {feed.opportunities.map((o) => (
             <div key={o.driver} className="cap-card">
@@ -208,8 +220,8 @@ export default function CapacityOverview({ feed, tenant }) {
               <div className="cap-card-title">{o.title}</div>
               <div className="cap-card-action">{o.action}</div>
               <div className="cap-card-foot">
-                <strong>+{hours(o.recoverable_hours_month)} a month</strong>
-                <Link href={`/actions?action=open-${o.driver}`} className="cap-link">Review →</Link>
+                <strong>+{hours(o.recoverable_hours_month)} {horizon}</strong>
+                <Link href={`/actions?action=${o.key}`} className="cap-link">Review →</Link>
               </div>
             </div>
           ))}
@@ -220,13 +232,26 @@ export default function CapacityOverview({ feed, tenant }) {
         </p>
       </section>
 
-      {feed.synthetic && !quiet && feed.method ? <MethodNote method={feed.method} /> : null}
+      {feed.synthetic && !quiet && feed.method ? <MethodNote method={feed.method} units={tenant.units} /> : null}
     </>
   );
 }
 
-function MethodNote({ method }) {
+function MethodNote({ method, units }) {
   const asPct = (v) => (v * 100).toFixed(3) + "%";
+  if (method.driver === "heat") {
+    // Per degree in the tenant's units: a slope per degree C is 1.8 times one per degree F.
+    const per = (v) => (v / tempDelta(1, units) * 100).toFixed(2) + "%";
+    const deg = units === "imperial" ? "\u00b0F" : "\u00b0C";
+    return (
+      <p className="cap-method">
+        How heat is costed: its effect is estimated from output, within each crew, at {per(method.estimated_per_point)} of
+        working time per {deg} of WBGT above {temp(method.reference_score, units)}, averaged across the shift (90% interval{" "}
+        {per(method.ci90[0])} to {per(method.ci90[1])}). This data is synthetic, so the true value is known:{" "}
+        {per(method.true_per_point)}.{method.applied ? "" : " The interval includes no effect, so none is applied."}
+      </p>
+    );
+  }
   return (
     <p className="cap-method">
       How fatigue is costed: its effect is estimated from output, within each crew, at {asPct(method.estimated_per_point)} of working time per point of fatigue score above{" "}
@@ -234,5 +259,32 @@ function MethodNote({ method }) {
       {" "}This data is synthetic, so the true value is known: {asPct(method.true_per_point)}.
       {method.applied ? "" : " The interval includes no effect, so none is applied."}
     </p>
+  );
+}
+
+function HeatOutlook({ heat, units }) {
+  const days = heat.focus_days;
+  const max = Math.max(...days.map((d) => d.loss || 0), 0.01);
+  return (
+    <section aria-labelledby="cap-heat" className="cap-panel">
+      <div className="cap-panel-head">
+        <h2 id="cap-heat">Heat outlook · {heat.focus_ranch}</h2>
+        <span>Daily maximum WBGT and expected capacity loss</span>
+      </div>
+      <div className="cap-outlook">
+        {days.map((d) => (
+          <div key={d.date} className="cap-outlook-day">
+            <span className="cap-outlook-dow">{dayLabel(d.date).slice(0, 3)}</span>
+            <strong className={d.max_c >= 30.56 ? "is-low" : ""}>{temp(d.max_c, units)}</strong>
+            <span className="cap-meter"><span style={{ width: `${Math.round(((d.loss || 0) / max) * 100)}%` }} /></span>
+            <span className="cap-outlook-loss">{d.loss == null ? "no shifts" : pct(d.loss)}</span>
+          </div>
+        ))}
+      </div>
+      <p className="cap-foot">
+        Loss starts above {temp(heat.threshold_c, units)} WBGT. The curve is fitted on this grower&apos;s output per crew-hour.{" "}
+        <Link href="/drivers/heat" className="cap-link">Heat and acclimatization →</Link>
+      </p>
+    </section>
   );
 }

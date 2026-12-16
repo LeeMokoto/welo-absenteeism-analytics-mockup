@@ -56,7 +56,7 @@ export default function GroupsScreen({ feed, tenant, initialSite = null }) {
           </p>
         </div>
         <label className="cap-select">
-          Site
+          {tenant.siteSingular[0].toUpperCase() + tenant.siteSingular.slice(1)}
           <select
             value={siteKey}
             onChange={(e) => {

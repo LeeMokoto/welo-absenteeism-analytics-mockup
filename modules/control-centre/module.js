@@ -17,6 +17,8 @@ export const controlCentreModule = {
   summary:
     "Act on cohorts and measure whether it worked. Interventions, playbooks, alert rules and outcomes, all at cohort level, with targeting held to stricter rules than reporting and measurement held to comparators frozen in advance.",
   enabledBy: "controlCentre",
+  // Its cohort screens read the absence portfolio and series.
+  requires: ["absence"],
   // The navigation group its screens sit in; see getNavigation in manifest.js.
   navGroup: "Act",
   home: "/control-centre",

@@ -152,6 +152,8 @@ python build_capacity_feeds.py        # every tenant with a profile; today Minin
 
 Every number in these feeds is modelled on synthetic data, and the feed says so (`synthetic: true`).
 
+**Agriculture (`capacity_feed.agriculture.json`).** Demo Valley Growers: 48 picking and packhouse crews on five field blocks, through the 2026 harvest to 16 August. Heat is its fatigue-type driver. Each crew-day's heat is the mean WBGT excess above 80 F across its own shift window (`wbgt_shift_c`), scaled up for crews in their first days of the season (`heat_sensitivity`), and its cost per degree is estimated from output the same way as fatigue's: 4.00% of shift time per degree C against a true 4.0%. Weather is modelled (a seasonal maximum, a regional anomaly and the heat events the demo shows); a file at `data/public/weather/agriculture_wbgt.csv` (date, hour, ranch, wbgt_c) replaces it where it has values, and the feed's `weather_source` says which. Past actions that do not target heat are measured with modelled heat loss added back, so a comparison block's different weather is not read as the action's effect.
+
 ## Repository layout at a glance
 
 ```text

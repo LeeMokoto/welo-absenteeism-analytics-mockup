@@ -18,7 +18,9 @@ export const capacityDriversModule = {
   home: "/drivers/absence",
   screens: [
     { href: "/drivers/absence", label: "Absence" },
-    { href: "/drivers/fatigue", label: "Fatigue", labelFrom: "driverLabel" },
+    // One of these two, by the tenant's driver: roster fatigue, or heat.
+    { href: "/drivers/fatigue", label: "Fatigue", labelFrom: "driverLabel", exceptVariant: ["heat"] },
+    { href: "/drivers/heat", label: "Heat and acclimatization", onlyVariant: ["heat"] },
     { href: "/drivers/pulse", label: "Presenteeism pulse" },
   ],
   agents: [],

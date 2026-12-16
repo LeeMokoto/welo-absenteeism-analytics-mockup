@@ -263,13 +263,13 @@ def pulse_section(cap: pd.DataFrame, crews: pd.DataFrame, profile, end: pd.Times
 # --- Actions: measurement and the queue ----------------------------------------
 
 def _did(cap: pd.DataFrame, target: list, comparison: list, start: pd.Timestamp, end: pd.Timestamp,
-         rng: np.random.Generator) -> dict:
+         rng: np.random.Generator, numerator: str = "effective_minutes") -> dict:
     pre = cap[(cap["period_date"] < start) & (cap["period_date"] >= start - pd.Timedelta(days=MEASURE_DAYS))]
     post_end = min(end, start + pd.Timedelta(days=MEASURE_DAYS))
     post = cap[(cap["period_date"] >= start) & (cap["period_date"] <= post_end)]
 
     def sums(frame, ids):
-        g = frame[frame["crew_id"].isin(ids)].groupby("crew_id")[["effective_minutes", "planned_minutes"]].sum()
+        g = frame[frame["crew_id"].isin(ids)].groupby("crew_id")[[numerator, "planned_minutes"]].sum()
         return g.reindex(ids).fillna(0.0).to_numpy()
 
     tp, tq, cp, cq = sums(pre, target), sums(post, target), sums(pre, comparison), sums(post, comparison)
@@ -316,14 +316,25 @@ def measure_actions(cap: pd.DataFrame, crews: pd.DataFrame, profile, end: pd.Tim
                         "first_read": (start + pd.Timedelta(days=30)).date().isoformat()})
             out.append(row)
             continue
-        d = _did(cap, target, comparison, start, end, rng)
+        # For a heat tenant, an action that does not target heat is measured
+        # with the modelled heat loss added back: comparison crews often work
+        # another ranch, and its weather would otherwise be read as the
+        # action's effect. Heat loss comes from measured WBGT, so this removes
+        # weather, not the action.
+        numerator = "effective_minutes"
+        if profile.heat is not None and a.driver != "heat":
+            numerator = "effective_ex_heat"
+            cap = cap.assign(effective_ex_heat=cap["effective_minutes"] + cap["heat_minutes"])
+        d = _did(cap, target, comparison, start, end, rng, numerator)
         month = d["planned_month_minutes"]
 
         def h(x, month=month):
             return int(round(_h(x * month), -1))
         confirmed = d["lo"] > 0
+        # Confirmed only when the whole interval is above zero; worse when the
+        # whole interval is below it; inconclusive otherwise.
         row.update({
-            "result": "Confirmed" if confirmed else "Inconclusive",
+            "result": "Confirmed" if confirmed else ("Worse" if d["hi"] < 0 else "Inconclusive"),
             "difference_points": round(d["points"] * 100, 2),
             "measured_hours_month": h(d["points"]),
             "measured_range": [h(d["lo"]), h(d["hi"])],
@@ -333,6 +344,10 @@ def measure_actions(cap: pd.DataFrame, crews: pd.DataFrame, profile, end: pd.Tim
         out.append(row)
         if confirmed and (series is None or d["points"] > series["difference"]):
             months = pd.period_range(start - pd.DateOffset(months=3), end, freq="M")
+            # Leave out the months before any data, such as the months before a season.
+            t_m, c_m = _monthly(cap, target, list(months)), _monthly(cap, comparison, list(months))
+            first = next(i for i, (x, y) in enumerate(zip(t_m, c_m, strict=True)) if x is not None or y is not None)
+            months = months[first:]
             series = {"key": a.key, "title": a.title, "difference": d["points"],
                       "months": [m.strftime("%b") for m in months],
                       "start_month": start.strftime("%b"),
@@ -352,6 +367,7 @@ def measure_actions(cap: pd.DataFrame, crews: pd.DataFrame, profile, end: pd.Tim
         "measured": len(out) - len(measuring),
         "confirmed": len(confirmed),
         "inconclusive": sum(r["result"] == "Inconclusive" for r in out),
+        "worse": sum(r["result"] == "Worse" for r in out),
         "measuring": len(measuring),
         "first_read": measuring[0]["first_read"] if measuring else None,
         "actions": out,
@@ -392,3 +408,87 @@ def action_queue(found: list, measured: dict, crews: pd.DataFrame) -> list:
                        "clinical": "occupational health" if a["owner"] == "Occupational health" else "none"},
         })
     return queue
+
+
+# --- Heat ----------------------------------------------------------------------
+
+def _ranch_name(key: str) -> str:
+    return key.replace("ranch-", "Ranch ").title() if key else key
+
+
+def _clock(h: float) -> str:
+    return f"{int(h):02d}:{int(round((h % 1) * 60)):02d}"
+
+
+def heat_section(cap: pd.DataFrame, crews: pd.DataFrame, profile, rates: dict, params, found: list) -> dict:
+    """The heat page: the week's outlook by ranch, the hottest day hour by
+    hour with both shift windows, and the crews still acclimatizing."""
+    H = profile.heat
+    slope = params.heat_loss_per_degree
+    as_of = pd.Timestamp(profile.as_of)
+    week = pd.date_range(start=as_of + pd.Timedelta(days=1), periods=7)
+    sim = S.simulate(profile, crews, week, profile.as_of, rates, np.random.default_rng(404))
+    sites = {x.key: x for x in profile.sites}
+    rep = crews["size"].to_numpy() >= THRESHOLD
+    outdoor = crews["site"].map(lambda k: not sites[k].indoor).to_numpy()
+    ranch_of = crews["site"].map(lambda k: sites[k].ranch).to_numpy()
+    share = np.clip(sim["heat_excess"] * slope * sim["heat_sensitivity"], 0, H.cap)
+    sched = sim["scheduled"]
+
+    def loss(mask, j):
+        w = sched[mask, j]
+        return round(float((share[mask, j] * w).sum() / w.sum()), 4) if w.sum() else None
+
+    outlook = {}
+    for ranch, wx in sim["weather"].items():
+        mask = rep & outdoor & (ranch_of == ranch)
+        outlook[ranch] = [{"date": d.date().isoformat(), "max_c": round(float(wx["daily"][j]), 2), "loss": loss(mask, j)}
+                          for j, d in enumerate(week)]
+    focus = max(outlook, key=lambda r: sum(x["loss"] or 0 for x in outlook[r]))
+    days = outlook[focus]
+    j = int(np.argmax([x["max_c"] for x in days]))
+    hourly = sim["weather"][focus]["hourly"][j:j + 1]
+    mask = rep & outdoor & (ranch_of == focus) & (sched[:, j] > 0)
+
+    # Early start on that day for the same crews, from the same weather.
+    early_excess = H.shift_excess(hourly, H.early_start_h, H.early_hours)[0]
+    sens = sim["heat_sensitivity"][mask, j]
+    w = sched[mask, j]
+    loss_early = float((np.clip(early_excess * slope * sens, 0, H.cap) * w).sum() / w.sum()) if w.sum() else None
+
+    t = np.arange(H.standard_start_h, H.standard_start_h + H.standard_hours, 0.25)
+    vals = np.interp(t, np.arange(24), hourly[0])
+    hot = t[vals >= 29.44]
+    days_in = sim["days_in_season"][:, 0]
+    groups = [("Joined this week", "1 to 5", days_in <= 5, "Start at 20% of a full shift, adding 20% a day"),
+              ("Weeks 2 and 3", "6 to 20", (days_in > 5) & (days_in <= 20), "Full shifts on the early start"),
+              ("Seasoned", "Over 20", days_in > 20, "Full shifts on the early start")]
+    started = sim["on"].any(axis=1) | (days_in >= 1)
+    return {
+        "focus_ranch": _ranch_name(focus),
+        "threshold_c": H.threshold_c,
+        "outlook": [{"ranch": _ranch_name(r), "days": v} for r, v in sorted(outlook.items())],
+        "focus_days": days,
+        "hottest": {
+            "date": days[j]["date"],
+            "max_c": days[j]["max_c"],
+            "loss_standard": days[j]["loss"],
+            "loss_early": round(loss_early, 4) if loss_early is not None else None,
+            "hours_above_85": round(float(len(hot) * 0.25), 2),
+            "above_from": _clock(hot.min()) if len(hot) else None,
+            "above_to": _clock(hot.max() + 0.25) if len(hot) else None,
+            "crews_acclimatizing": int(((sim["days_in_season"][:, j] <= 5) & rep & outdoor & (sched[:, j] > 0)).sum()),
+            "hourly": [{"hour": h, "c": round(float(hourly[0][h]), 2)} for h in range(4, 18)],
+        },
+        "windows": {
+            "standard": f"{_clock(H.standard_start_h)} to {_clock(H.standard_start_h + H.standard_hours)}",
+            "early": f"{_clock(H.early_start_h)} to {_clock(H.early_start_h + H.early_hours)}",
+            "standard_start": H.standard_start_h, "standard_hours": H.standard_hours,
+            "early_start": H.early_start_h, "early_hours": H.early_hours,
+        },
+        "acclimatization": [
+            {"group": g, "days": d, "crews": int((m & rep & started).sum()), "plan": plan,
+             "breaks": "Rest, shade and water every hour"}
+            for g, d, m, plan in groups
+        ],
+    }

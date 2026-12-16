@@ -78,12 +78,14 @@ export default function RecoveredScreen({ feed, tenant }) {
         <div className="cap-tile">
           <div className="cap-tile-label">Value</div>
           <div className="cap-tile-value"><Money zar={r.value_rand} compact /></div>
-          <div className="cap-tile-foot">at <Money zar={feed.cost_per_hour_rand} /> per loaded hour</div>
+          <div className="cap-tile-foot">at <Money zar={feed.cost_per_hour_rand} /> {feed.cost_basis || "per loaded hour"}</div>
         </div>
         <div className="cap-tile">
           <div className="cap-tile-label">Actions measured</div>
           <div className="cap-tile-value">{r.confirmed} of {r.measured}</div>
-          <div className="cap-tile-foot">confirmed; {r.inconclusive} inconclusive</div>
+          <div className="cap-tile-foot">
+            confirmed; {r.inconclusive} inconclusive{r.worse ? `; ${r.worse} worse` : ""}
+          </div>
         </div>
         <div className="cap-tile">
           <div className="cap-tile-label">Still measuring</div>
@@ -151,8 +153,8 @@ export default function RecoveredScreen({ feed, tenant }) {
           </table>
         </div>
         <p className="cap-foot">
-          A result is confirmed only when its whole range is above zero. Inconclusive results are not counted in
-          hours recovered. Expected figures were priced at the start by running the model with and without the change.
+          A result is confirmed only when its whole range is above zero, and marked worse only when its whole range is
+          below. Inconclusive results are not counted in hours recovered. Expected figures were priced at the start by running the model with and without the change.
         </p>
       </section>
     </>

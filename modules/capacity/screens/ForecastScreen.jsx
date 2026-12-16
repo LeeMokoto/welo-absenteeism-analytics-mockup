@@ -22,15 +22,18 @@ export default function ForecastScreen({ feed, tenant }) {
   const site = fc.sites[siteKey];
   const series = withActions ? site.with_actions : site.planned;
 
+  // A rest day (nothing rostered) has no forecast and is left out of the figures.
+  const worked = series.filter((p) => p.ratio != null);
   const ratios = series.map((p) => p.ratio);
-  const totalPlanned = series.reduce((a, p) => a + p.planned_hours, 0);
-  const avg = series.reduce((a, p) => a + p.ratio * p.planned_hours, 0) / (totalPlanned || 1);
-  const below = ratios.filter((r) => r < target).length;
-  const short = series.reduce((a, p) => a + Math.max(0, target - p.ratio) * p.planned_hours, 0);
-  const wi = ratios.indexOf(Math.min(...ratios));
+  const totalPlanned = worked.reduce((a, p) => a + p.planned_hours, 0);
+  const avg = worked.reduce((a, p) => a + p.ratio * p.planned_hours, 0) / (totalPlanned || 1);
+  const below = worked.filter((p) => p.ratio < target).length;
+  const short = worked.reduce((a, p) => a + Math.max(0, target - p.ratio) * p.planned_hours, 0);
+  const lowest = Math.min(...worked.map((p) => p.ratio));
+  const wi = ratios.indexOf(lowest);
 
   // The scale covers every site and both scenarios, so switching does not rescale.
-  const all = Object.values(fc.sites).flatMap((s) => [...s.planned, ...s.with_actions]);
+  const all = Object.values(fc.sites).flatMap((s) => [...s.planned, ...s.with_actions]).filter((p) => p.ratio != null);
   const top = Math.ceil(Math.max(...all.map((p) => p.high), target) * 100 + 1) / 100;
   const bottom = Math.floor(Math.min(...all.map((p) => p.low), target) * 100 - 1) / 100;
   const y = (v) => `${((top - v) / (top - bottom)) * 100}%`;
@@ -44,8 +47,8 @@ export default function ForecastScreen({ feed, tenant }) {
         <div>
           <h1 className="cap-title">Capacity forecast</h1>
           <p className="cap-sub">
-            Next 14 days, {dayMonth(fc.start)} to {dayMonth(fc.end)} · from rosters, absence trends and the
-            fatigue model
+            Next 14 days, {dayMonth(fc.start)} to {dayMonth(fc.end)} · from rosters, absence trends and the{" "}
+            {feed.drivers?.heat ? "heat outlook" : "fatigue model"}
           </p>
         </div>
         <div className="cap-toggle" role="group" aria-label="Scenario">
@@ -71,7 +74,7 @@ export default function ForecastScreen({ feed, tenant }) {
         <div className="cap-tile">
           <div className="cap-tile-label">Days below target</div>
           <div className="cap-tile-value">{below}</div>
-          <div className="cap-tile-foot">of {series.length}</div>
+          <div className="cap-tile-foot">of {worked.length} working days</div>
         </div>
         <div className="cap-tile">
           <div className="cap-tile-label">Hours short of target</div>
@@ -102,6 +105,9 @@ export default function ForecastScreen({ feed, tenant }) {
             </div>
             {series.map((p, i) => {
               const d = fc.days[i];
+              if (p.ratio == null) {
+                return <div key={d.date} className="cap-chart-day is-rest" title={`${dayLabel(d.date)}: no shifts`} />;
+              }
               const low = p.ratio < target;
               return (
                 <div
@@ -122,7 +128,7 @@ export default function ForecastScreen({ feed, tenant }) {
           </div>
         </div>
         <p className="cap-foot">
-          Shaded days are public holidays with reduced rosters. Red dots fall below target.
+          Shaded days are public holidays with reduced rosters; hatched days have no shifts. Red dots fall below target.
           {withActions ? ` The open actions apply from ${dayLabel(fc.actions_from)}.` : ""}
         </p>
       </section>

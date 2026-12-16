@@ -96,7 +96,9 @@ export default function PulseDriver({ feed, tenant }) {
           <ol className="cap-list">
             {QUESTIONS.map((q) => <li key={q}>{q}</li>)}
           </ol>
-          <p className="cap-foot">Takes about two minutes, in English, isiZulu or Afrikaans.</p>
+          <p className="cap-foot">
+            Takes about two minutes, in {feed.notes?.presenteeism?.languages || "English"}.
+          </p>
         </section>
       </div>
 

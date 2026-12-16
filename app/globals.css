@@ -1318,3 +1318,25 @@ section > .cap-foot { margin-top: 10px; }
 @media (max-width: 960px) {
   .cap-two { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Heat page: the hour strip with both shift windows. */
+.heat-strip { display: flex; flex-direction: column; gap: 6px; overflow-x: auto; }
+.heat-row { display: grid; grid-template-columns: 110px minmax(420px, 1fr) 230px; gap: 12px; align-items: center; font-size: 13px; }
+.heat-label { color: #5E5E5E; }
+.heat-note { color: var(--ink-soft); font-size: 12.5px; }
+.heat-cells { display: grid; grid-template-columns: repeat(var(--hours), minmax(0, 1fr)); gap: 3px; position: relative; }
+.heat-cells.is-track { display: block; height: 14px; background: var(--cream-2); border-radius: 7px; }
+.heat-hour { text-align: center; font-size: 11.5px; color: #5E5E5E; }
+.heat-cell { text-align: center; font-size: 12px; font-weight: 600; padding: 8px 0; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.heat-window { position: absolute; top: 0; bottom: 0; background: var(--ink); border-radius: 7px; }
+.cap-sub-cell { font-size: 12px; color: #5E5E5E; }
+.cap-chip.is-heat { background: #FBE3D6; color: #8A3A12; }
+.cap-chip.is-acclimatization { background: #FDF1DC; color: #8A5A0B; }
+.cap-status.is-worse { background: var(--red-soft); color: var(--red-deep); }
+.cap-outlook { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.cap-outlook-day { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.cap-outlook-day strong { font-size: 20px; }
+.cap-outlook-dow { color: #5E5E5E; }
+.cap-outlook-loss { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.cap-outlook .cap-meter > span { display: block; height: 6px; border-radius: 3px; background: #E59A5C; }
+.cap-chart-day.is-rest { background: repeating-linear-gradient(135deg, transparent 0 6px, #F4EFE7 6px 8px); }

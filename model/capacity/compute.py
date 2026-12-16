@@ -6,7 +6,7 @@ All quantities are crew minutes for the day.
     absence    = max(scheduled_headcount - present_headcount, 0) x shift_minutes
     available  = present_headcount x shift_minutes + overtime_minutes
     fatigue    = available x fatigue share
-    heat       = available x heat share
+    heat       = available x heat share (shift-window WBGT and acclimatization, where supplied)
     present    = (available - fatigue - heat) x presenteeism_impairment
     disruption = disruption_minutes, capped at what is left
     effective  = available - fatigue - heat - present - disruption
@@ -95,8 +95,12 @@ def compute_capacity(df: pd.DataFrame, params: CapacityParams | None = None) -> 
     fatigue_share = np.clip(fatigue_share + score_share, 0, p.fatigue_loss_cap)
     fatigue = available * fatigue_share
 
+    # Heat across the crew's own shift where the tenant supplies it, else the
+    # day's maximum; and an acclimatization multiplier where it supplies one.
     wbgt = _num(out["wbgt_max_c"])
-    heat_share = ((wbgt - p.heat_threshold_c).clip(lower=0) * p.heat_loss_per_degree).clip(upper=p.heat_loss_cap)
+    exposure = _num(out["wbgt_shift_c"]).fillna(wbgt) if "wbgt_shift_c" in out else wbgt
+    sens = _num(out["heat_sensitivity"]).fillna(1.0) if "heat_sensitivity" in out else 1.0
+    heat_share = ((exposure - p.heat_threshold_c).clip(lower=0) * p.heat_loss_per_degree * sens).clip(upper=p.heat_loss_cap)
     heat = available * heat_share.fillna(0.0)
 
     impairment = _num(out["presenteeism_impairment"]).clip(0, 1)

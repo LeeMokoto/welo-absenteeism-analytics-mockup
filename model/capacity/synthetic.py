@@ -113,6 +113,85 @@ PATTERNS = {
 
 
 @dataclass
+class HeatModel:
+    """Outdoor heat for a tenant's ranches, as wet bulb globe temperature.
+
+    Modelled, not observed: a seasonal daily maximum for a Central Valley
+    harvest, a persistent day-to-day anomaly, the heat events the demo is
+    built to show, and a diurnal cycle from a 05:00 minimum to a 15:00
+    maximum. Each date's value is drawn from its own stream, so the history
+    and the forecast agree on any day they share.
+
+    A file of hourly WBGT per ranch (data/public/weather/<tenant>_wbgt.csv:
+    date, hour, ranch, wbgt_c) replaces the model wherever it has a value.
+    """
+
+    true_per_degree: float = 0.025      # share of shift time lost per degree C above the threshold
+    threshold_c: float = 26.67          # 80 F
+    cap: float = 0.30
+    peak_c: float = 28.4                # mean daily maximum at the height of summer
+    seasonal_c: float = 5.0             # how far it falls by midwinter
+    peak_doy: int = 205
+    anomaly_sd: float = 1.6
+    diurnal_c: float = 9.0
+    ranch_offsets: dict = field(default_factory=dict)
+    events: list = field(default_factory=list)          # (ISO peak date, half-width days, amplitude C)
+    indoor_factor: float = 0.55
+    indoor_base_c: float = 11.0
+    standard_start_h: float = 6.0
+    early_start_h: float = 5.0
+    standard_hours: float = 8.5
+    early_hours: float = 8.0
+    absence_per_degree: float = 0.04    # relative rise in absence per degree of shift heat
+    # heat loss multiplier by days worked this season: first 5, days 6 to 20, after
+    acclimatization: tuple = (1.8, 1.25, 1.0)
+
+    def daily_max(self, ranch: str, days: pd.DatetimeIndex, seed: int) -> np.ndarray:
+        doy = np.asarray(days.dayofyear)
+        clim = self.peak_c - self.seasonal_c * (1 - np.cos(2 * np.pi * (doy - self.peak_doy) / 365)) / 2
+        anomaly = np.array([self._anomaly(ranch, d, seed) for d in days])
+        bump = np.zeros(len(days))
+        for peak, half, amp in self.events:
+            dist = np.abs(np.asarray((days - pd.Timestamp(peak)).days, dtype=float))
+            bump += amp * np.clip(1 - dist / (half + 1), 0, None)
+        return clim + anomaly + bump + self.ranch_offsets.get(ranch, 0.0)
+
+    def _anomaly(self, ranch: str, d: pd.Timestamp, seed: int) -> float:
+        # A smooth anomaly, mostly regional: ranches a few kilometres apart
+        # share their weather, with a small local part on top. Each is the
+        # mean of the day's and the two before's draws.
+        def smooth(key):
+            vals = [np.random.default_rng([seed, 7, (d - pd.Timedelta(days=k)).toordinal(), key]).normal(0, 1)
+                    for k in range(3)]
+            return float(np.mean(vals) * np.sqrt(3) * 0.8)
+        return self.anomaly_sd * (0.9 * smooth(0) + 0.3 * smooth(sum(map(ord, ranch))))
+
+    def hourly(self, daily_max: np.ndarray) -> np.ndarray:
+        """WBGT by hour (days x 24): minimum at 05:00, maximum at 15:00."""
+        h = np.arange(24, dtype=float)
+        rise = (h >= 5) & (h <= 15)
+        shape = np.where(rise, 0.5 - 0.5 * np.cos(np.pi * (h - 5) / 10),
+                         0.5 + 0.5 * np.cos(np.pi * ((h - 15) % 24) / 14))
+        return (daily_max[:, None] - self.diurnal_c) + self.diurnal_c * shape[None, :]
+
+    def shift_excess(self, hourly: np.ndarray, start_h: float, hours: float) -> np.ndarray:
+        """Mean degrees above the threshold across a shift window, per day."""
+        t = np.arange(start_h, start_h + hours, 0.25)
+        lo = np.floor(t).astype(int) % 24
+        hi = (lo + 1) % 24
+        frac = t - np.floor(t)
+        vals = hourly[:, lo] * (1 - frac) + hourly[:, hi] * frac
+        return np.clip(vals - self.threshold_c, 0, None).mean(axis=1)
+
+    def indoor(self, outdoor: np.ndarray) -> np.ndarray:
+        return self.indoor_factor * outdoor + self.indoor_base_c
+
+    def sensitivity(self, days_in_season: np.ndarray) -> np.ndarray:
+        a, b, c = self.acclimatization
+        return np.where(days_in_season <= 5, a, np.where(days_in_season <= 20, b, c))
+
+
+@dataclass
 class Site:
     key: str
     name: str
@@ -127,6 +206,8 @@ class Site:
     curtailment_days_per_month: float = 0.0
     presenteeism: float = 0.015     # mean at-work impairment, 0 to 1
     units: tuple = ()               # named units within the site, if any
+    ranch: str | None = None        # the weather station a heat tenant's site reads
+    indoor: bool = False            # under a roof: heat from the outdoor reading, damped
 
 
 @dataclass
@@ -154,6 +235,7 @@ class PastAction:
     fatigue_points_before: float = 0.0
     absence_scale: float = 1.0
     impairment_scale: float = 1.0
+    heat_scale: float = 1.0          # after: multiplier on heat loss (shade, water, rest)
 
     def crew_ids(self, crews: pd.DataFrame) -> list:
         m = crews["site"] == self.site
@@ -191,6 +273,32 @@ class TenantProfile:
     worked_unwell: dict = field(default_factory=dict)
     past_actions: list = field(default_factory=list)
     seed: int = 41
+    # The tenant's own calendar: the day its data runs to, how far back, its
+    # public holidays, the periods its overview offers and how far ahead an
+    # action is priced.
+    as_of: date = date(2026, 12, 16)
+    history_days: int = 350
+    holidays: frozenset = field(default_factory=lambda: frozenset(SA_PUBLIC_HOLIDAYS))
+    windows: dict = field(default_factory=lambda: {"week": 7, "four_weeks": 28, "quarter": 91})
+    window_labels: dict = field(default_factory=lambda: {"week": "This week", "four_weeks": "4 weeks",
+                                                         "quarter": "Quarter"})
+    action_horizon_days: int = 28
+    action_horizon_label: str = "a month"
+    cost_basis: str = "per loaded hour"
+    pulse_languages: str = "English, isiZulu or Afrikaans"
+    # Absence and mean fatigue by department. None: read them from the absence
+    # model's feed, which a tenant without one cannot do.
+    department_rates: dict | None = None
+    # Whether the tenant measures roster fatigue. A tenant whose fatigue-type
+    # driver is heat does not, and its crew-days carry no fatigue score.
+    fatigue_measured: bool = True
+    # Heat: see HeatModel. None for a tenant without outdoor heat exposure.
+    heat: "HeatModel | None" = None
+    # When crews joined this season, for acclimatization: the season's first
+    # day, how many days crews take to arrive, and crews that join late.
+    season_start: date | None = None
+    join_spread_days: int = 0
+    late_joiners: list = field(default_factory=list)   # (site key, crew letter, ISO date)
 
 
 MINING_AND_POWER = TenantProfile(
@@ -255,7 +363,78 @@ MINING_AND_POWER = TenantProfile(
     ],
 )
 
-PROFILES = {"base": MINING_AND_POWER}
+US_PUBLIC_HOLIDAYS = frozenset({"2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07"})
+
+VALLEY_GROWERS = TenantProfile(
+    key="agriculture",
+    name="Demo Valley Growers",
+    # $42.50 of piece-rate output per crew-hour, held in Rand like every amount
+    cost_per_hour_rand=42.50 * 18.5,
+    cost_basis="of piece-rate output per crew-hour",
+    target_ratio=0.88,
+    sites=[
+        Site("ranch-b-3", "Ranch B · Block 3 · Peaches", "Field crews", 9, "bins", {"day6": 1.0},
+             shift_minutes=510, size=(12, 20), disruption_rate=0.07, presenteeism=0.017, ranch="ranch-b"),
+        Site("ranch-a-12", "Ranch A · Block 12 · Table grapes", "Field crews", 14, "bins", {"day6": 1.0},
+             shift_minutes=510, size=(12, 20), disruption_rate=0.07, presenteeism=0.016, ranch="ranch-a"),
+        Site("ranch-a-7", "Ranch A · Block 7 · Table grapes", "Field crews", 11, "bins", {"day6": 1.0},
+             shift_minutes=510, size=(12, 20), disruption_rate=0.06, presenteeism=0.015, ranch="ranch-a"),
+        Site("ranch-c-2", "Ranch C · Block 2 · Citrus", "Field crews", 8, "bins", {"day6": 1.0},
+             shift_minutes=510, size=(12, 20), disruption_rate=0.06, presenteeism=0.016, ranch="ranch-c"),
+        Site("packhouse", "Packhouse · indoor", "Packhouse", 6, "cartons", {"day6": 1.0},
+             shift_minutes=510, size=(8, 14), disruption_rate=0.05, presenteeism=0.014,
+             ranch="ranch-a", indoor=True),
+    ],
+    small_crews={"packhouse": 1},
+    department_rates={
+        "Field crews": {"absence_rate": 0.042, "mean_fatigue": 50.0},
+        "Packhouse": {"absence_rate": 0.040, "mean_fatigue": 50.0},
+    },
+    fatigue_measured=False,
+    heat=HeatModel(
+        true_per_degree=0.04,
+        peak_c=29.0,
+        ranch_offsets={"ranch-a": 0.0, "ranch-b": 0.6, "ranch-c": -0.6},
+        events=[("2026-07-22", 4, 3.2), ("2026-08-07", 2, 1.8), ("2026-08-20", 3, 2.0)],
+    ),
+    fatigue_note="Afternoons above 85\u00b0F WBGT",
+    disruption_note="Bin and tractor waits",
+    pulse_languages="English or Spanish",
+    pulse_response_rate=0.58,
+    pulse_causes={
+        "ranch-b-3": {"Heat": 0.40, "Back, neck": 0.30, "Sleep": 0.15, "Colds, flu": 0.15},
+        "ranch-a-12": {"Heat": 0.36, "Back, neck": 0.32, "Sleep": 0.16, "Colds, flu": 0.16},
+        "ranch-a-7": {"Heat": 0.34, "Back, neck": 0.32, "Sleep": 0.17, "Colds, flu": 0.17},
+        "ranch-c-2": {"Heat": 0.32, "Back, neck": 0.33, "Sleep": 0.17, "Colds, flu": 0.18},
+        "packhouse": {"Heat": 0.12, "Back, neck": 0.40, "Sleep": 0.24, "Colds, flu": 0.24},
+    },
+    worked_unwell={"ranch-b-3": 0.44, "ranch-a-12": 0.41, "ranch-a-7": 0.40, "ranch-c-2": 0.38, "packhouse": 0.33},
+    past_actions=[
+        PastAction("shade-a7", "Shade tents and water stations, Ranch A Block 7", "heat", "ranch-a-7", "2026-06-29",
+                   change="Shade tents at the block ends and water within a short walk of every row",
+                   owner="Ranch manager", heat_scale=0.55),
+        PastAction("back-c2", "Bilingual back-care briefing, Ranch C citrus", "presenteeism", "ranch-c-2",
+                   "2026-07-13", change="A ten-minute lifting and stretching briefing at the start of the week",
+                   owner="Crew leads", impairment_scale=0.92),
+        PastAction("early-b3", "Early start on heat-advisory days, Ranch B peaches", "heat", "ranch-b-3",
+                   "2026-08-03", change="Picking starts at 05:00 on days with a heat advisory",
+                   owner="Ranch manager", heat_scale=0.85),
+    ],
+    seed=57,
+    as_of=date(2026, 8, 16),
+    history_days=120,
+    holidays=US_PUBLIC_HOLIDAYS,
+    windows={"week": 7, "four_weeks": 28, "quarter": 77},
+    window_labels={"week": "This week", "four_weeks": "4 weeks", "quarter": "Season"},
+    action_horizon_days=7,
+    action_horizon_label="this week",
+    season_start=date(2026, 6, 1),
+    join_spread_days=14,
+    late_joiners=[("ranch-a-12", "N", "2026-08-15"), ("ranch-a-12", "P", "2026-08-16"),
+                  ("ranch-b-3", "J", "2026-08-15"), ("ranch-a-7", "L", "2026-08-16")],
+)
+
+PROFILES = {"base": MINING_AND_POWER, "agriculture": VALLEY_GROWERS}
 
 # How each pattern reads on a screen.
 PATTERN_NAMES = {
@@ -279,8 +458,28 @@ def crew_name(i: int) -> str:
     return f"Crew {_LETTERS[i // len(_LETTERS) - 1]}{_LETTERS[i % len(_LETTERS)]}"
 
 
-def department_rates(feed_path: Path | None = None) -> dict:
-    """Absence per person-day and mean fatigue, by department, from the absence feed."""
+WEATHER_DIR = ROOT / "data" / "public" / "weather"
+
+
+def weather_daily(profile: "TenantProfile", ranch: str, days: pd.DatetimeIndex) -> np.ndarray:
+    """Daily maximum WBGT for a ranch: observed where a weather file has it,
+    modelled otherwise (see HeatModel)."""
+    modelled = profile.heat.daily_max(ranch, days, profile.seed)
+    path = WEATHER_DIR / f"{profile.key}_wbgt.csv"
+    if not path.exists():
+        return modelled
+    obs = pd.read_csv(path, parse_dates=["date"])
+    obs = obs[obs["ranch"] == ranch].groupby("date")["wbgt_c"].max()
+    have = obs.reindex(days)
+    return np.where(have.notna(), have.to_numpy(dtype=float), modelled)
+
+
+def department_rates(feed_path: Path | None = None, profile: "TenantProfile | None" = None) -> dict:
+    """Absence per person-day and mean fatigue, by department, from the absence feed.
+
+    A tenant with no absence feed yet carries its own rates on its profile."""
+    if profile is not None and profile.department_rates:
+        return profile.department_rates
     path = feed_path or ROOT / "data" / "outputs" / "dashboard_feed.json"
     feed = json.loads(Path(path).read_text())
     out = {}
@@ -323,7 +522,17 @@ def build_crews(profile: TenantProfile, threshold: int = 5) -> pd.DataFrame:
                 "size": size,
                 "offset": int(rng.integers(0, 14)),
             })
-    return pd.DataFrame(rows)
+    crews = pd.DataFrame(rows)
+    # When each crew joined this season. Its own stream, so a tenant without a
+    # season draws exactly the crews it always did.
+    crews["joined"] = pd.NaT
+    if profile.season_start:
+        jr = np.random.default_rng([profile.seed, 11])
+        start = pd.Timestamp(profile.season_start)
+        crews["joined"] = [start + pd.Timedelta(days=int(d)) for d in jr.integers(0, profile.join_spread_days + 1, len(crews))]
+        for site_key, letter, when in profile.late_joiners:
+            crews.loc[crews["crew_id"] == f"{site_key}:Crew {letter}", "joined"] = pd.Timestamp(when)
+    return crews
 
 
 @dataclass
@@ -334,6 +543,9 @@ class Scenario:
     pattern_swap: dict = field(default_factory=dict)       # crew_id -> new pattern key
     wave_relief: float = 0.0                               # share of the illness wave removed
     impairment_scale: dict = field(default_factory=dict)   # crew_id -> multiplier
+    early_start: dict = field(default_factory=dict)        # crew_id -> list of ISO dates on the early window
+    heat_scale: dict = field(default_factory=dict)         # crew_id -> multiplier on heat loss (breaks, shade)
+    acclimatization_staged: list = field(default_factory=list)  # crews whose first days are staged up
 
     def active(self, days: pd.DatetimeIndex) -> np.ndarray:
         if self.start is None:
@@ -341,19 +553,19 @@ class Scenario:
         return np.asarray(days >= pd.Timestamp(self.start))
 
 
-def _is_holiday(d) -> bool:
-    return d.strftime("%Y-%m-%d") in SA_PUBLIC_HOLIDAYS
+def _is_holiday(d, holidays=None) -> bool:
+    return d.strftime("%Y-%m-%d") in (SA_PUBLIC_HOLIDAYS if holidays is None else holidays)
 
 
-def _returns(days: pd.DatetimeIndex) -> np.ndarray:
+def _returns(days: pd.DatetimeIndex, holidays=None) -> np.ndarray:
     """A working weekday whose run of days off just before it included a public holiday."""
     out = np.zeros(len(days), dtype=bool)
     for i, d in enumerate(days):
-        if d.weekday() >= 5 or _is_holiday(d):
+        if d.weekday() >= 5 or _is_holiday(d, holidays):
             continue
         prev = d - timedelta(days=1)
-        while prev.weekday() >= 5 or _is_holiday(prev):
-            if _is_holiday(prev):
+        while prev.weekday() >= 5 or _is_holiday(prev, holidays):
+            if _is_holiday(prev, holidays):
                 out[i] = True
                 break
             prev -= timedelta(days=1)
@@ -417,8 +629,8 @@ def simulate(
     n_c, n_d = len(crews), len(days)
     day_index = np.asarray((days - pd.Timestamp("2026-01-05")).days)  # a Monday
     weekday = np.asarray(days.weekday)
-    holiday = np.array([_is_holiday(d) for d in days])
-    returning = _returns(days)
+    holiday = np.array([_is_holiday(d, profile.holidays) for d in days])
+    returning = _returns(days, profile.holidays)
     active = sc.active(days)
     sites = {s.key: s for s in profile.sites}
 
@@ -436,6 +648,7 @@ def simulate(
     fatigue_before = np.zeros((n_c, n_d))
     absence_after = np.ones((n_c, n_d))
     impairment_after = np.ones((n_c, n_d))
+    heat_after = np.ones((n_c, n_d))
     for a in profile.past_actions:
         rows = np.isin(ids, a.crew_ids(crews))
         after = np.zeros(n_d, dtype=bool) if a.key in exclude else np.asarray(days >= pd.Timestamp(a.start))
@@ -445,6 +658,7 @@ def simulate(
         fatigue_before[np.ix_(rows, before)] += a.fatigue_points_before
         absence_after[np.ix_(rows, after)] *= a.absence_scale
         impairment_after[np.ix_(rows, after)] *= a.impairment_scale
+        heat_after[np.ix_(rows, after)] *= a.heat_scale
 
     for i, c in enumerate(crews.itertuples()):
         keys = base_keys[i].copy()
@@ -479,6 +693,55 @@ def simulate(
     # a crew's fatigue sits at its department's mean, moved by its roster
     fatigue = np.clip(dept_fatigue + roster_points + run_points + daily + fatigue_before, 0, 100)
 
+    # A crew is rostered only from the day it joined the season.
+    joined = pd.to_datetime(crews["joined"]) if "joined" in crews else pd.Series(pd.NaT, index=crews.index)
+    days_in = np.full((n_c, n_d), 999.0)
+    for i, j in enumerate(joined):
+        if pd.notna(j):
+            d = np.asarray((days - j).days, dtype=float) + 1
+            on[i] &= d >= 1
+            days_in[i] = d
+
+    shift = np.repeat(np.array([sites[s].shift_minutes for s in crews["site"]], dtype=float)[:, None], n_d, axis=1)
+    heat_excess = np.zeros((n_c, n_d))
+    heat_sens = np.ones((n_c, n_d))
+    wbgt_max = np.full((n_c, n_d), np.nan)
+    weather = {}
+    H = profile.heat
+    if H is not None:
+        early = np.zeros((n_c, n_d), dtype=bool)
+        dates = np.array([d.strftime("%Y-%m-%d") for d in days])
+        for crew_id, when in sc.early_start.items():
+            i = int(np.flatnonzero(ids == crew_id)[0])
+            early[i] = np.isin(dates, when) & active
+        cache = {}
+        for i, c in enumerate(crews.itertuples()):
+            site = sites[c.site]
+            key = (site.ranch, site.indoor)
+            if key not in cache:
+                daily = weather_daily(profile, site.ranch, days)
+                hourly = H.hourly(daily)
+                if site.indoor:
+                    daily, hourly = H.indoor(daily), H.indoor(hourly)
+                else:
+                    weather[site.ranch] = {"daily": daily, "hourly": hourly}
+                cache[key] = (daily,
+                              H.shift_excess(hourly, H.standard_start_h, H.standard_hours),
+                              H.shift_excess(hourly, H.early_start_h, H.early_hours))
+            daily, std, ear = cache[key]
+            wbgt_max[i] = daily
+            heat_excess[i] = np.where(early[i], ear, std)
+            shift[i] = np.where(early[i], H.early_hours * 60, shift[i])
+        heat_excess = heat_excess * heat_after
+        for crew_id, k in sc.heat_scale.items():
+            i = int(np.flatnonzero(ids == crew_id)[0])
+            heat_excess[i, active] *= k
+        heat_sens = H.sensitivity(days_in)
+        for crew_id in sc.acclimatization_staged:
+            i = int(np.flatnonzero(ids == crew_id)[0])
+            staged = active & (days_in[i] <= 5)
+            heat_sens[i, staged] = H.acclimatization[1]
+
     size = crews["size"].to_numpy()[:, None].astype(float)
     scheduled = np.where(on, size, 0.0)
     scheduled = np.where(on & holiday[None, :] & ~night, np.round(size * HOLIDAY_ROSTER), scheduled)
@@ -493,6 +756,7 @@ def simulate(
         * (1 + ABSENCE_PER_FATIGUE_POINT * (fatigue - dept_fatigue))
         * wave
         * absence_after
+        * (1 + (H.absence_per_degree if H is not None else 0.0) * heat_excess * heat_sens)
     )
     p_abs = np.clip(p_abs, 0, 0.6)
 
@@ -502,7 +766,6 @@ def simulate(
         i = int(np.flatnonzero(crews["crew_id"].to_numpy() == crew_id)[0])
         impairment[i, active] = impairment[i, active] * k
 
-    shift = np.array([sites[s].shift_minutes for s in crews["site"]], dtype=float)[:, None]
     dis_rate = np.array([sites[s].disruption_rate for s in crews["site"]])[:, None]
     rate = np.array([sites[s].output_per_minute for s in crews["site"]])[:, None]
 
@@ -521,7 +784,11 @@ def simulate(
     disruption = available * (stoppage * rng.uniform(0.08, 0.35, shape) + curtailed * 0.15)
 
     fatigue_share = np.clip((fatigue - FATIGUE_REFERENCE) * TRUE_FATIGUE_LOSS_PER_POINT, 0, FATIGUE_LOSS_CAP)
-    remaining = available * (1 - fatigue_share[None])
+    if not profile.fatigue_measured:
+        fatigue_share = np.zeros_like(fatigue_share)
+    heat_share = (np.clip(heat_excess * H.true_per_degree * heat_sens, 0, H.cap) if H is not None
+                  else np.zeros((n_c, n_d)))
+    remaining = available * (1 - fatigue_share[None] - heat_share[None])
     remaining = remaining * (1 - np.nan_to_num(impairment)[None])
     effective_true = np.clip(remaining - disruption, 0, None)
     noise = rng.lognormal(0, 0.03, shape)
@@ -535,6 +802,8 @@ def simulate(
         "p_abs": p_abs, "shift": shift, "run": run, "short_rest": short_rest,
         "notice": notice, "holiday": holiday, "returning": returning,
         "pulse_response": pulse_response, "wave": wave,
+        "heat_excess": heat_excess, "heat_sensitivity": heat_sens, "wbgt_max": wbgt_max,
+        "weather": weather, "days_in_season": days_in,
     }
 
 
@@ -555,10 +824,13 @@ def crew_days(profile: TenantProfile, crews: pd.DataFrame, days: pd.DatetimeInde
         "crew_id": crews["crew_id"].to_numpy()[ci],
         "scheduled_headcount": sim["scheduled"][ci, di],
         "present_headcount": sim["present"][draw][ci, di],
-        "shift_minutes": sim["shift"][ci, 0],
+        "shift_minutes": sim["shift"][ci, di],
         "overtime_minutes": sim["overtime"][draw][ci, di],
-        "fatigue_score": sim["fatigue"][ci, di].round(1),
-        "wbgt_max_c": np.nan,
+        "fatigue_score": sim["fatigue"][ci, di].round(1) if profile.fatigue_measured else np.nan,
+        "wbgt_max_c": sim["wbgt_max"][ci, di].round(2),
+        "wbgt_shift_c": (profile.heat.threshold_c + sim["heat_excess"][ci, di]).round(3)
+        if profile.heat is not None else np.nan,
+        "heat_sensitivity": sim["heat_sensitivity"][ci, di],
         "presenteeism_impairment": sim["impairment"][ci, di],
         "disruption_minutes": sim["disruption"][draw][ci, di].round(1),
         "style_changes": np.nan,

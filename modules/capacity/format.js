@@ -61,9 +61,26 @@ export function weekday(iso) {
   return DAYS[utc(iso).getUTCDay()];
 }
 
+/* "2026-08-20" -> "Thursday". */
+export function weekdayLong(iso) {
+  return ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][utc(iso).getUTCDay()];
+}
+
 /* "2026-12-16" -> "Wed 16 Dec". */
 export function dayLabel(iso) {
   return `${weekday(iso)} ${dayShort(iso)}`;
+}
+
+/* A temperature in the tenant's units: 31.1 C -> "88°F" or "31°C". */
+export function temp(c, units = "metric", digits = 0) {
+  if (c == null || !Number.isFinite(Number(c))) return "n/a";
+  const v = units === "imperial" ? Number(c) * 1.8 + 32 : Number(c);
+  return v.toFixed(digits) + (units === "imperial" ? "\u00b0F" : "\u00b0C");
+}
+
+/* A change in temperature in the tenant's units: 1 C -> 1.8 F. */
+export function tempDelta(c, units = "metric") {
+  return units === "imperial" ? Number(c) * 1.8 : Number(c);
 }
 
 /*

@@ -15,7 +15,9 @@ import { dayMonth, hours } from "@/modules/capacity/format";
 */
 
 const STORAGE = "welo.capacity.decisions.v1";
-const DRIVER = { absence: "Absence", fatigue: "Fatigue", heat: "Heat", presenteeism: "Presenteeism" };
+const DRIVER = {
+  absence: "Absence", fatigue: "Fatigue", heat: "Heat", presenteeism: "Presenteeism", acclimatization: "Acclimatization",
+};
 
 function statusOf(a, decisions) {
   if (a.status === "Waiting for approval" && decisions[a.key]) return decisions[a.key];
@@ -30,6 +32,7 @@ const STATUS_CLASS = {
   Measuring: "is-measuring",
   Confirmed: "is-confirmed",
   Inconclusive: "is-inconclusive",
+  Worse: "is-worse",
 };
 
 function Check({ ok, children }) {

@@ -45,8 +45,9 @@ from capacity.compute import CapacityParams, compute_capacity
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "data" / "outputs"
 
-AS_OF = date(2026, 12, 16)
-HISTORY_DAYS = 350
+# Mining & Power's calendar, kept here for the tests; each tenant's own is on its profile.
+AS_OF = S.MINING_AND_POWER.as_of
+HISTORY_DAYS = S.MINING_AND_POWER.history_days
 FORECAST_DAYS = 14
 HEATMAP_DAYS = 14
 THRESHOLD = 5
@@ -56,12 +57,20 @@ ACTION_HORIZON_DAYS = 28
 N_BOOT = 200
 RANGE = (10, 90)
 
-WINDOWS = {"week": 7, "four_weeks": 28, "quarter": 91}
+WINDOWS = S.MINING_AND_POWER.windows
 # Losses that can move from one day to the next, and how far above its
 # fortnight level one must be (as a share of planned time) to explain a day.
 DAILY_DRIVERS = ["absence", "fatigue"]
+
+
+def daily_drivers(profile) -> list:
+    return ["absence", "heat"] if profile.heat is not None else DAILY_DRIVERS
+
+
+def measured_drivers(profile) -> list:
+    return ["absence", "heat" if profile.heat is not None else "fatigue", "presenteeism", "disruption"]
 SPIKE = 0.004
-WINDOW_LABELS = {"week": "This week", "four_weeks": "4 weeks", "quarter": "Quarter"}
+WINDOW_LABELS = S.MINING_AND_POWER.window_labels
 LOSSES = ["absence", "fatigue", "heat", "presenteeism", "disruption"]
 HEALTH = ["absence", "fatigue", "heat", "presenteeism"]
 LOSS_COLUMNS = {
@@ -90,20 +99,25 @@ def capacity_arrays(sim: dict, params: CapacityParams) -> dict:
     f_share = np.clip((score - params.fatigue_score_reference).clip(min=0) * params.fatigue_loss_per_score_point,
                       0, params.fatigue_loss_cap)
     fatigue = available * f_share
+    excess = sim.get("heat_excess")
+    if excess is not None and params.heat_loss_per_degree:
+        h_share = np.clip(excess * params.heat_loss_per_degree * sim["heat_sensitivity"], 0, params.heat_loss_cap)[None]
+        heat = available * h_share
+    else:
+        heat = np.zeros_like(available)
     impairment = np.nan_to_num(np.clip(sim["impairment"], 0, 1))[None]
-    presenteeism = (available - fatigue) * impairment
-    remaining = available - fatigue - presenteeism
+    presenteeism = (available - fatigue - heat) * impairment
+    remaining = available - fatigue - heat - presenteeism
     disruption = np.minimum(sim["disruption"], np.clip(remaining, 0, None))
     effective = remaining - disruption
     planned = scheduled * shift + overtime
-    zero = np.zeros_like(effective)
     return {"planned": planned, "effective": effective, "absence": absence, "fatigue": fatigue,
-            "heat": zero, "presenteeism": presenteeism, "disruption": disruption}
+            "heat": heat, "presenteeism": presenteeism, "disruption": disruption}
 
 
 # --- Calibration ---------------------------------------------------------------
 
-def _fatigue_fit(d: pd.DataFrame) -> float:
+def _fatigue_fit(d: pd.DataFrame, upper: float = 0.02) -> float:
     """The slope that best explains output, with a free output rate per crew.
 
     For a candidate slope, a crew's expected output is its impaired available
@@ -121,15 +135,28 @@ def _fatigue_fit(d: pd.DataFrame) -> float:
     def sse(beta: float) -> float:
         pred = np.clip(impaired * (1 - beta * x) - stop, 1e-6, None)
         r = out - np.log(pred)
-        r = r - (np.bincount(codes, r, n) / counts)[codes]
+        r = r - (np.bincount(codes, r, n) / np.maximum(counts, 1))[codes]
         return float(r @ r)
 
-    return float(minimize_scalar(sse, bounds=(0.0, 0.02), method="bounded",
+    # A coarse grid first, then a bounded refinement around its best point:
+    # the error surface can have a false minimum where a steep slope pushes
+    # expected output to zero for the most exposed crew-days.
+    grid = np.linspace(0.0, upper, 81)
+    best = grid[int(np.argmin([sse(b) for b in grid]))]
+    step = grid[1] - grid[0]
+    return float(minimize_scalar(sse, bounds=(max(0.0, best - step), best + step), method="bounded",
                                  options={"xatol": 1e-7}).x)
 
 
 def calibrate_fatigue(df: pd.DataFrame, seed: int = 7) -> dict:
-    """Estimate the fatigue loss per score point from output.
+    """The fatigue slope; see calibrate."""
+    return calibrate(df, "fatigue", seed=seed)
+
+
+def calibrate(df: pd.DataFrame, driver: str, profile: S.TenantProfile | None = None, seed: int = 7) -> dict:
+    """Estimate a driver's loss per unit from output: fatigue per score point,
+    or heat per degree of shift WBGT above the threshold (times the crew's
+    acclimatization multiplier).
 
     Absence, at-work impairment and stoppages are measured directly; fatigue's
     cost is not, so it is the one thing estimated. Within each crew, output is
@@ -150,10 +177,11 @@ def calibrate_fatigue(df: pd.DataFrame, seed: int = 7) -> dict:
         "out": df["output_actual"],
         "impaired": available * (1 - impairment),
         "stop": df["disruption_minutes"].fillna(0.0),
-        "excess": (df["fatigue_score"] - S.FATIGUE_REFERENCE).clip(lower=0),
+        "excess": _excess(df, driver, profile),
     })
     d = d[(d["impaired"] - d["stop"] > 0) & (d["out"] > 0)].reset_index(drop=True)
-    point = _fatigue_fit(d)
+    upper = 0.2 if driver == "heat" else 0.02
+    point = _fatigue_fit(d, upper)
 
     rng = np.random.default_rng(seed)
     day_codes, _ = pd.factorize(d["period_date"])
@@ -161,25 +189,40 @@ def calibrate_fatigue(df: pd.DataFrame, seed: int = 7) -> dict:
     boots = []
     for _ in range(N_BOOT):
         pick = rng.integers(0, len(rows_by_day), len(rows_by_day))
-        boots.append(_fatigue_fit(d.iloc[np.concatenate([rows_by_day[k] for k in pick])]))
+        boots.append(_fatigue_fit(d.iloc[np.concatenate([rows_by_day[k] for k in pick])], upper))
     lo, hi = np.quantile(boots, [0.05, 0.95])
     applied = bool(lo > 0)
+    heat = driver == "heat"
     return {
-        "true_per_point": S.TRUE_FATIGUE_LOSS_PER_POINT,
+        "driver": driver,
+        "unit": "degree_c" if heat else "point",
+        "true_per_point": profile.heat.true_per_degree if heat else S.TRUE_FATIGUE_LOSS_PER_POINT,
         "estimated_per_point": round(point, 5),
         "ci90": [round(float(lo), 5), round(float(hi), 5)],
         "applied": applied,
-        "reference_score": S.FATIGUE_REFERENCE,
+        "reference_score": round(profile.heat.threshold_c, 2) if heat else S.FATIGUE_REFERENCE,
         "rows": int(len(d)),
     }
 
 
-def params_for(per_point: float) -> CapacityParams:
+def _excess(df: pd.DataFrame, driver: str, profile) -> pd.Series:
+    if driver == "heat":
+        sens = df["heat_sensitivity"].astype(float).fillna(1.0)
+        return ((df["wbgt_shift_c"] - profile.heat.threshold_c).clip(lower=0) * sens).fillna(0.0)
+    return (df["fatigue_score"] - S.FATIGUE_REFERENCE).clip(lower=0)
+
+
+def params_for(per_point: float, profile: S.TenantProfile | None = None, heat_per_degree: float = 0.0) -> CapacityParams:
+    """Accounting parameters: the fatigue slope, and for a heat tenant its heat slope."""
+    h = profile.heat if profile is not None else None
     return CapacityParams(
         fatigue_loss_per_excess_h=0.0,
         fatigue_score_reference=S.FATIGUE_REFERENCE,
         fatigue_loss_per_score_point=per_point,
         fatigue_loss_cap=S.FATIGUE_LOSS_CAP,
+        heat_threshold_c=h.threshold_c if h else 26.6,
+        heat_loss_per_degree=heat_per_degree,
+        heat_loss_cap=h.cap if h else 0.30,
     )
 
 
@@ -212,6 +255,12 @@ def _totals(g: pd.DataFrame) -> dict:
     return out
 
 
+def _trend(now, before):
+    """Points of capacity against the period before, or None where there was none
+    (the first weeks of a season)."""
+    return round((now - before) * 100, 1) if now is not None and before is not None else None
+
+
 def window_summary(cap: pd.DataFrame, crews: pd.DataFrame, profile: S.TenantProfile,
                    end: pd.Timestamp, days: int, label: str) -> dict:
     cur = _period(cap, end, days)
@@ -233,11 +282,11 @@ def window_summary(cap: pd.DataFrame, crews: pd.DataFrame, profile: S.TenantProf
             "absence": st["losses"]["absence"]["share"],
             "fatigue": st["losses"]["fatigue"]["share"],
             "presenteeism": st["losses"]["presenteeism"]["share"],
+            "heat": st["losses"]["heat"]["share"],
             "disruption": st["losses"]["disruption"]["share"],
             "output_vs_plan": _share(g["output_actual"].sum(), g["output_target"].sum()),
             "output_unit": site.output_unit,
-            "trend_points": round((st["capacity_ratio"] - sp["capacity_ratio"]) * 100, 1)
-            if st["capacity_ratio"] is not None and sp["capacity_ratio"] is not None else None,
+            "trend_points": _trend(st["capacity_ratio"], sp["capacity_ratio"]),
         })
     sites.sort(key=lambda s: s["capacity_ratio"] if s["capacity_ratio"] is not None else 1)
     return {
@@ -246,7 +295,7 @@ def window_summary(cap: pd.DataFrame, crews: pd.DataFrame, profile: S.TenantProf
         "end": end.date().isoformat(),
         **t,
         "previous_capacity_ratio": p["capacity_ratio"],
-        "trend_points": round((t["capacity_ratio"] - p["capacity_ratio"]) * 100, 1),
+        "trend_points": _trend(t["capacity_ratio"], p["capacity_ratio"]),
         "cost_rand": round(t["health_loss_hours"] * profile.cost_per_hour_rand),
         "absence_split": {"sick": _share(sick, absent), "other": _share(absent - sick, absent)},
         "sites": sites,
@@ -265,6 +314,18 @@ _STORIES = {
 
 
 def _crew_story(c: dict, site_avg: dict, month_label: str) -> tuple[str, str]:
+    if c.get("heat_tenant"):
+        if c.get("days_in_season", 999) <= 5:
+            return ("In its first 5 days this season, so hot afternoons cost it the most.",
+                    "Stage its hours up and pair it with a seasoned crew")
+        extra = (c["losses"].get("heat") or 0) - (site_avg.get("heat") or 0)
+        if extra > 0.005:
+            return ("Heat costs this crew more than the block average on hot afternoons.",
+                    "Hourly rest, shade and water above 85\u00b0F")
+    return _crew_story_roster(c, site_avg, month_label)
+
+
+def _crew_story_roster(c: dict, site_avg: dict, month_label: str) -> tuple[str, str]:
     """What is driving a crew's capacity, and a response, from its own figures.
 
     A long night run or a short-notice swing roster is named first, because
@@ -314,6 +375,8 @@ def groups(cap: pd.DataFrame, crews: pd.DataFrame, profile: S.TenantProfile, end
                 "short_rests": int(round(pat.short_rests_28d)),
                 "short_notice": int(round(pat.short_notice_28d)),
                 "losses": {k: tot["losses"][k]["share"] for k in LOSSES},
+                "heat_tenant": profile.heat is not None,
+                "days_in_season": int((end - pd.Timestamp(c.joined)).days + 1) if pd.notna(c.joined) else 999,
             }
             why, action = _crew_story(story, site_avg, month_label)
             cells = []
@@ -347,14 +410,14 @@ def _next_monday(d: date) -> date:
 
 
 def _sum_effective(profile, crews, days, rates, params, scenario, draws, seed):
-    sim = S.simulate(profile, crews, days, AS_OF, rates, np.random.default_rng(seed), scenario, draws)
+    sim = S.simulate(profile, crews, days, profile.as_of, rates, np.random.default_rng(seed), scenario, draws)
     acc = capacity_arrays(sim, params)
     return acc, sim
 
 
 def opportunities(cap: pd.DataFrame, crews: pd.DataFrame, profile: S.TenantProfile, rates: dict,
                   params: CapacityParams, end: pd.Timestamp, month_label: str) -> list:
-    start = _next_monday(AS_OF)
+    start = _next_monday(profile.as_of)
     found = []
     last28 = _period(cap, end, 28)
 
@@ -414,7 +477,7 @@ def opportunities(cap: pd.DataFrame, crews: pd.DataFrame, profile: S.TenantProfi
     # every reportable crew above the company's average impairment
     company = last28["presenteeism_impairment"].mean()
     hot = [c for c in crew_imp[crew_imp > company].index if c in set(site_crews["crew_id"])]
-    next_pulse = (pd.Timestamp(AS_OF) + pd.offsets.MonthBegin(2)).strftime("%B")
+    next_pulse = (pd.Timestamp(profile.as_of) + pd.offsets.MonthBegin(2)).strftime("%B")
     found.append({
         "driver": "presenteeism",
         "site": top,
@@ -430,7 +493,7 @@ def opportunities(cap: pd.DataFrame, crews: pd.DataFrame, profile: S.TenantProfi
     # Recovered hours are the capacity regained on the hours already planned:
     # a roster change also moves which shifts are worked, and counting those
     # as recovered (or lost) would price the roster, not the health effect.
-    horizon = pd.date_range(start=start, periods=ACTION_HORIZON_DAYS)
+    horizon = pd.date_range(start=start, periods=profile.action_horizon_days)
     base_acc, _ = _sum_effective(profile, crews, horizon, rates, params, S.Scenario(), ACTION_DRAWS, 101)
     names = {x.key: x.name for x in profile.sites}
     for o in found:
@@ -446,6 +509,85 @@ def opportunities(cap: pd.DataFrame, crews: pd.DataFrame, profile: S.TenantProfi
             ids = o["crew_ids"]
             mask = np.isin(crews["crew_id"].to_numpy(), ids)
             o["after_fatigue_share"] = float(acc["fatigue"][:, mask, :].sum() / acc["planned"][:, mask, :].sum())
+    return found
+
+
+def heat_opportunities(cap: pd.DataFrame, crews: pd.DataFrame, profile: S.TenantProfile, rates: dict,
+                       params: CapacityParams, end: pd.Timestamp) -> list:
+    """Where a heat tenant can recover capacity over the coming week."""
+    H = profile.heat
+    start = _next_monday(profile.as_of)
+    horizon = pd.date_range(start=start, periods=profile.action_horizon_days)
+    sites = {x.key: x for x in profile.sites}
+    field = crews[crews["site"].map(lambda k: not sites[k].indoor) & (crews["size"] >= THRESHOLD)]
+    found = []
+
+    # Early start on the days a ranch peaks above 85 F (29.4 C).
+    hot_days, hot_ranches = set(), set()
+    for ranch in sorted({x.ranch for x in profile.sites if x.ranch and not x.indoor}):
+        daily = S.weather_daily(profile, ranch, horizon)
+        # a heat-advisory day: the ranch peaks at 87 F WBGT or more
+        hits = [d.strftime("%Y-%m-%d") for d, v in zip(horizon, daily, strict=True) if v >= 30.56]
+        if hits:
+            hot_days |= set(hits)
+            hot_ranches.add(ranch)
+    if hot_days:
+        target = field[field["site"].map(lambda k: sites[k].ranch in hot_ranches)]
+        dates = sorted(hot_days)
+        first, last = pd.Timestamp(dates[0]), pd.Timestamp(dates[-1])
+        letters = sorted(r.replace("ranch-", "").upper() for r in hot_ranches)
+        ranch_names = (f"Ranch {letters[0]}" if len(letters) == 1
+                       else "Ranches " + ", ".join(letters[:-1]) + " and " + letters[-1])
+        found.append({
+            "driver": "heat", "site": target["site"].iloc[0],
+            "title": (f"{first:%A} to {last:%A}" if first != last else f"{first:%A}")
+                     + f" peak at 87\u00b0F WBGT or more on {ranch_names}",
+            "action": f"Start picking at {int(H.early_start_h)}:00 and finish by "
+                      f"{int(H.early_start_h + H.early_hours)}:00 on those days",
+            "key": "open-heat-early-start",
+            "crews": int(len(target)), "owner": "Ranch manager", "group_label": f"Field crews on {ranch_names}",
+            "scenario": {"early_start": {cid: dates for cid in target["crew_id"]}},
+        })
+
+    # Hourly breaks for the block that loses most to heat.
+    last28 = _period(cap, end, 28)
+    by_site = last28[last28["crew_id"].isin(field["crew_id"])].groupby("site").apply(
+        lambda x: x["heat_minutes"].sum() / x["planned_minutes"].sum(), include_groups=False)
+    worst = by_site.idxmax()
+    ids = field["crew_id"].tolist()
+    found.append({
+        "driver": "heat", "site": worst,
+        "title": f"Hot afternoons cost every field block; {sites[worst].name} loses the most",
+        "action": "Hourly rest, shade and water breaks on every block when WBGT passes 85\u00b0F",
+        "key": "open-heat-breaks",
+        "crews": len(ids), "owner": "Ranch manager",
+        "scenario": {"heat_scale": {c: 0.7 for c in ids}},
+    })
+
+    # Acclimatization: crews in their first five days during the coming week.
+    new = crews[(crews["size"] >= THRESHOLD) & crews["joined"].notna()
+                & (pd.to_datetime(crews["joined"]) > pd.Timestamp(start) - pd.Timedelta(days=5))]
+    if len(new):
+        found.append({
+            "driver": "acclimatization", "site": new["site"].iloc[0],
+            "title": f"{len(new)} crews joined this week and are in their first 5 days",
+            "action": "Stage their hours up over the week and pair them with seasoned crews",
+            "key": "open-acclimatization",
+            "crews": int(len(new)), "owner": "Crew leads",
+            "crew_ids": new["crew_id"].tolist(),
+            "scenario": {"acclimatization_staged": new["crew_id"].tolist()},
+        })
+
+    base_acc, _ = _sum_effective(profile, crews, horizon, rates, params, S.Scenario(), ACTION_DRAWS, 101)
+    for o in found:
+        sc = S.Scenario(start=start, **o["scenario"])
+        acc, _ = _sum_effective(profile, crews, horizon, rates, params, sc, ACTION_DRAWS, 101)
+        o["recoverable_hours_month"], o["recoverable_range"] = recovered_range(base_acc, acc)
+        o["start"] = start.isoformat()
+        o["site_name"] = sites[o["site"]].name
+        sc_ = o["scenario"]
+        o["crew_ids"] = sorted(set(sc_.get("early_start", {})) | set(sc_.get("heat_scale", {}))
+                               | set(sc_.get("acclimatization_staged", [])) | set(o.get("crew_ids", [])))
     return found
 
 
@@ -476,29 +618,38 @@ def price_past_actions(profile, crews, rates, params) -> dict:
     model run over the following 28 days with the action and without it."""
     out = {}
     for a in profile.past_actions:
+        # Past actions are priced and measured over a month, whatever the
+        # tenant's horizon for open proposals.
         horizon = pd.date_range(start=pd.Timestamp(a.start), periods=ACTION_HORIZON_DAYS)
         mask = np.isin(crews["crew_id"].to_numpy(), a.crew_ids(crews))
         sim_kw = dict(draws=ACTION_DRAWS)
-        without = S.simulate(profile, crews, horizon, AS_OF, rates, np.random.default_rng(303), None,
+        without = S.simulate(profile, crews, horizon, profile.as_of, rates, np.random.default_rng(303), None,
                              exclude=frozenset({a.key}), **sim_kw)
-        with_ = S.simulate(profile, crews, horizon, AS_OF, rates, np.random.default_rng(303), None, **sim_kw)
+        with_ = S.simulate(profile, crews, horizon, profile.as_of, rates, np.random.default_rng(303), None, **sim_kw)
         hours_, rng_ = recovered_range(capacity_arrays(without, params), capacity_arrays(with_, params), mask)
         out[a.key] = {"hours": hours_, "range": rng_}
     return out
 
 
-def _combined(found: list) -> S.Scenario:
-    sc = S.Scenario(start=_next_monday(AS_OF))
+def _combined(found: list, as_of: date) -> S.Scenario:
+    sc = S.Scenario(start=_next_monday(as_of))
     for o in found:
         s = o["scenario"]
         sc.pattern_swap.update(s.get("pattern_swap", {}))
         sc.wave_relief = max(sc.wave_relief, s.get("wave_relief", 0.0))
         sc.impairment_scale.update(s.get("impairment_scale", {}))
+        sc.early_start.update(s.get("early_start", {}))
+        sc.heat_scale.update(s.get("heat_scale", {}))
+        sc.acclimatization_staged += s.get("acclimatization_staged", [])
     return sc
 
 
 def _driver_text(loss: str, site_key: str, day: pd.Timestamp, sim: dict, j: int, crews: pd.DataFrame,
                  profile: S.TenantProfile) -> tuple[str, str]:
+    if loss == "heat":
+        idx = np.flatnonzero((crews["site"] == site_key).to_numpy())
+        peak_f = float(np.nanmax(sim["wbgt_max"][idx, j])) * 1.8 + 32
+        return f"WBGT peaks near {peak_f:.0f}\u00b0F", "Early start and hourly breaks"
     if loss == "fatigue":
         idx = np.flatnonzero((crews["site"] == site_key).to_numpy())
         runs = sim["run"][idx, j]
@@ -524,20 +675,27 @@ def _driver_text(loss: str, site_key: str, day: pd.Timestamp, sim: dict, j: int,
 
 def forecast(crews: pd.DataFrame, profile: S.TenantProfile, rates: dict, params: CapacityParams,
              found: list) -> dict:
-    days = pd.date_range(start=pd.Timestamp(AS_OF) + pd.Timedelta(days=1), periods=FORECAST_DAYS)
+    days = pd.date_range(start=pd.Timestamp(profile.as_of) + pd.Timedelta(days=1), periods=FORECAST_DAYS)
     plan_acc, plan_sim = _sum_effective(profile, crews, days, rates, params, S.Scenario(), FORECAST_DRAWS, 202)
-    act_acc, _ = _sum_effective(profile, crews, days, rates, params, _combined(found), FORECAST_DRAWS, 202)
+    act_acc, _ = _sum_effective(profile, crews, days, rates, params, _combined(found, profile.as_of), FORECAST_DRAWS, 202)
     target = profile.target_ratio
 
     def series(acc, mask):
         eff = acc["effective"][:, mask, :].sum(axis=1)
         pln = acc["planned"][:, mask, :].sum(axis=1)
-        ratio = np.where(pln > 0, eff / np.where(pln > 0, pln, 1), np.nan)
-        lo, hi = np.nanpercentile(ratio, RANGE, axis=0)
-        mean = eff.mean(axis=0) / pln.mean(axis=0)
-        return [{"ratio": round(float(m), 4), "low": round(float(a), 4), "high": round(float(b), 4),
-                 "planned_hours": round(_h(p))}
-                for m, a, b, p in zip(mean, lo, hi, pln.mean(axis=0), strict=True)]
+        out = []
+        # A day with nothing rostered (a rest day for every crew) has no
+        # capacity to forecast; it is carried as such rather than as zero.
+        for j in range(pln.shape[1]):
+            if pln[:, j].mean() <= 0:
+                out.append({"ratio": None, "low": None, "high": None, "planned_hours": 0})
+                continue
+            r = np.where(pln[:, j] > 0, eff[:, j] / np.where(pln[:, j] > 0, pln[:, j], 1), np.nan)
+            lo, hi = np.nanpercentile(r, RANGE)
+            out.append({"ratio": round(float(eff[:, j].mean() / pln[:, j].mean()), 4),
+                        "low": round(float(lo), 4), "high": round(float(hi), 4),
+                        "planned_hours": round(_h(pln[:, j].mean()))})
+        return out
 
     sites = {"all": {"name": "All sites", "mask": np.ones(len(crews), dtype=bool)}}
     for s in profile.sites:
@@ -545,7 +703,7 @@ def forecast(crews: pd.DataFrame, profile: S.TenantProfile, rates: dict, params:
     # Before the actions start the two scenarios are the same forecast. A
     # roster change shifts the random draws, so the days before it are copied
     # rather than drawn twice, and the toggle moves nothing it should not.
-    before = np.asarray(days < pd.Timestamp(_next_monday(AS_OF)))
+    before = np.asarray(days < pd.Timestamp(_next_monday(profile.as_of)))
     out_sites = {}
     for k, v in sites.items():
         planned = series(plan_acc, v["mask"])
@@ -562,13 +720,13 @@ def forecast(crews: pd.DataFrame, profile: S.TenantProfile, rates: dict, params:
                    for k in HEALTH}
         for j, day in enumerate(days):
             r = out_sites[s.key]["planned"][j]["ratio"]
-            if r >= target or pln[j] <= 0:
+            if r is None or r >= target or pln[j] <= 0:
                 continue
             # What pushes this day down: a loss well above its level across the
             # fortnight. Presenteeism comes from a monthly pulse, so it cannot
             # spike on a day, and a driver the tenant does not measure is never
             # the reason. A day with no such spike is the site's usual level.
-            excess = {k: typical[k][j] - typical[k].mean() for k in DAILY_DRIVERS}
+            excess = {k: typical[k][j] - typical[k].mean() for k in daily_drivers(profile)}
             loss = max(excess, key=excess.get)
             if excess[loss] < SPIKE:
                 driver, response = "The site's usual level, no single spike", "Review standing cover for the site"
@@ -591,7 +749,7 @@ def forecast(crews: pd.DataFrame, profile: S.TenantProfile, rates: dict, params:
                  for d, h in zip(days, plan_sim["holiday"], strict=True)],
         "sites": out_sites,
         "pressure_points": points[:6],
-        "actions_from": _next_monday(AS_OF).isoformat(),
+        "actions_from": _next_monday(profile.as_of).isoformat(),
         "draws": FORECAST_DRAWS,
         "range_percentiles": list(RANGE),
     }
@@ -601,70 +759,89 @@ def forecast(crews: pd.DataFrame, profile: S.TenantProfile, rates: dict, params:
 
 def build(tenant: str = "base") -> dict:
     profile = S.PROFILES[tenant]
-    rates = S.department_rates()
+    as_of = profile.as_of
+    rates = S.department_rates(profile=profile)
     crews = S.build_crews(profile, THRESHOLD)
-    days = pd.date_range(end=pd.Timestamp(AS_OF), periods=HISTORY_DAYS)
-    sim = S.simulate(profile, crews, days, AS_OF, rates, np.random.default_rng(profile.seed))
-    df = S.crew_days(profile, crews, days, sim, AS_OF)
+    days = pd.date_range(end=pd.Timestamp(as_of), periods=profile.history_days)
+    sim = S.simulate(profile, crews, days, as_of, rates, np.random.default_rng(profile.seed))
+    df = S.crew_days(profile, crews, days, sim, as_of)
 
-    method = calibrate_fatigue(df)
-    params = params_for(method["estimated_per_point"] if method["applied"] else 0.0)
+    # The one driver whose cost is estimated from output: fatigue, or heat.
+    driver = "heat" if profile.heat is not None else "fatigue"
+    method = calibrate(df, driver, profile)
+    est = method["estimated_per_point"] if method["applied"] else 0.0
+    params = params_for(est, profile) if driver == "fatigue" else params_for(0.0, profile, heat_per_degree=est)
+    true_params = (params_for(S.TRUE_FATIGUE_LOSS_PER_POINT, profile) if driver == "fatigue"
+                   else params_for(0.0, profile, heat_per_degree=profile.heat.true_per_degree))
     cap = compute_capacity(df, params)
     cap["sick_absent"] = df["sick_absent"].to_numpy()
     cap["run_length"] = df["run_length"].to_numpy()
 
     # The method check: the same history measured with the true slope.
-    true_cap = compute_capacity(df, params_for(S.TRUE_FATIGUE_LOSS_PER_POINT))
-    end = pd.Timestamp(AS_OF)
+    true_cap = compute_capacity(df, true_params)
+    end = pd.Timestamp(as_of)
     est4, true4 = _totals(_period(cap, end, 28)), _totals(_period(true_cap, end, 28))
     method["capacity_ratio_estimated"] = est4["capacity_ratio"]
     method["capacity_ratio_true"] = true4["capacity_ratio"]
 
-    month = pd.Timestamp(AS_OF) - pd.offsets.MonthBegin(1)
+    month = pd.Timestamp(as_of) - pd.offsets.MonthBegin(1)
     month_label = month.strftime("%B")
     pulse = sim["pulse_response"].get(str(month.to_period("M")))
 
-    windows = {k: window_summary(cap, crews, profile, end, n, WINDOW_LABELS[k]) for k, n in WINDOWS.items()}
-    found = opportunities(cap, crews, profile, rates, params, end, month_label)
+    windows = {k: window_summary(cap, crews, profile, end, n, profile.window_labels[k])
+               for k, n in profile.windows.items()}
+    if profile.heat is not None:
+        found = heat_opportunities(cap, crews, profile, rates, params, end)
+    else:
+        found = opportunities(cap, crews, profile, rates, params, end, month_label)
     fc = forecast(crews, profile, rates, params, found)
 
     returning = set(days[sim["returning"]])
-    fatigue_opp = next((o for o in found if o["driver"] == "fatigue"), None)
-    check = C.roster_check(cap, crews, end, fatigue_opp, fatigue_opp["after_fatigue_share"]) if fatigue_opp else None
     measured = C.measure_actions(cap, crews, profile, end, price_past_actions(profile, crews, rates, params),
                                  profile.cost_per_hour_rand)
     drivers = {
         "absence": C.absence_section(cap, crews, profile, end, returning),
-        "fatigue": C.fatigue_section(cap, crews, profile, end, found, check),
         "pulse": C.pulse_section(cap, crews, profile, end, sim, days),
     }
+    if profile.heat is not None:
+        drivers["heat"] = C.heat_section(cap, crews, profile, rates, params, found)
+    else:
+        fatigue_opp = next((o for o in found if o["driver"] == "fatigue"), None)
+        check = C.roster_check(cap, crews, end, fatigue_opp, fatigue_opp["after_fatigue_share"]) if fatigue_opp else None
+        drivers["fatigue"] = C.fatigue_section(cap, crews, profile, end, found, check)
     queue = C.action_queue(found, measured, crews)
     for o in found:
         for k in ("scenario", "crew_ids", "after_fatigue_share", "group_label", "clinical"):
             o.pop(k, None)
 
     reportable = crews[crews["size"] >= THRESHOLD]
+    notes = {
+        "disruption": profile.disruption_note,
+        "presenteeism": {"pulse_month": month_label, "response_rate": pulse,
+                         "languages": profile.pulse_languages},
+    }
+    notes["heat" if profile.heat is not None else "fatigue"] = profile.fatigue_note
     return {
         "tenant": tenant,
         "name": profile.name,
         "synthetic": True,
-        "as_of": AS_OF.isoformat(),
+        "as_of": as_of.isoformat(),
         "suppression_threshold": THRESHOLD,
         "cost_per_hour_rand": profile.cost_per_hour_rand,
+        "cost_basis": profile.cost_basis,
         "target_ratio": profile.target_ratio,
         "sites": len(profile.sites),
         "crews": int(len(crews)),
         "crews_reportable": int(len(reportable)),
-        "drivers_measured": ["absence", "fatigue", "presenteeism", "disruption"],
-        "notes": {
-            "fatigue": profile.fatigue_note,
-            "disruption": profile.disruption_note,
-            "presenteeism": {"pulse_month": month_label, "response_rate": pulse},
-        },
+        "drivers_measured": measured_drivers(profile),
+        "weather_source": ("modelled" if not (S.WEATHER_DIR / f"{profile.key}_wbgt.csv").exists() else "observed")
+        if profile.heat is not None else None,
+        "notes": notes,
         "windows": windows,
         "groups": groups(cap, crews, profile, end, month_label),
         "opportunities": found,
         "recoverable_hours_month": int(sum(o["recoverable_hours_month"] for o in found)),
+        "action_horizon": profile.action_horizon_label,
         "forecast": fc,
         "drivers": drivers,
         "actions": queue,
@@ -683,7 +860,7 @@ def main(argv: list[str]) -> None:
         w = feed["windows"]["four_weeks"]
         m = feed["method"]
         print(f"{t}: capacity {w['capacity_ratio']:.1%} over 4 weeks, {w['health_loss_hours']:,} h lost to health, "
-              f"recoverable {feed['recoverable_hours_month']:,} h a month. Fatigue slope true "
+              f"recoverable {feed['recoverable_hours_month']:,} h {feed['action_horizon']}. {m['driver'].capitalize()} slope true "
               f"{m['true_per_point']}, estimated {m['estimated_per_point']} {m['ci90']}"
               f"{'' if m['applied'] else ' (not applied)'}. Wrote {path.name}.")
 

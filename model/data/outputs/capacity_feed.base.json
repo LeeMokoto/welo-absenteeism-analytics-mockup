@@ -5,6 +5,7 @@
  "as_of": "2026-12-16",
  "suppression_threshold": 5,
  "cost_per_hour_rand": 380.0,
+ "cost_basis": "per loaded hour",
  "target_ratio": 0.88,
  "sites": 6,
  "crews": 169,
@@ -15,13 +16,15 @@
   "presenteeism",
   "disruption"
  ],
+ "weather_source": null,
  "notes": {
-  "fatigue": "Short rests and long night runs",
   "disruption": "Breakdowns, load curtailment, waiting",
   "presenteeism": {
    "pulse_month": "December",
-   "response_rate": 0.639
-  }
+   "response_rate": 0.639,
+   "languages": "English, isiZulu or Afrikaans"
+  },
+  "fatigue": "Short rests and long night runs"
  },
  "windows": {
   "week": {
@@ -70,6 +73,7 @@
      "absence": 0.0789,
      "fatigue": 0.033,
      "presenteeism": 0.0204,
+     "heat": 0.0,
      "disruption": 0.0191,
      "output_vs_plan": 0.9463,
      "output_unit": "tonnes",
@@ -83,6 +87,7 @@
      "absence": 0.07,
      "fatigue": 0.018,
      "presenteeism": 0.0141,
+     "heat": 0.0,
      "disruption": 0.0353,
      "output_vs_plan": 0.9552,
      "output_unit": "energy availability",
@@ -96,6 +101,7 @@
      "absence": 0.067,
      "fatigue": 0.0263,
      "presenteeism": 0.0111,
+     "heat": 0.0,
      "disruption": 0.0229,
      "output_vs_plan": 0.9717,
      "output_unit": "tonnes",
@@ -109,6 +115,7 @@
      "absence": 0.0379,
      "fatigue": 0.0199,
      "presenteeism": 0.0126,
+     "heat": 0.0,
      "disruption": 0.0206,
      "output_vs_plan": 0.9998,
      "output_unit": "tonnes",
@@ -122,6 +129,7 @@
      "absence": 0.0435,
      "fatigue": 0.0184,
      "presenteeism": 0.0121,
+     "heat": 0.0,
      "disruption": 0.0128,
      "output_vs_plan": 1.0016,
      "output_unit": "energy availability",
@@ -135,6 +143,7 @@
      "absence": 0.0446,
      "fatigue": 0.0126,
      "presenteeism": 0.0097,
+     "heat": 0.0,
      "disruption": 0.0158,
      "output_vs_plan": 1.0175,
      "output_unit": "work orders",
@@ -188,6 +197,7 @@
      "absence": 0.0791,
      "fatigue": 0.0323,
      "presenteeism": 0.0192,
+     "heat": 0.0,
      "disruption": 0.0187,
      "output_vs_plan": 0.95,
      "output_unit": "tonnes",
@@ -201,6 +211,7 @@
      "absence": 0.0715,
      "fatigue": 0.0262,
      "presenteeism": 0.0112,
+     "heat": 0.0,
      "disruption": 0.0203,
      "output_vs_plan": 0.9717,
      "output_unit": "tonnes",
@@ -214,6 +225,7 @@
      "absence": 0.0596,
      "fatigue": 0.0183,
      "presenteeism": 0.0137,
+     "heat": 0.0,
      "disruption": 0.0372,
      "output_vs_plan": 0.965,
      "output_unit": "energy availability",
@@ -227,6 +239,7 @@
      "absence": 0.0562,
      "fatigue": 0.0183,
      "presenteeism": 0.0132,
+     "heat": 0.0,
      "disruption": 0.0148,
      "output_vs_plan": 0.9946,
      "output_unit": "tonnes",
@@ -240,6 +253,7 @@
      "absence": 0.0473,
      "fatigue": 0.0182,
      "presenteeism": 0.0127,
+     "heat": 0.0,
      "disruption": 0.0126,
      "output_vs_plan": 1.0024,
      "output_unit": "energy availability",
@@ -253,6 +267,7 @@
      "absence": 0.0512,
      "fatigue": 0.0121,
      "presenteeism": 0.0096,
+     "heat": 0.0,
      "disruption": 0.0092,
      "output_vs_plan": 1.015,
      "output_unit": "work orders",
@@ -306,6 +321,7 @@
      "absence": 0.0772,
      "fatigue": 0.0325,
      "presenteeism": 0.0194,
+     "heat": 0.0,
      "disruption": 0.0197,
      "output_vs_plan": 0.9506,
      "output_unit": "tonnes",
@@ -319,6 +335,7 @@
      "absence": 0.0755,
      "fatigue": 0.0262,
      "presenteeism": 0.0121,
+     "heat": 0.0,
      "disruption": 0.02,
      "output_vs_plan": 0.9686,
      "output_unit": "tonnes",
@@ -332,6 +349,7 @@
      "absence": 0.0568,
      "fatigue": 0.0181,
      "presenteeism": 0.0139,
+     "heat": 0.0,
      "disruption": 0.0278,
      "output_vs_plan": 0.9776,
      "output_unit": "energy availability",
@@ -345,6 +363,7 @@
      "absence": 0.0551,
      "fatigue": 0.0197,
      "presenteeism": 0.0127,
+     "heat": 0.0,
      "disruption": 0.0129,
      "output_vs_plan": 0.995,
      "output_unit": "tonnes",
@@ -358,6 +377,7 @@
      "absence": 0.0462,
      "fatigue": 0.0182,
      "presenteeism": 0.0128,
+     "heat": 0.0,
      "disruption": 0.0126,
      "output_vs_plan": 1.0031,
      "output_unit": "energy availability",
@@ -371,6 +391,7 @@
      "absence": 0.0509,
      "fatigue": 0.0122,
      "presenteeism": 0.0087,
+     "heat": 0.0,
      "disruption": 0.0086,
      "output_vs_plan": 1.0158,
      "output_unit": "work orders",
@@ -6013,6 +6034,7 @@
   }
  ],
  "recoverable_hours_month": 2040,
+ "action_horizon": "a month",
  "forecast": {
   "start": "2026-12-17",
   "end": "2026-12-30",
@@ -7538,6 +7560,110 @@
     }
    ]
   },
+  "pulse": {
+   "month": "December",
+   "answered": 1192,
+   "people": 1865,
+   "response_rate": 0.639,
+   "crews_reported": 147,
+   "crews_reportable": 167,
+   "share": 0.0146,
+   "trend": [
+    {
+     "month": "Jul",
+     "share": 0.0152
+    },
+    {
+     "month": "Aug",
+     "share": 0.0144
+    },
+    {
+     "month": "Sep",
+     "share": 0.0144
+    },
+    {
+     "month": "Oct",
+     "share": 0.0148
+    },
+    {
+     "month": "Nov",
+     "share": 0.0144
+    },
+    {
+     "month": "Dec",
+     "share": 0.0146
+    }
+   ],
+   "causes": [
+    "Sleep",
+    "Back, neck",
+    "Colds, flu",
+    "Stress"
+   ],
+   "by_site": [
+    {
+     "site": "Mine A \u00b7 Underground",
+     "total": 0.02,
+     "causes": {
+      "Sleep": 0.0068,
+      "Back, neck": 0.0072,
+      "Colds, flu": 0.0028,
+      "Stress": 0.0032
+     }
+    },
+    {
+     "site": "Power Station 2",
+     "total": 0.014,
+     "causes": {
+      "Sleep": 0.0034,
+      "Back, neck": 0.0031,
+      "Colds, flu": 0.0045,
+      "Stress": 0.0031
+     }
+    },
+    {
+     "site": "Mine A \u00b7 Processing plant",
+     "total": 0.0127,
+     "causes": {
+      "Sleep": 0.0036,
+      "Back, neck": 0.0038,
+      "Colds, flu": 0.0025,
+      "Stress": 0.0028
+     }
+    },
+    {
+     "site": "Power Station 1",
+     "total": 0.0121,
+     "causes": {
+      "Sleep": 0.0031,
+      "Back, neck": 0.0029,
+      "Colds, flu": 0.0029,
+      "Stress": 0.0031
+     }
+    },
+    {
+     "site": "Mine B \u00b7 Opencast",
+     "total": 0.011,
+     "causes": {
+      "Sleep": 0.0029,
+      "Back, neck": 0.0042,
+      "Colds, flu": 0.002,
+      "Stress": 0.002
+     }
+    },
+    {
+     "site": "Engineering and maintenance",
+     "total": 0.0099,
+     "causes": {
+      "Sleep": 0.0022,
+      "Back, neck": 0.003,
+      "Colds, flu": 0.002,
+      "Stress": 0.0028
+     }
+    }
+   ],
+   "worked_unwell": 0.363
+  },
   "fatigue": {
    "hours": 7396,
    "share": 0.024,
@@ -7689,110 +7815,6 @@
     "extra_crews_needed": 7,
     "recoverable_hours_month": 1000
    }
-  },
-  "pulse": {
-   "month": "December",
-   "answered": 1192,
-   "people": 1865,
-   "response_rate": 0.639,
-   "crews_reported": 147,
-   "crews_reportable": 167,
-   "share": 0.0146,
-   "trend": [
-    {
-     "month": "Jul",
-     "share": 0.0152
-    },
-    {
-     "month": "Aug",
-     "share": 0.0144
-    },
-    {
-     "month": "Sep",
-     "share": 0.0144
-    },
-    {
-     "month": "Oct",
-     "share": 0.0148
-    },
-    {
-     "month": "Nov",
-     "share": 0.0144
-    },
-    {
-     "month": "Dec",
-     "share": 0.0146
-    }
-   ],
-   "causes": [
-    "Sleep",
-    "Back, neck",
-    "Colds, flu",
-    "Stress"
-   ],
-   "by_site": [
-    {
-     "site": "Mine A \u00b7 Underground",
-     "total": 0.02,
-     "causes": {
-      "Sleep": 0.0068,
-      "Back, neck": 0.0072,
-      "Colds, flu": 0.0028,
-      "Stress": 0.0032
-     }
-    },
-    {
-     "site": "Power Station 2",
-     "total": 0.014,
-     "causes": {
-      "Sleep": 0.0034,
-      "Back, neck": 0.0031,
-      "Colds, flu": 0.0045,
-      "Stress": 0.0031
-     }
-    },
-    {
-     "site": "Mine A \u00b7 Processing plant",
-     "total": 0.0127,
-     "causes": {
-      "Sleep": 0.0036,
-      "Back, neck": 0.0038,
-      "Colds, flu": 0.0025,
-      "Stress": 0.0028
-     }
-    },
-    {
-     "site": "Power Station 1",
-     "total": 0.0121,
-     "causes": {
-      "Sleep": 0.0031,
-      "Back, neck": 0.0029,
-      "Colds, flu": 0.0029,
-      "Stress": 0.0031
-     }
-    },
-    {
-     "site": "Mine B \u00b7 Opencast",
-     "total": 0.011,
-     "causes": {
-      "Sleep": 0.0029,
-      "Back, neck": 0.0042,
-      "Colds, flu": 0.002,
-      "Stress": 0.002
-     }
-    },
-    {
-     "site": "Engineering and maintenance",
-     "total": 0.0099,
-     "causes": {
-      "Sleep": 0.0022,
-      "Back, neck": 0.003,
-      "Colds, flu": 0.002,
-      "Stress": 0.0028
-     }
-    }
-   ],
-   "worked_unwell": 0.363
   }
  },
  "actions": [
@@ -8017,6 +8039,7 @@
   "measured": 4,
   "confirmed": 3,
   "inconclusive": 1,
+  "worse": 0,
   "measuring": 1,
   "first_read": "2027-01-06",
   "actions": [
@@ -8172,6 +8195,8 @@
   }
  },
  "method": {
+  "driver": "fatigue",
+  "unit": "point",
   "true_per_point": 0.0016,
   "estimated_per_point": 0.0016,
   "ci90": [

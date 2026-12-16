@@ -20,6 +20,22 @@ test("the shipped feed passes the build's check", { skip }, () => {
   assert.deepEqual(check("base", feed), []);
 });
 
+const AG = fileURLToPath(new URL("../../model/data/outputs/capacity_feed.agriculture.json", import.meta.url));
+const agFeed = existsSync(AG) ? JSON.parse(readFileSync(AG, "utf8")) : null;
+
+test("the Agriculture feed passes the build's check and measures heat, not fatigue", { skip: !agFeed && "agriculture feed not built" }, () => {
+  assert.deepEqual(check("agriculture", agFeed), []);
+  assert.ok(lossesFor(agFeed).includes("heat"));
+  assert.ok(!lossesFor(agFeed).includes("fatigue"));
+});
+
+test("temperatures follow the tenant's units", async () => {
+  const { temp } = await import("./format.js");
+  assert.equal(temp(31.11, "imperial"), "88\u00b0F");
+  assert.equal(temp(31.11, "metric"), "31\u00b0C");
+  assert.equal(temp(null, "imperial"), "n/a");
+});
+
 test("the build refuses a feed that describes a person", { skip }, () => {
   const bad = structuredClone(feed);
   bad.groups.sites[0].crews[0].employee_id = 123;

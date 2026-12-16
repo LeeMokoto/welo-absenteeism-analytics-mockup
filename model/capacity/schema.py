@@ -30,6 +30,9 @@ CREW_DAY_COLUMNS = [
     # Health drivers (all optional)
     "fatigue_score",          # 0 to 100, from welo_pipeline features, crew mean
     "wbgt_max_c",             # daily maximum wet bulb globe temperature
+    "wbgt_shift_c",           # optional: heat across the crew's own shift window, as an equivalent
+                              # WBGT (the threshold plus the mean excess); used in place of the maximum
+    "heat_sensitivity",       # optional: heat loss multiplier from days worked this season (acclimatization)
     "presenteeism_impairment",  # 0 to 1, aggregated survey score for the crew
     # Operational loss (optional, not health)
     "disruption_minutes",     # crew minutes lost to stoppages, breakdowns, waiting

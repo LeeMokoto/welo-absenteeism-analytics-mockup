@@ -76,7 +76,10 @@ def test_results_follow_the_rule(feed):
         if a["result"] == "Confirmed":
             assert a["measured_range"][0] > 0 and a["recovered_hours"] > 0
         elif a["result"] == "Inconclusive":
-            assert a["measured_range"][0] <= 0
+            assert a["measured_range"][0] <= 0 <= a["measured_range"][1]
+            assert "recovered_hours" not in a or a["recovered_hours"] == 0
+        elif a["result"] == "Worse":
+            assert a["measured_range"][1] < 0
             assert "recovered_hours" not in a or a["recovered_hours"] == 0
         else:
             assert a["result"] == "Measuring" and a["first_read"]
