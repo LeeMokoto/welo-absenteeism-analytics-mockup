@@ -137,6 +137,21 @@ What it found (`reports/capacity_validation.garment.json`, 1,197 crew-days, 24 c
 
 The effects are small and the data covers ten weeks at one factory, so these are proofs of method, not effect sizes to quote. A tenant adapter that supplies rosters, output per crew and, where available, WBGT and an aggregated presenteeism score replaces the garment adapter; `compute` and `validate` stay as they are.
 
+### Demo tenant feeds
+
+```bash
+python build_capacity_feeds.py        # every tenant with a profile; today Mining & Power (base)
+```
+
+`capacity/synthetic.py` generates 26 weeks of crew-day history for a demo tenant, and `build_capacity_feeds.py` turns it into `data/outputs/capacity_feed.<tenant>.json`, which the app's build carries into the capacity screens (`scripts/build-capacity-module-data.mjs`).
+
+- **Tied to the absence model.** Absence rates and mean fatigue by department come from `dashboard_feed.json`, and roster fatigue uses `welo_pipeline.roster.fatigue_contribution`, so the capacity and absence screens describe the same workforce.
+- **Crews only.** A crew is a group on one roster. Nothing is generated per person, and a crew under 5 people reaches the feed with its name and pattern only.
+- **Known effects, checked.** The generator's fatigue cost is written down. The builder estimates it back from output, within each crew, and reports both: 0.161% of working time per point of fatigue score above 50 (90% interval 0.154% to 0.169%) against a true 0.160%. The slope is applied only if its whole interval shows a loss.
+- **Forecast and actions.** The next 14 days are 300 simulated runs, as planned and with the open actions. Each action's recoverable hours come from running the same model with and without it, measured as capacity regained on the hours already planned, so a roster change is not credited with the shifts it moves.
+
+Every number in these feeds is modelled on synthetic data, and the feed says so (`synthetic: true`).
+
 ## Repository layout at a glance
 
 ```text

@@ -1,0 +1,7354 @@
+{
+ "tenant": "base",
+ "name": "Demo Mining & Power Group",
+ "synthetic": true,
+ "as_of": "2026-12-16",
+ "suppression_threshold": 5,
+ "cost_per_hour_rand": 380.0,
+ "target_ratio": 0.88,
+ "sites": 6,
+ "crews": 169,
+ "crews_reportable": 167,
+ "drivers_measured": [
+  "absence",
+  "fatigue",
+  "presenteeism",
+  "disruption"
+ ],
+ "notes": {
+  "fatigue": "Short rests and long night runs",
+  "disruption": "Breakdowns, load curtailment, waiting",
+  "presenteeism": {
+   "pulse_month": "December",
+   "response_rate": 0.639
+  }
+ },
+ "windows": {
+  "week": {
+   "label": "This week",
+   "start": "2026-12-10",
+   "end": "2026-12-16",
+   "planned_hours": 72986,
+   "effective_hours": 63666,
+   "capacity_ratio": 0.8723,
+   "losses": {
+    "absence": {
+     "hours": 5121,
+     "share": 0.0702
+    },
+    "fatigue": {
+     "hours": 1783,
+     "share": 0.0244
+    },
+    "heat": {
+     "hours": 0,
+     "share": 0.0
+    },
+    "presenteeism": {
+     "hours": 1096,
+     "share": 0.015
+    },
+    "disruption": {
+     "hours": 1319,
+     "share": 0.0181
+    }
+   },
+   "health_loss_hours": 8001,
+   "previous_capacity_ratio": 0.8808,
+   "trend_points": -0.9,
+   "cost_rand": 3040380,
+   "absence_split": {
+    "sick": 0.6924,
+    "other": 0.3076
+   },
+   "sites": [
+    {
+     "key": "mine-a-ug",
+     "name": "Mine A \u00b7 Underground",
+     "crews": 42,
+     "capacity_ratio": 0.8363,
+     "absence": 0.0884,
+     "fatigue": 0.0327,
+     "presenteeism": 0.0202,
+     "disruption": 0.0224,
+     "output_vs_plan": 0.9383,
+     "output_unit": "tonnes",
+     "trend_points": -2.5
+    },
+    {
+     "key": "mine-b-oc",
+     "name": "Mine B \u00b7 Opencast",
+     "crews": 27,
+     "capacity_ratio": 0.8691,
+     "absence": 0.0733,
+     "fatigue": 0.0261,
+     "presenteeism": 0.0119,
+     "disruption": 0.0196,
+     "output_vs_plan": 0.966,
+     "output_unit": "tonnes",
+     "trend_points": -0.6
+    },
+    {
+     "key": "ps-2",
+     "name": "Power Station 2",
+     "crews": 29,
+     "capacity_ratio": 0.8875,
+     "absence": 0.0625,
+     "fatigue": 0.0193,
+     "presenteeism": 0.0141,
+     "disruption": 0.0166,
+     "output_vs_plan": 0.9821,
+     "output_unit": "energy availability",
+     "trend_points": 0.4
+    },
+    {
+     "key": "ps-1",
+     "name": "Power Station 1",
+     "crews": 31,
+     "capacity_ratio": 0.9005,
+     "absence": 0.0532,
+     "fatigue": 0.0184,
+     "presenteeism": 0.012,
+     "disruption": 0.016,
+     "output_vs_plan": 0.9976,
+     "output_unit": "energy availability",
+     "trend_points": -1.4
+    },
+    {
+     "key": "mine-a-pp",
+     "name": "Mine A \u00b7 Processing plant",
+     "crews": 18,
+     "capacity_ratio": 0.9056,
+     "absence": 0.044,
+     "fatigue": 0.0189,
+     "presenteeism": 0.0125,
+     "disruption": 0.019,
+     "output_vs_plan": 1.0041,
+     "output_unit": "tonnes",
+     "trend_points": 2.1
+    },
+    {
+     "key": "eng",
+     "name": "Engineering and maintenance",
+     "crews": 22,
+     "capacity_ratio": 0.9183,
+     "absence": 0.0547,
+     "fatigue": 0.0124,
+     "presenteeism": 0.0095,
+     "disruption": 0.0051,
+     "output_vs_plan": 1.02,
+     "output_unit": "work orders",
+     "trend_points": 1.6
+    }
+   ]
+  },
+  "four_weeks": {
+   "label": "4 weeks",
+   "start": "2026-11-19",
+   "end": "2026-12-16",
+   "planned_hours": 308866,
+   "effective_hours": 271182,
+   "capacity_ratio": 0.878,
+   "losses": {
+    "absence": {
+     "hours": 20619,
+     "share": 0.0668
+    },
+    "fatigue": {
+     "hours": 7371,
+     "share": 0.0239
+    },
+    "heat": {
+     "hours": 0,
+     "share": 0.0
+    },
+    "presenteeism": {
+     "hours": 4520,
+     "share": 0.0146
+    },
+    "disruption": {
+     "hours": 5174,
+     "share": 0.0168
+    }
+   },
+   "health_loss_hours": 32510,
+   "previous_capacity_ratio": 0.8782,
+   "trend_points": -0.0,
+   "cost_rand": 12353800,
+   "absence_split": {
+    "sick": 0.7045,
+    "other": 0.2955
+   },
+   "sites": [
+    {
+     "key": "mine-a-ug",
+     "name": "Mine A \u00b7 Underground",
+     "crews": 42,
+     "capacity_ratio": 0.8506,
+     "absence": 0.0807,
+     "fatigue": 0.0319,
+     "presenteeism": 0.0192,
+     "disruption": 0.0175,
+     "output_vs_plan": 0.9537,
+     "output_unit": "tonnes",
+     "trend_points": -0.1
+    },
+    {
+     "key": "mine-b-oc",
+     "name": "Mine B \u00b7 Opencast",
+     "crews": 27,
+     "capacity_ratio": 0.8717,
+     "absence": 0.0715,
+     "fatigue": 0.0264,
+     "presenteeism": 0.0122,
+     "disruption": 0.0182,
+     "output_vs_plan": 0.9705,
+     "output_unit": "tonnes",
+     "trend_points": 0.2
+    },
+    {
+     "key": "ps-2",
+     "name": "Power Station 2",
+     "crews": 29,
+     "capacity_ratio": 0.8874,
+     "absence": 0.0591,
+     "fatigue": 0.0186,
+     "presenteeism": 0.0137,
+     "disruption": 0.0212,
+     "output_vs_plan": 0.9839,
+     "output_unit": "energy availability",
+     "trend_points": -0.1
+    },
+    {
+     "key": "mine-a-pp",
+     "name": "Mine A \u00b7 Processing plant",
+     "crews": 18,
+     "capacity_ratio": 0.8972,
+     "absence": 0.0506,
+     "fatigue": 0.0181,
+     "presenteeism": 0.0133,
+     "disruption": 0.0208,
+     "output_vs_plan": 0.9901,
+     "output_unit": "tonnes",
+     "trend_points": -0.6
+    },
+    {
+     "key": "ps-1",
+     "name": "Power Station 1",
+     "crews": 31,
+     "capacity_ratio": 0.9079,
+     "absence": 0.0497,
+     "fatigue": 0.018,
+     "presenteeism": 0.0127,
+     "disruption": 0.0117,
+     "output_vs_plan": 1.0037,
+     "output_unit": "energy availability",
+     "trend_points": 0.8
+    },
+    {
+     "key": "eng",
+     "name": "Engineering and maintenance",
+     "crews": 22,
+     "capacity_ratio": 0.912,
+     "absence": 0.0562,
+     "fatigue": 0.0124,
+     "presenteeism": 0.0095,
+     "disruption": 0.01,
+     "output_vs_plan": 1.01,
+     "output_unit": "work orders",
+     "trend_points": -0.6
+    }
+   ]
+  },
+  "quarter": {
+   "label": "Quarter",
+   "start": "2026-09-17",
+   "end": "2026-12-16",
+   "planned_hours": 1007518,
+   "effective_hours": 884701,
+   "capacity_ratio": 0.8781,
+   "losses": {
+    "absence": {
+     "hours": 66627,
+     "share": 0.0661
+    },
+    "fatigue": {
+     "hours": 24093,
+     "share": 0.0239
+    },
+    "heat": {
+     "hours": 0,
+     "share": 0.0
+    },
+    "presenteeism": {
+     "hours": 14813,
+     "share": 0.0147
+    },
+    "disruption": {
+     "hours": 17284,
+     "share": 0.0172
+    }
+   },
+   "health_loss_hours": 105534,
+   "previous_capacity_ratio": 0.8766,
+   "trend_points": 0.1,
+   "cost_rand": 40102920,
+   "absence_split": {
+    "sick": 0.7032,
+    "other": 0.2968
+   },
+   "sites": [
+    {
+     "key": "mine-a-ug",
+     "name": "Mine A \u00b7 Underground",
+     "crews": 42,
+     "capacity_ratio": 0.8533,
+     "absence": 0.0775,
+     "fatigue": 0.032,
+     "presenteeism": 0.0194,
+     "disruption": 0.0178,
+     "output_vs_plan": 0.9556,
+     "output_unit": "tonnes",
+     "trend_points": 0.4
+    },
+    {
+     "key": "mine-b-oc",
+     "name": "Mine B \u00b7 Opencast",
+     "crews": 27,
+     "capacity_ratio": 0.8671,
+     "absence": 0.0743,
+     "fatigue": 0.0264,
+     "presenteeism": 0.0126,
+     "disruption": 0.0196,
+     "output_vs_plan": 0.9683,
+     "output_unit": "tonnes",
+     "trend_points": -0.2
+    },
+    {
+     "key": "ps-2",
+     "name": "Power Station 2",
+     "crews": 29,
+     "capacity_ratio": 0.8893,
+     "absence": 0.0562,
+     "fatigue": 0.0184,
+     "presenteeism": 0.0139,
+     "disruption": 0.0222,
+     "output_vs_plan": 0.9852,
+     "output_unit": "energy availability",
+     "trend_points": -1.0
+    },
+    {
+     "key": "mine-a-pp",
+     "name": "Mine A \u00b7 Processing plant",
+     "crews": 18,
+     "capacity_ratio": 0.9005,
+     "absence": 0.0554,
+     "fatigue": 0.0182,
+     "presenteeism": 0.0127,
+     "disruption": 0.0131,
+     "output_vs_plan": 0.9962,
+     "output_unit": "tonnes",
+     "trend_points": -0.2
+    },
+    {
+     "key": "ps-1",
+     "name": "Power Station 1",
+     "crews": 31,
+     "capacity_ratio": 0.9017,
+     "absence": 0.052,
+     "fatigue": 0.0182,
+     "presenteeism": 0.0128,
+     "disruption": 0.0154,
+     "output_vs_plan": 0.996,
+     "output_unit": "energy availability",
+     "trend_points": 1.3
+    },
+    {
+     "key": "eng",
+     "name": "Engineering and maintenance",
+     "crews": 22,
+     "capacity_ratio": 0.9159,
+     "absence": 0.0528,
+     "fatigue": 0.0123,
+     "presenteeism": 0.0086,
+     "disruption": 0.0104,
+     "output_vs_plan": 1.0116,
+     "output_unit": "work orders",
+     "trend_points": 0.3
+    }
+   ]
+  }
+ },
+ "groups": {
+  "days": [
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-05",
+   "2026-12-06",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-13",
+   "2026-12-14",
+   "2026-12-15",
+   "2026-12-16"
+  ],
+  "sites": [
+   {
+    "key": "mine-a-ug",
+    "name": "Mine A \u00b7 Underground",
+    "capacity_ratio": 0.8482,
+    "crews": [
+     {
+      "name": "Crew A",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       0.8537,
+       0.7714,
+       0.8546,
+       null,
+       0.9479,
+       0.9447,
+       0.94,
+       0.9445,
+       0.7716,
+       0.8548,
+       null,
+       0.7653,
+       0.7718,
+       null
+      ],
+      "capacity_ratio": 0.8538,
+      "losses": {
+       "absence": 0.087,
+       "fatigue": 0.0222,
+       "heat": 0.0,
+       "presenteeism": 0.0296,
+       "disruption": 0.0075
+      },
+      "why": "At-work impairment well above the site average in the December pulse.",
+      "action": "Book the on-site clinic for this crew"
+     },
+     {
+      "name": "Crew B",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 15,
+      "unit": null,
+      "cells": [
+       0.7809,
+       0.7746,
+       0.948,
+       null,
+       0.8914,
+       0.9535,
+       0.9561,
+       0.7788,
+       0.6523,
+       0.8892,
+       null,
+       0.7053,
+       0.8358,
+       null
+      ],
+      "capacity_ratio": 0.8309,
+      "losses": {
+       "absence": 0.0925,
+       "fatigue": 0.0224,
+       "heat": 0.0,
+       "presenteeism": 0.0206,
+       "disruption": 0.0336
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew C",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 16,
+      "unit": null,
+      "cells": [
+       0.8087,
+       0.6658,
+       0.746,
+       null,
+       null,
+       null,
+       0.8741,
+       0.8798,
+       0.9348,
+       0.7186,
+       0.5628,
+       0.9199,
+       0.9279,
+       0.6227
+      ],
+      "capacity_ratio": 0.7844,
+      "losses": {
+       "absence": 0.087,
+       "fatigue": 0.0498,
+       "heat": 0.0,
+       "presenteeism": 0.0206,
+       "disruption": 0.0582
+      },
+      "why": "11 night shifts in a row with 4 short rests under 12 hours. Fatigue loss rises after night 6.",
+      "action": "Propose a 4-on, 4-off roster"
+     },
+     {
+      "name": "Crew D",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.9325,
+       0.8229,
+       0.9242,
+       0.8199,
+       0.9214,
+       0.824,
+       0.8169,
+       0.6618,
+       0.818,
+       0.7189,
+       0.6437,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.8058,
+      "losses": {
+       "absence": 0.1053,
+       "fatigue": 0.0505,
+       "heat": 0.0,
+       "presenteeism": 0.0245,
+       "disruption": 0.0139
+      },
+      "why": "11 night shifts in a row with 4 short rests under 12 hours. Fatigue loss rises after night 6.",
+      "action": "Propose a 4-on, 4-off roster"
+     },
+     {
+      "name": "Crew E",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 13,
+      "unit": null,
+      "cells": [
+       0.8858,
+       0.8793,
+       0.8146,
+       null,
+       0.8894,
+       0.8861,
+       0.8806,
+       0.8857,
+       0.8134,
+       0.8828,
+       null,
+       0.8849,
+       0.8858,
+       null
+      ],
+      "capacity_ratio": 0.8713,
+      "losses": {
+       "absence": 0.087,
+       "fatigue": 0.0203,
+       "heat": 0.0,
+       "presenteeism": 0.0214,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew F",
+      "pattern": "Swing shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       null,
+       0.7877,
+       0.8669,
+       0.8612,
+       null,
+       0.7019,
+       0.8668,
+       0.9529,
+       null,
+       0.8736,
+       0.9504,
+       0.9482,
+       null,
+       0.9386
+      ],
+      "capacity_ratio": 0.8708,
+      "losses": {
+       "absence": 0.0639,
+       "fatigue": 0.0264,
+       "heat": 0.0,
+       "presenteeism": 0.0212,
+       "disruption": 0.0177
+      },
+      "why": "Short-notice shift changes about 3 times a month.",
+      "action": "Lock the swing roster 48 hours ahead"
+     },
+     {
+      "name": "Crew G",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 14,
+      "unit": null,
+      "cells": [
+       0.812,
+       0.9262,
+       0.8,
+       0.8623,
+       0.7916,
+       null,
+       null,
+       null,
+       null,
+       0.806,
+       0.8764,
+       0.8747,
+       0.9263,
+       0.8725
+      ],
+      "capacity_ratio": 0.8536,
+      "losses": {
+       "absence": 0.0822,
+       "fatigue": 0.0481,
+       "heat": 0.0,
+       "presenteeism": 0.0161,
+       "disruption": 0.0
+      },
+      "why": "10 night shifts in a row with 3 short rests under 12 hours. Fatigue loss rises after night 6.",
+      "action": "Propose a 4-on, 4-off roster"
+     },
+     {
+      "name": "Crew H",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 16,
+      "unit": null,
+      "cells": [
+       0.7474,
+       0.8262,
+       0.9068,
+       null,
+       0.9141,
+       0.9043,
+       0.9079,
+       0.8494,
+       0.9049,
+       0.8499,
+       null,
+       0.8012,
+       0.6634,
+       null
+      ],
+      "capacity_ratio": 0.8399,
+      "losses": {
+       "absence": 0.1227,
+       "fatigue": 0.0182,
+       "heat": 0.0,
+       "presenteeism": 0.0122,
+       "disruption": 0.0071
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew J",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       0.8344,
+       null,
+       null,
+       null,
+       null,
+       0.7676,
+       0.7812,
+       0.8511,
+       0.8472,
+       0.8445,
+       0.8538,
+       0.8449,
+       0.7694,
+       0.8436
+      ],
+      "capacity_ratio": 0.8231,
+      "losses": {
+       "absence": 0.1116,
+       "fatigue": 0.0465,
+       "heat": 0.0,
+       "presenteeism": 0.0188,
+       "disruption": 0.0
+      },
+      "why": "10 night shifts in a row with 3 short rests under 12 hours. Fatigue loss rises after night 6.",
+      "action": "Propose a 4-on, 4-off roster"
+     },
+     {
+      "name": "Crew K",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       0.9424,
+       0.7782,
+       0.9345,
+       0.9218,
+       0.6959,
+       null,
+       null,
+       null,
+       null,
+       0.7652,
+       0.6473,
+       0.9365,
+       0.7864,
+       0.86
+      ],
+      "capacity_ratio": 0.8212,
+      "losses": {
+       "absence": 0.1116,
+       "fatigue": 0.0431,
+       "heat": 0.0,
+       "presenteeism": 0.0146,
+       "disruption": 0.0095
+      },
+      "why": "10 night shifts in a row with 3 short rests under 12 hours. Fatigue loss rises after night 6.",
+      "action": "Propose a 4-on, 4-off roster"
+     },
+     {
+      "name": "Crew L",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       0.7928,
+       0.8626,
+       0.9492,
+       null,
+       0.7842,
+       0.9446,
+       0.9532,
+       0.8719,
+       0.8726,
+       0.7884,
+       null,
+       0.9534,
+       0.9612,
+       null
+      ],
+      "capacity_ratio": 0.8824,
+      "losses": {
+       "absence": 0.0717,
+       "fatigue": 0.0209,
+       "heat": 0.0,
+       "presenteeism": 0.0249,
+       "disruption": 0.0
+      },
+      "why": "At-work impairment well above the site average in the December pulse.",
+      "action": "Book the on-site clinic for this crew"
+     },
+     {
+      "name": "Crew M",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 15,
+      "unit": null,
+      "cells": [
+       0.8561,
+       null,
+       null,
+       null,
+       null,
+       0.8667,
+       0.8086,
+       0.7635,
+       0.8148,
+       0.8718,
+       0.9356,
+       0.7617,
+       0.7994,
+       0.8627
+      ],
+      "capacity_ratio": 0.8326,
+      "losses": {
+       "absence": 0.1013,
+       "fatigue": 0.0452,
+       "heat": 0.0,
+       "presenteeism": 0.0209,
+       "disruption": 0.0
+      },
+      "why": "10 night shifts in a row with 3 short rests under 12 hours. Fatigue loss rises after night 6.",
+      "action": "Propose a 4-on, 4-off roster"
+     },
+     {
+      "name": "Crew N",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 15,
+      "unit": null,
+      "cells": [
+       0.9688,
+       0.9604,
+       0.9027,
+       null,
+       0.964,
+       0.8922,
+       0.9659,
+       0.9602,
+       0.9001,
+       0.8408,
+       null,
+       0.8463,
+       0.9623,
+       null
+      ],
+      "capacity_ratio": 0.9228,
+      "losses": {
+       "absence": 0.0415,
+       "fatigue": 0.0225,
+       "heat": 0.0,
+       "presenteeism": 0.0132,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew P",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 15,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       0.9342,
+       0.8723,
+       0.9301,
+       0.9361,
+       0.7616,
+       0.9281,
+       0.8667,
+       0.8707,
+       0.8035,
+       0.8,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.8684,
+      "losses": {
+       "absence": 0.0645,
+       "fatigue": 0.0502,
+       "heat": 0.0,
+       "presenteeism": 0.0168,
+       "disruption": 0.0
+      },
+      "why": "10 night shifts in a row with 3 short rests under 12 hours. Fatigue loss rises after night 6.",
+      "action": "Propose a 4-on, 4-off roster"
+     },
+     {
+      "name": "Crew Q",
+      "pattern": "Swing shift",
+      "suppressed": false,
+      "size": 13,
+      "unit": null,
+      "cells": [
+       0.9569,
+       0.6285,
+       null,
+       0.6057,
+       0.8765,
+       0.8115,
+       null,
+       0.6333,
+       0.9547,
+       0.8247,
+       null,
+       0.9539,
+       0.9471,
+       0.649
+      ],
+      "capacity_ratio": 0.8069,
+      "losses": {
+       "absence": 0.0699,
+       "fatigue": 0.0263,
+       "heat": 0.0,
+       "presenteeism": 0.0175,
+       "disruption": 0.0793
+      },
+      "why": "Short-notice shift changes about 3 times a month.",
+      "action": "Lock the swing roster 48 hours ahead"
+     },
+     {
+      "name": "Crew R",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 16,
+      "unit": null,
+      "cells": [
+       0.8413,
+       0.8885,
+       0.9543,
+       null,
+       0.9606,
+       0.7928,
+       0.7402,
+       0.8461,
+       0.8448,
+       0.895,
+       null,
+       0.9042,
+       0.8938,
+       null
+      ],
+      "capacity_ratio": 0.8681,
+      "losses": {
+       "absence": 0.0765,
+       "fatigue": 0.0218,
+       "heat": 0.0,
+       "presenteeism": 0.0195,
+       "disruption": 0.0141
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew S",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       0.8643,
+       0.866,
+       0.8597,
+       null,
+       0.9567,
+       0.9646,
+       0.8311,
+       0.8615,
+       0.86,
+       0.6268,
+       null,
+       0.9629,
+       0.9629,
+       null
+      ],
+      "capacity_ratio": 0.874,
+      "losses": {
+       "absence": 0.0444,
+       "fatigue": 0.0244,
+       "heat": 0.0,
+       "presenteeism": 0.0161,
+       "disruption": 0.0411
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew T",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 16,
+      "unit": null,
+      "cells": [
+       0.8973,
+       0.8901,
+       0.6613,
+       null,
+       0.7444,
+       0.8423,
+       0.842,
+       0.9606,
+       0.8423,
+       0.9513,
+       null,
+       0.9017,
+       0.7515,
+       null
+      ],
+      "capacity_ratio": 0.8429,
+      "losses": {
+       "absence": 0.0765,
+       "fatigue": 0.0204,
+       "heat": 0.0,
+       "presenteeism": 0.021,
+       "disruption": 0.0392
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew U",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       0.8675,
+       0.9559,
+       0.8027,
+       0.7919,
+       0.9599,
+       0.9593,
+       0.9538,
+       0.8572,
+       0.86,
+       0.852,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.884,
+      "losses": {
+       "absence": 0.0702,
+       "fatigue": 0.0458,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.0
+      },
+      "why": "10 night shifts in a row with 3 short rests under 12 hours. Fatigue loss rises after night 6.",
+      "action": "Propose a 4-on, 4-off roster"
+     },
+     {
+      "name": "Crew V",
+      "pattern": "Swing shift",
+      "suppressed": false,
+      "size": 12,
+      "unit": null,
+      "cells": [
+       0.878,
+       0.9441,
+       0.797,
+       null,
+       0.8702,
+       0.9416,
+       0.9463,
+       null,
+       0.8799,
+       0.8046,
+       0.8732,
+       null,
+       0.8721,
+       0.8289
+      ],
+      "capacity_ratio": 0.8764,
+      "losses": {
+       "absence": 0.0758,
+       "fatigue": 0.0273,
+       "heat": 0.0,
+       "presenteeism": 0.0205,
+       "disruption": 0.0
+      },
+      "why": "Short-notice shift changes about 3 times a month.",
+      "action": "Lock the swing roster 48 hours ahead"
+     },
+     {
+      "name": "Crew W",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 15,
+      "unit": null,
+      "cells": [
+       0.9508,
+       0.687,
+       0.9486,
+       null,
+       0.959,
+       0.8905,
+       0.7315,
+       0.9585,
+       0.8354,
+       0.891,
+       null,
+       0.7283,
+       0.7339,
+       null
+      ],
+      "capacity_ratio": 0.8407,
+      "losses": {
+       "absence": 0.1197,
+       "fatigue": 0.0203,
+       "heat": 0.0,
+       "presenteeism": 0.0193,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew X",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 14,
+      "unit": null,
+      "cells": [
+       0.7793,
+       0.894,
+       0.9584,
+       null,
+       0.8352,
+       0.9661,
+       0.9026,
+       0.8977,
+       0.8979,
+       0.8908,
+       null,
+       0.769,
+       0.8369,
+       null
+      ],
+      "capacity_ratio": 0.8732,
+      "losses": {
+       "absence": 0.0929,
+       "fatigue": 0.0199,
+       "heat": 0.0,
+       "presenteeism": 0.014,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew Y",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.8753,
+       0.9765,
+       0.9667,
+       null,
+       0.8697,
+       0.9734,
+       0.9771,
+       0.9746,
+       0.9775,
+       0.9705,
+       null,
+       0.9792,
+       0.8789,
+       null
+      ],
+      "capacity_ratio": 0.9461,
+      "losses": {
+       "absence": 0.0299,
+       "fatigue": 0.024,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew Z",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       0.9585,
+       0.9549,
+       0.6599,
+       null,
+       0.9584,
+       0.9612,
+       0.7299,
+       0.8792,
+       0.8681,
+       0.8697,
+       null,
+       0.6916,
+       0.9607,
+       null
+      ],
+      "capacity_ratio": 0.8599,
+      "losses": {
+       "absence": 0.064,
+       "fatigue": 0.0209,
+       "heat": 0.0,
+       "presenteeism": 0.0191,
+       "disruption": 0.0361
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew AA",
+      "pattern": "Swing shift",
+      "suppressed": false,
+      "size": 16,
+      "unit": null,
+      "cells": [
+       null,
+       0.9479,
+       0.8883,
+       0.955,
+       null,
+       0.8934,
+       0.9399,
+       0.8319,
+       null,
+       0.8968,
+       0.7847,
+       0.7887,
+       null,
+       0.857
+      ],
+      "capacity_ratio": 0.8772,
+      "losses": {
+       "absence": 0.075,
+       "fatigue": 0.0328,
+       "heat": 0.0,
+       "presenteeism": 0.015,
+       "disruption": 0.0
+      },
+      "why": "Short-notice shift changes about 3 times a month.",
+      "action": "Lock the swing roster 48 hours ahead"
+     },
+     {
+      "name": "Crew AB",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.8318,
+       0.9355,
+       0.7836,
+       0.8249,
+       0.9198,
+       0.8223,
+       null,
+       null,
+       null,
+       null,
+       0.9415,
+       0.7106,
+       0.7508,
+       0.9336
+      ],
+      "capacity_ratio": 0.8434,
+      "losses": {
+       "absence": 0.0645,
+       "fatigue": 0.045,
+       "heat": 0.0,
+       "presenteeism": 0.021,
+       "disruption": 0.026
+      },
+      "why": "10 night shifts in a row with 3 short rests under 12 hours. Fatigue loss rises after night 6.",
+      "action": "Propose a 4-on, 4-off roster"
+     },
+     {
+      "name": "Crew AC",
+      "pattern": "Swing shift",
+      "suppressed": false,
+      "size": 14,
+      "unit": null,
+      "cells": [
+       0.825,
+       0.6649,
+       0.8976,
+       null,
+       0.9646,
+       0.887,
+       0.825,
+       null,
+       0.8891,
+       0.8251,
+       0.7324,
+       null,
+       0.8855,
+       0.74
+      ],
+      "capacity_ratio": 0.8308,
+      "losses": {
+       "absence": 0.1206,
+       "fatigue": 0.0274,
+       "heat": 0.0,
+       "presenteeism": 0.012,
+       "disruption": 0.0091
+      },
+      "why": "Short-notice shift changes about 3 times a month.",
+      "action": "Lock the swing roster 48 hours ahead"
+     },
+     {
+      "name": "Crew AD",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       0.9385,
+       0.9494,
+       0.7778,
+       0.8599,
+       0.7847,
+       0.9356,
+       0.8519,
+       0.9296,
+       0.5802,
+       0.6939,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.8277,
+      "losses": {
+       "absence": 0.0786,
+       "fatigue": 0.0493,
+       "heat": 0.0,
+       "presenteeism": 0.0115,
+       "disruption": 0.0328
+      },
+      "why": "10 night shifts in a row with 3 short rests under 12 hours. Fatigue loss rises after night 6.",
+      "action": "Propose a 4-on, 4-off roster"
+     },
+     {
+      "name": "Crew AE",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 12,
+      "unit": null,
+      "cells": [
+       0.6755,
+       0.8728,
+       0.9508,
+       null,
+       0.8002,
+       0.9514,
+       0.8091,
+       0.7345,
+       0.9482,
+       0.8059,
+       null,
+       0.879,
+       0.9555,
+       null
+      ],
+      "capacity_ratio": 0.8483,
+      "losses": {
+       "absence": 0.1075,
+       "fatigue": 0.0218,
+       "heat": 0.0,
+       "presenteeism": 0.0224,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew AF",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 15,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       0.8687,
+       0.82,
+       0.7126,
+       0.9307,
+       0.9342,
+       0.8145,
+       0.7584,
+       0.7518,
+       0.8002,
+       0.8459,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.821,
+      "losses": {
+       "absence": 0.1132,
+       "fatigue": 0.0473,
+       "heat": 0.0,
+       "presenteeism": 0.0185,
+       "disruption": 0.0
+      },
+      "why": "10 night shifts in a row with 3 short rests under 12 hours. Fatigue loss rises after night 6.",
+      "action": "Propose a 4-on, 4-off roster"
+     },
+     {
+      "name": "Crew AG",
+      "pattern": "Swing shift",
+      "suppressed": false,
+      "size": 15,
+      "unit": null,
+      "cells": [
+       0.9527,
+       null,
+       0.9511,
+       0.8881,
+       0.8876,
+       null,
+       0.9514,
+       0.9507,
+       0.88,
+       null,
+       0.8271,
+       0.8285,
+       0.9428,
+       null
+      ],
+      "capacity_ratio": 0.9048,
+      "losses": {
+       "absence": 0.0456,
+       "fatigue": 0.0318,
+       "heat": 0.0,
+       "presenteeism": 0.0178,
+       "disruption": 0.0
+      },
+      "why": "Short-notice shift changes about 3 times a month.",
+      "action": "Lock the swing roster 48 hours ahead"
+     },
+     {
+      "name": "Crew AH",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.9636,
+       0.9642,
+       0.9638,
+       null,
+       0.7647,
+       0.872,
+       0.865,
+       0.9576,
+       0.7709,
+       0.8464,
+       null,
+       0.7714,
+       0.9557,
+       null
+      ],
+      "capacity_ratio": 0.8779,
+      "losses": {
+       "absence": 0.0777,
+       "fatigue": 0.0233,
+       "heat": 0.0,
+       "presenteeism": 0.0139,
+       "disruption": 0.0072
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew AJ",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 16,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       null,
+       null,
+       0.5696,
+       0.7896,
+       0.9329,
+       0.619,
+       0.9341,
+       0.8773,
+       0.8226,
+       0.4763,
+       0.7649,
+       0.8085
+      ],
+      "capacity_ratio": 0.7546,
+      "losses": {
+       "absence": 0.1065,
+       "fatigue": 0.0475,
+       "heat": 0.0,
+       "presenteeism": 0.0153,
+       "disruption": 0.0761
+      },
+      "why": "10 night shifts in a row with 3 short rests under 12 hours. Fatigue loss rises after night 6.",
+      "action": "Propose a 4-on, 4-off roster"
+     },
+     {
+      "name": "Crew AK",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.8734,
+       0.8708,
+       0.9747,
+       null,
+       0.9783,
+       0.9829,
+       0.7842,
+       0.6954,
+       0.9773,
+       0.8775,
+       null,
+       0.8678,
+       0.8698,
+       null
+      ],
+      "capacity_ratio": 0.8825,
+      "losses": {
+       "absence": 0.0962,
+       "fatigue": 0.0214,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew AL",
+      "pattern": "Swing shift",
+      "suppressed": false,
+      "size": 13,
+      "unit": null,
+      "cells": [
+       0.9525,
+       0.956,
+       null,
+       0.9489,
+       0.5267,
+       0.8818,
+       null,
+       0.9491,
+       0.9451,
+       0.877,
+       null,
+       0.8702,
+       0.7348,
+       0.959
+      ],
+      "capacity_ratio": 0.8673,
+      "losses": {
+       "absence": 0.0356,
+       "fatigue": 0.0294,
+       "heat": 0.0,
+       "presenteeism": 0.0195,
+       "disruption": 0.0482
+      },
+      "why": "Short-notice shift changes about 3 times a month.",
+      "action": "Lock the swing roster 48 hours ahead"
+     },
+     {
+      "name": "Crew AM",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 13,
+      "unit": null,
+      "cells": [
+       0.894,
+       0.7623,
+       0.8855,
+       null,
+       null,
+       null,
+       null,
+       0.9106,
+       0.7719,
+       0.7736,
+       0.5595,
+       0.7722,
+       0.8169,
+       0.833
+      ],
+      "capacity_ratio": 0.7955,
+      "losses": {
+       "absence": 0.0812,
+       "fatigue": 0.0471,
+       "heat": 0.0,
+       "presenteeism": 0.0467,
+       "disruption": 0.0295
+      },
+      "why": "10 night shifts in a row with 3 short rests under 12 hours. Fatigue loss rises after night 6.",
+      "action": "Propose a 4-on, 4-off roster"
+     },
+     {
+      "name": "Crew AN",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.7473,
+       0.9338,
+       0.8295,
+       null,
+       0.9385,
+       0.7415,
+       0.6666,
+       0.9273,
+       0.8186,
+       0.9232,
+       null,
+       0.829,
+       0.5985,
+       null
+      ],
+      "capacity_ratio": 0.8077,
+      "losses": {
+       "absence": 0.1232,
+       "fatigue": 0.0217,
+       "heat": 0.0,
+       "presenteeism": 0.0406,
+       "disruption": 0.0068
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew AP",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 16,
+      "unit": null,
+      "cells": [
+       0.8434,
+       0.8919,
+       0.5855,
+       null,
+       null,
+       null,
+       null,
+       0.9066,
+       0.7002,
+       0.6881,
+       0.9079,
+       0.842,
+       0.9166,
+       0.8543
+      ],
+      "capacity_ratio": 0.8115,
+      "losses": {
+       "absence": 0.0547,
+       "fatigue": 0.0472,
+       "heat": 0.0,
+       "presenteeism": 0.0456,
+       "disruption": 0.041
+      },
+      "why": "10 night shifts in a row with 3 short rests under 12 hours. Fatigue loss rises after night 6.",
+      "action": "Propose a 4-on, 4-off roster"
+     },
+     {
+      "name": "Crew AQ",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 14,
+      "unit": null,
+      "cells": [
+       0.802,
+       0.7916,
+       0.9045,
+       0.836,
+       0.7742,
+       null,
+       null,
+       null,
+       null,
+       0.8529,
+       0.794,
+       0.6643,
+       0.7987,
+       0.7426
+      ],
+      "capacity_ratio": 0.7961,
+      "losses": {
+       "absence": 0.0887,
+       "fatigue": 0.0438,
+       "heat": 0.0,
+       "presenteeism": 0.0358,
+       "disruption": 0.0356
+      },
+      "why": "10 night shifts in a row with 3 short rests under 12 hours. Fatigue loss rises after night 6.",
+      "action": "Propose a 4-on, 4-off roster"
+     },
+     {
+      "name": "Crew AR",
+      "pattern": "Swing shift",
+      "suppressed": false,
+      "size": 16,
+      "unit": null,
+      "cells": [
+       null,
+       0.8272,
+       0.9391,
+       0.886,
+       null,
+       0.887,
+       0.9448,
+       0.8319,
+       null,
+       0.9349,
+       0.8852,
+       0.8324,
+       null,
+       0.9358
+      ],
+      "capacity_ratio": 0.8875,
+      "losses": {
+       "absence": 0.0568,
+       "fatigue": 0.0279,
+       "heat": 0.0,
+       "presenteeism": 0.0278,
+       "disruption": 0.0
+      },
+      "why": "Short-notice shift changes about 3 times a month.",
+      "action": "Lock the swing roster 48 hours ahead"
+     },
+     {
+      "name": "Crew AS",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 14,
+      "unit": null,
+      "cells": [
+       0.9559,
+       0.9578,
+       0.8898,
+       null,
+       0.8208,
+       0.7738,
+       0.9575,
+       0.8892,
+       0.8282,
+       0.9488,
+       null,
+       0.8885,
+       0.5793,
+       null
+      ],
+      "capacity_ratio": 0.8609,
+      "losses": {
+       "absence": 0.0629,
+       "fatigue": 0.0205,
+       "heat": 0.0,
+       "presenteeism": 0.0196,
+       "disruption": 0.0362
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew AT",
+      "pattern": "Swing shift",
+      "suppressed": true
+     }
+    ]
+   },
+   {
+    "key": "ps-2",
+    "name": "Power Station 2",
+    "capacity_ratio": 0.8855,
+    "crews": [
+     {
+      "name": "Crew A",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": "Boiler",
+      "cells": [
+       0.8881,
+       null,
+       null,
+       null,
+       null,
+       0.6904,
+       0.9812,
+       0.8798,
+       0.9649,
+       null,
+       null,
+       null,
+       null,
+       0.8438
+      ],
+      "capacity_ratio": 0.8737,
+      "losses": {
+       "absence": 0.0775,
+       "fatigue": 0.0084,
+       "heat": 0.0,
+       "presenteeism": 0.0172,
+       "disruption": 0.0233
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew B",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": "Turbine",
+      "cells": [
+       null,
+       0.8793,
+       0.8812,
+       0.8881,
+       0.7968,
+       null,
+       null,
+       null,
+       null,
+       0.9692,
+       0.9828,
+       0.983,
+       0.8872,
+       null
+      ],
+      "capacity_ratio": 0.9065,
+      "losses": {
+       "absence": 0.0723,
+       "fatigue": 0.0083,
+       "heat": 0.0,
+       "presenteeism": 0.0129,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew C",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": "Coal handling",
+      "cells": [
+       null,
+       0.8632,
+       0.9459,
+       0.8509,
+       0.8537,
+       null,
+       null,
+       null,
+       null,
+       0.8611,
+       0.9555,
+       0.9467,
+       0.7418,
+       null
+      ],
+      "capacity_ratio": 0.876,
+      "losses": {
+       "absence": 0.0606,
+       "fatigue": 0.0255,
+       "heat": 0.0,
+       "presenteeism": 0.023,
+       "disruption": 0.0148
+      },
+      "why": "At-work impairment well above the site average in the December pulse.",
+      "action": "Book the on-site clinic for this crew"
+     },
+     {
+      "name": "Crew D",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 13,
+      "unit": "Boiler",
+      "cells": [
+       null,
+       0.903,
+       0.9139,
+       0.9011,
+       0.9625,
+       null,
+       null,
+       null,
+       null,
+       0.9837,
+       0.9854,
+       0.7741,
+       0.8527,
+       null
+      ],
+      "capacity_ratio": 0.9076,
+      "losses": {
+       "absence": 0.0561,
+       "fatigue": 0.0105,
+       "heat": 0.0,
+       "presenteeism": 0.0111,
+       "disruption": 0.0147
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew E",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": "Turbine",
+      "cells": [
+       0.8926,
+       0.8873,
+       0.8873,
+       null,
+       null,
+       null,
+       null,
+       0.8054,
+       0.9638,
+       0.9691,
+       0.9669,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.9086,
+      "losses": {
+       "absence": 0.0629,
+       "fatigue": 0.0083,
+       "heat": 0.0,
+       "presenteeism": 0.0202,
+       "disruption": 0.0
+      },
+      "why": "At-work impairment well above the site average in the December pulse.",
+      "action": "Book the on-site clinic for this crew"
+     },
+     {
+      "name": "Crew F",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": "Coal handling",
+      "cells": [
+       null,
+       0.7604,
+       0.8539,
+       0.9633,
+       0.8589,
+       null,
+       null,
+       null,
+       null,
+       0.8624,
+       0.9698,
+       0.7683,
+       0.9644,
+       null
+      ],
+      "capacity_ratio": 0.8719,
+      "losses": {
+       "absence": 0.0927,
+       "fatigue": 0.0246,
+       "heat": 0.0,
+       "presenteeism": 0.0108,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew G",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 12,
+      "unit": "Boiler",
+      "cells": [
+       0.879,
+       0.8788,
+       0.8707,
+       null,
+       null,
+       null,
+       null,
+       0.9491,
+       0.957,
+       0.8813,
+       0.948,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.9084,
+      "losses": {
+       "absence": 0.0465,
+       "fatigue": 0.0277,
+       "heat": 0.0,
+       "presenteeism": 0.0174,
+       "disruption": 0.0
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Crew H",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 12,
+      "unit": "Turbine",
+      "cells": [
+       null,
+       null,
+       0.8852,
+       0.7782,
+       0.9608,
+       0.8078,
+       null,
+       null,
+       null,
+       null,
+       0.9489,
+       0.9562,
+       0.8792,
+       0.8046
+      ],
+      "capacity_ratio": 0.8769,
+      "losses": {
+       "absence": 0.0408,
+       "fatigue": 0.0294,
+       "heat": 0.0,
+       "presenteeism": 0.0128,
+       "disruption": 0.04
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew J",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 13,
+      "unit": "Coal handling",
+      "cells": [
+       null,
+       null,
+       0.8223,
+       0.9616,
+       0.6983,
+       0.7494,
+       null,
+       null,
+       null,
+       null,
+       0.9522,
+       0.9552,
+       0.9557,
+       0.613
+      ],
+      "capacity_ratio": 0.8353,
+      "losses": {
+       "absence": 0.0651,
+       "fatigue": 0.0284,
+       "heat": 0.0,
+       "presenteeism": 0.0119,
+       "disruption": 0.0593
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew K",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 12,
+      "unit": "Boiler",
+      "cells": [
+       null,
+       0.9451,
+       0.9533,
+       0.9499,
+       0.8733,
+       null,
+       null,
+       null,
+       null,
+       0.8733,
+       0.8044,
+       0.7382,
+       0.8749,
+       null
+      ],
+      "capacity_ratio": 0.8737,
+      "losses": {
+       "absence": 0.08,
+       "fatigue": 0.0285,
+       "heat": 0.0,
+       "presenteeism": 0.0178,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew L",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": "Turbine",
+      "cells": [
+       0.9829,
+       0.9815,
+       null,
+       null,
+       null,
+       null,
+       0.9729,
+       0.8853,
+       0.8784,
+       0.9834,
+       null,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.9463,
+      "losses": {
+       "absence": 0.0328,
+       "fatigue": 0.008,
+       "heat": 0.0,
+       "presenteeism": 0.0129,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew M",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 8,
+      "unit": "Coal handling",
+      "cells": [
+       null,
+       null,
+       0.844,
+       0.9684,
+       0.8332,
+       0.5893,
+       null,
+       null,
+       null,
+       null,
+       0.841,
+       0.8469,
+       0.96,
+       0.8395
+      ],
+      "capacity_ratio": 0.8403,
+      "losses": {
+       "absence": 0.0752,
+       "fatigue": 0.0271,
+       "heat": 0.0,
+       "presenteeism": 0.0128,
+       "disruption": 0.0446
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew N",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": "Boiler",
+      "cells": [
+       null,
+       null,
+       null,
+       0.9782,
+       0.9826,
+       0.8141,
+       0.9798,
+       null,
+       null,
+       null,
+       null,
+       0.8727,
+       0.7844,
+       0.9815
+      ],
+      "capacity_ratio": 0.9063,
+      "losses": {
+       "absence": 0.0496,
+       "fatigue": 0.0072,
+       "heat": 0.0,
+       "presenteeism": 0.0146,
+       "disruption": 0.0223
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew P",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 12,
+      "unit": "Turbine",
+      "cells": [
+       null,
+       0.9579,
+       0.9482,
+       0.9503,
+       0.7381,
+       null,
+       null,
+       null,
+       null,
+       0.8786,
+       0.9465,
+       0.9528,
+       0.9432,
+       null
+      ],
+      "capacity_ratio": 0.9116,
+      "losses": {
+       "absence": 0.0408,
+       "fatigue": 0.0331,
+       "heat": 0.0,
+       "presenteeism": 0.0145,
+       "disruption": 0.0
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Crew Q",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": "Coal handling",
+      "cells": [
+       null,
+       null,
+       null,
+       0.972,
+       0.8116,
+       0.8281,
+       0.8911,
+       null,
+       null,
+       null,
+       null,
+       0.8868,
+       0.9727,
+       0.9738
+      ],
+      "capacity_ratio": 0.9,
+      "losses": {
+       "absence": 0.0533,
+       "fatigue": 0.0099,
+       "heat": 0.0,
+       "presenteeism": 0.0148,
+       "disruption": 0.022
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew R",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": "Boiler",
+      "cells": [
+       null,
+       null,
+       null,
+       0.9903,
+       0.9928,
+       0.8389,
+       0.8847,
+       null,
+       null,
+       null,
+       null,
+       0.8947,
+       0.7026,
+       0.9858
+      ],
+      "capacity_ratio": 0.8879,
+      "losses": {
+       "absence": 0.0813,
+       "fatigue": 0.0088,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.022
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew S",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": "Turbine",
+      "cells": [
+       null,
+       null,
+       null,
+       0.8494,
+       0.7611,
+       0.8126,
+       0.9573,
+       null,
+       null,
+       null,
+       null,
+       0.8494,
+       0.7624,
+       0.8511
+      ],
+      "capacity_ratio": 0.8329,
+      "losses": {
+       "absence": 0.1053,
+       "fatigue": 0.026,
+       "heat": 0.0,
+       "presenteeism": 0.0156,
+       "disruption": 0.0203
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew T",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": "Coal handling",
+      "cells": [
+       null,
+       0.9839,
+       0.9063,
+       0.9997,
+       0.9038,
+       null,
+       null,
+       null,
+       null,
+       0.9123,
+       0.6166,
+       0.9939,
+       0.9879,
+       null
+      ],
+      "capacity_ratio": 0.9113,
+      "losses": {
+       "absence": 0.0444,
+       "fatigue": 0.0077,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.0366
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew U",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 13,
+      "unit": "Boiler",
+      "cells": [
+       0.9534,
+       0.9604,
+       0.8808,
+       null,
+       null,
+       null,
+       null,
+       0.6934,
+       0.7116,
+       0.8843,
+       0.8857,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.8492,
+      "losses": {
+       "absence": 0.0842,
+       "fatigue": 0.0225,
+       "heat": 0.0,
+       "presenteeism": 0.0196,
+       "disruption": 0.0245
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew V",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 8,
+      "unit": "Turbine",
+      "cells": [
+       0.9792,
+       0.9696,
+       null,
+       null,
+       null,
+       null,
+       0.9809,
+       0.9675,
+       0.9806,
+       0.9609,
+       null,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.9731,
+      "losses": {
+       "absence": 0.0,
+       "fatigue": 0.0085,
+       "heat": 0.0,
+       "presenteeism": 0.0184,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew W",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 13,
+      "unit": "Coal handling",
+      "cells": [
+       0.815,
+       0.7349,
+       null,
+       null,
+       null,
+       null,
+       0.8748,
+       0.9514,
+       0.883,
+       0.6988,
+       null,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.8263,
+      "losses": {
+       "absence": 0.0621,
+       "fatigue": 0.0306,
+       "heat": 0.0,
+       "presenteeism": 0.0164,
+       "disruption": 0.0646
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew X",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 8,
+      "unit": "Boiler",
+      "cells": [
+       null,
+       null,
+       null,
+       null,
+       0.9813,
+       0.5658,
+       0.9673,
+       0.9688,
+       null,
+       null,
+       null,
+       null,
+       0.8552,
+       0.8581
+      ],
+      "capacity_ratio": 0.857,
+      "losses": {
+       "absence": 0.099,
+       "fatigue": 0.0247,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.0193
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew Y",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": "Turbine",
+      "cells": [
+       null,
+       0.5533,
+       0.9467,
+       0.7927,
+       0.9398,
+       null,
+       null,
+       null,
+       null,
+       0.8601,
+       0.9412,
+       0.4746,
+       0.9448,
+       null
+      ],
+      "capacity_ratio": 0.7986,
+      "losses": {
+       "absence": 0.087,
+       "fatigue": 0.0272,
+       "heat": 0.0,
+       "presenteeism": 0.0238,
+       "disruption": 0.0635
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew Z",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": "Coal handling",
+      "cells": [
+       0.972,
+       0.9739,
+       0.978,
+       null,
+       null,
+       null,
+       null,
+       0.8657,
+       0.9728,
+       0.9691,
+       0.8738,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.9424,
+      "losses": {
+       "absence": 0.0312,
+       "fatigue": 0.0108,
+       "heat": 0.0,
+       "presenteeism": 0.0155,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew AA",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": "Boiler",
+      "cells": [
+       null,
+       null,
+       0.9892,
+       0.8997,
+       0.8963,
+       0.7683,
+       null,
+       null,
+       null,
+       null,
+       0.8951,
+       0.9873,
+       0.9899,
+       0.8365
+      ],
+      "capacity_ratio": 0.9099,
+      "losses": {
+       "absence": 0.0637,
+       "fatigue": 0.0083,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.0182
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew AB",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": "Turbine",
+      "cells": [
+       null,
+       null,
+       0.9623,
+       0.9789,
+       0.8857,
+       0.8283,
+       null,
+       null,
+       null,
+       null,
+       0.8794,
+       0.9668,
+       0.9682,
+       0.9788
+      ],
+      "capacity_ratio": 0.9279,
+      "losses": {
+       "absence": 0.026,
+       "fatigue": 0.0109,
+       "heat": 0.0,
+       "presenteeism": 0.0157,
+       "disruption": 0.0195
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew AC",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": "Coal handling",
+      "cells": [
+       0.958,
+       0.8063,
+       0.963,
+       0.9658,
+       null,
+       null,
+       null,
+       null,
+       0.9511,
+       0.9683,
+       0.8851,
+       0.9707,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.9319,
+      "losses": {
+       "absence": 0.0335,
+       "fatigue": 0.0104,
+       "heat": 0.0,
+       "presenteeism": 0.0243,
+       "disruption": 0.0
+      },
+      "why": "At-work impairment well above the site average in the December pulse.",
+      "action": "Book the on-site clinic for this crew"
+     },
+     {
+      "name": "Crew AD",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 12,
+      "unit": "Boiler",
+      "cells": [
+       0.878,
+       0.8759,
+       0.9633,
+       null,
+       null,
+       null,
+       null,
+       0.8814,
+       0.7485,
+       0.9561,
+       0.8143,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.8712,
+      "losses": {
+       "absence": 0.0909,
+       "fatigue": 0.0284,
+       "heat": 0.0,
+       "presenteeism": 0.0095,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew AE",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": "Turbine",
+      "cells": [
+       0.6636,
+       0.8045,
+       0.9699,
+       null,
+       null,
+       null,
+       null,
+       0.9766,
+       0.7967,
+       0.9661,
+       0.9804,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.8746,
+      "losses": {
+       "absence": 0.0822,
+       "fatigue": 0.008,
+       "heat": 0.0,
+       "presenteeism": 0.0153,
+       "disruption": 0.02
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     }
+    ]
+   },
+   {
+    "key": "mine-b-oc",
+    "name": "Mine B \u00b7 Opencast",
+    "capacity_ratio": 0.8727,
+    "crews": [
+     {
+      "name": "Crew A",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       null,
+       0.9528,
+       0.851,
+       0.8605,
+       0.9482,
+       0.8578,
+       0.8536,
+       0.6934,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.8561,
+      "losses": {
+       "absence": 0.0952,
+       "fatigue": 0.0381,
+       "heat": 0.0,
+       "presenteeism": 0.0106,
+       "disruption": 0.0
+      },
+      "why": "7 night shifts in a row. Fatigue loss rises after night 6.",
+      "action": "Review the night run length"
+     },
+     {
+      "name": "Crew B",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 14,
+      "unit": null,
+      "cells": [
+       0.9045,
+       0.9675,
+       0.9694,
+       null,
+       0.9063,
+       0.9618,
+       0.9736,
+       0.8946,
+       0.9635,
+       0.9575,
+       null,
+       0.6335,
+       0.9758,
+       null
+      ],
+      "capacity_ratio": 0.9178,
+      "losses": {
+       "absence": 0.0256,
+       "fatigue": 0.0208,
+       "heat": 0.0,
+       "presenteeism": 0.0108,
+       "disruption": 0.025
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew C",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       null,
+       0.4411,
+       0.9453,
+       0.9494,
+       0.9446,
+       0.8658,
+       0.9459,
+       0.9472,
+       null,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.8522,
+      "losses": {
+       "absence": 0.0629,
+       "fatigue": 0.0407,
+       "heat": 0.0,
+       "presenteeism": 0.01,
+       "disruption": 0.0343
+      },
+      "why": "7 night shifts in a row. Fatigue loss rises after night 6.",
+      "action": "Review the night run length"
+     },
+     {
+      "name": "Crew D",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 13,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       null,
+       null,
+       0.8811,
+       0.8064,
+       0.6331,
+       0.883,
+       0.9494,
+       0.6045,
+       0.9419,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.8126,
+      "losses": {
+       "absence": 0.0638,
+       "fatigue": 0.0391,
+       "heat": 0.0,
+       "presenteeism": 0.0106,
+       "disruption": 0.0739
+      },
+      "why": "7 night shifts in a row. Fatigue loss rises after night 6.",
+      "action": "Review the night run length"
+     },
+     {
+      "name": "Crew E",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 14,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0.8209,
+       0.8864,
+       0.7031,
+       0.8084,
+       0.819,
+       0.9438,
+       0.6741
+      ],
+      "capacity_ratio": 0.8059,
+      "losses": {
+       "absence": 0.1154,
+       "fatigue": 0.036,
+       "heat": 0.0,
+       "presenteeism": 0.0155,
+       "disruption": 0.0272
+      },
+      "why": "7 night shifts in a row. Fatigue loss rises after night 6.",
+      "action": "Review the night run length"
+     },
+     {
+      "name": "Crew F",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 14,
+      "unit": null,
+      "cells": [
+       0.8967,
+       0.9007,
+       0.7839,
+       null,
+       0.8447,
+       0.9654,
+       0.8932,
+       0.9667,
+       0.8945,
+       0.8419,
+       null,
+       0.8985,
+       0.8353,
+       null
+      ],
+      "capacity_ratio": 0.8823,
+      "losses": {
+       "absence": 0.087,
+       "fatigue": 0.0198,
+       "heat": 0.0,
+       "presenteeism": 0.011,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew G",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       0.7108,
+       0.5852,
+       0.9577,
+       null,
+       0.882,
+       0.8718,
+       0.7852,
+       0.5941,
+       0.7143,
+       0.7173,
+       null,
+       0.8634,
+       0.9603,
+       null
+      ],
+      "capacity_ratio": 0.7816,
+      "losses": {
+       "absence": 0.1277,
+       "fatigue": 0.0196,
+       "heat": 0.0,
+       "presenteeism": 0.0132,
+       "disruption": 0.058
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew H",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       0.9579,
+       0.9631,
+       0.9661,
+       null,
+       0.6636,
+       0.8803,
+       0.8722,
+       0.9568,
+       0.873,
+       0.8683,
+       null,
+       0.9559,
+       0.8743,
+       null
+      ],
+      "capacity_ratio": 0.8897,
+      "losses": {
+       "absence": 0.0717,
+       "fatigue": 0.0215,
+       "heat": 0.0,
+       "presenteeism": 0.0171,
+       "disruption": 0.0
+      },
+      "why": "At-work impairment well above the site average in the December pulse.",
+      "action": "Book the on-site clinic for this crew"
+     },
+     {
+      "name": "Crew J",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.879,
+       0.6769,
+       0.9725,
+       null,
+       0.982,
+       0.9699,
+       0.981,
+       0.9779,
+       0.9794,
+       0.9773,
+       null,
+       0.9701,
+       0.8638,
+       null
+      ],
+      "capacity_ratio": 0.9294,
+      "losses": {
+       "absence": 0.02,
+       "fatigue": 0.0236,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.027
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew K",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       0.7706,
+       0.849,
+       0.7717,
+       0.5114,
+       0.9379,
+       0.7006,
+       0.5417,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.7198,
+      "losses": {
+       "absence": 0.1818,
+       "fatigue": 0.0349,
+       "heat": 0.0,
+       "presenteeism": 0.0138,
+       "disruption": 0.0496
+      },
+      "why": "7 night shifts in a row. Fatigue loss rises after night 6.",
+      "action": "Review the night run length"
+     },
+     {
+      "name": "Crew L",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 15,
+      "unit": null,
+      "cells": [
+       0.9726,
+       0.9103,
+       0.9042,
+       null,
+       0.9075,
+       0.91,
+       0.9077,
+       0.9065,
+       0.9723,
+       0.9612,
+       null,
+       0.9078,
+       0.8505,
+       null
+      ],
+      "capacity_ratio": 0.9185,
+      "losses": {
+       "absence": 0.0531,
+       "fatigue": 0.0193,
+       "heat": 0.0,
+       "presenteeism": 0.0091,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew M",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 14,
+      "unit": null,
+      "cells": [
+       0.965,
+       0.7465,
+       0.9627,
+       null,
+       0.8354,
+       0.8328,
+       0.7746,
+       0.9654,
+       0.9758,
+       0.8997,
+       null,
+       0.8979,
+       0.8978,
+       null
+      ],
+      "capacity_ratio": 0.8846,
+      "losses": {
+       "absence": 0.069,
+       "fatigue": 0.0193,
+       "heat": 0.0,
+       "presenteeism": 0.0136,
+       "disruption": 0.0135
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew N",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 13,
+      "unit": null,
+      "cells": [
+       0.8976,
+       0.963,
+       0.8277,
+       null,
+       0.8914,
+       0.8999,
+       0.9641,
+       0.9721,
+       0.9721,
+       0.8909,
+       null,
+       0.8895,
+       0.9668,
+       null
+      ],
+      "capacity_ratio": 0.9203,
+      "losses": {
+       "absence": 0.0478,
+       "fatigue": 0.0217,
+       "heat": 0.0,
+       "presenteeism": 0.0103,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew P",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 15,
+      "unit": null,
+      "cells": [
+       0.8173,
+       0.8234,
+       0.7706,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0.9482,
+       0.9474,
+       0.8241,
+       0.8256
+      ],
+      "capacity_ratio": 0.8499,
+      "losses": {
+       "absence": 0.0734,
+       "fatigue": 0.043,
+       "heat": 0.0,
+       "presenteeism": 0.0112,
+       "disruption": 0.0225
+      },
+      "why": "7 night shifts in a row. Fatigue loss rises after night 6.",
+      "action": "Review the night run length"
+     },
+     {
+      "name": "Crew Q",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 14,
+      "unit": null,
+      "cells": [
+       0.8917,
+       0.8318,
+       0.9001,
+       null,
+       0.8943,
+       0.8342,
+       0.8976,
+       0.8935,
+       0.9653,
+       0.966,
+       null,
+       0.7678,
+       0.8381,
+       null
+      ],
+      "capacity_ratio": 0.8784,
+      "losses": {
+       "absence": 0.087,
+       "fatigue": 0.0211,
+       "heat": 0.0,
+       "presenteeism": 0.0135,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew R",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       0.8825,
+       0.6434,
+       0.8825,
+       null,
+       0.8793,
+       0.8073,
+       0.9675,
+       0.9642,
+       0.7968,
+       0.9635,
+       null,
+       0.8818,
+       0.8732,
+       null
+      ],
+      "capacity_ratio": 0.8649,
+      "losses": {
+       "absence": 0.087,
+       "fatigue": 0.0223,
+       "heat": 0.0,
+       "presenteeism": 0.0107,
+       "disruption": 0.0152
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew S",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       0.9643,
+       0.874,
+       0.951,
+       null,
+       0.9524,
+       0.9645,
+       0.6595,
+       0.9651,
+       0.7862,
+       0.9597,
+       null,
+       0.971,
+       0.6509,
+       null
+      ],
+      "capacity_ratio": 0.8798,
+      "losses": {
+       "absence": 0.0357,
+       "fatigue": 0.0226,
+       "heat": 0.0,
+       "presenteeism": 0.0153,
+       "disruption": 0.0466
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew T",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 14,
+      "unit": null,
+      "cells": [
+       null,
+       0.9466,
+       0.8829,
+       0.7662,
+       0.9552,
+       0.9498,
+       0.9456,
+       0.8782,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.9012,
+      "losses": {
+       "absence": 0.0498,
+       "fatigue": 0.0403,
+       "heat": 0.0,
+       "presenteeism": 0.0087,
+       "disruption": 0.0
+      },
+      "why": "7 night shifts in a row. Fatigue loss rises after night 6.",
+      "action": "Review the night run length"
+     },
+     {
+      "name": "Crew U",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.8736,
+       0.8701,
+       0.7795,
+       null,
+       0.8793,
+       0.973,
+       0.9733,
+       0.9789,
+       0.8808,
+       0.9707,
+       null,
+       0.9816,
+       0.7809,
+       null
+      ],
+      "capacity_ratio": 0.9008,
+      "losses": {
+       "absence": 0.0777,
+       "fatigue": 0.0215,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew V",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       0.8847,
+       0.6534,
+       0.9534,
+       null,
+       0.6049,
+       0.9679,
+       0.968,
+       0.8818,
+       0.6541,
+       0.7956,
+       null,
+       0.8794,
+       0.8837,
+       null
+      ],
+      "capacity_ratio": 0.8271,
+      "losses": {
+       "absence": 0.0794,
+       "fatigue": 0.0208,
+       "heat": 0.0,
+       "presenteeism": 0.0123,
+       "disruption": 0.0604
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew W",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       0.9517,
+       0.8693,
+       0.9578,
+       null,
+       0.8657,
+       0.9542,
+       0.8774,
+       0.804,
+       0.958,
+       0.6058,
+       null,
+       0.7979,
+       0.8738,
+       null
+      ],
+      "capacity_ratio": 0.8591,
+      "losses": {
+       "absence": 0.102,
+       "fatigue": 0.0216,
+       "heat": 0.0,
+       "presenteeism": 0.0173,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew X",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       0.8768,
+       0.7147,
+       0.876,
+       null,
+       0.965,
+       0.9564,
+       0.9637,
+       0.9712,
+       0.6352,
+       0.9596,
+       null,
+       0.7957,
+       0.9688,
+       null
+      ],
+      "capacity_ratio": 0.8762,
+      "losses": {
+       "absence": 0.0702,
+       "fatigue": 0.0225,
+       "heat": 0.0,
+       "presenteeism": 0.0089,
+       "disruption": 0.0222
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew Y",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       0.9587,
+       0.8681,
+       0.9567,
+       null,
+       0.7063,
+       0.8643,
+       0.8659,
+       0.8676,
+       0.7782,
+       0.8687,
+       null,
+       0.9602,
+       0.864,
+       null
+      ],
+      "capacity_ratio": 0.866,
+      "losses": {
+       "absence": 0.0952,
+       "fatigue": 0.0223,
+       "heat": 0.0,
+       "presenteeism": 0.0165,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew Z",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 14,
+      "unit": null,
+      "cells": [
+       0.8698,
+       0.8811,
+       0.9404,
+       0.8697,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0.8799,
+       0.9393,
+       0.6077
+      ],
+      "capacity_ratio": 0.8546,
+      "losses": {
+       "absence": 0.0498,
+       "fatigue": 0.0435,
+       "heat": 0.0,
+       "presenteeism": 0.0127,
+       "disruption": 0.0395
+      },
+      "why": "7 night shifts in a row. Fatigue loss rises after night 6.",
+      "action": "Review the night run length"
+     },
+     {
+      "name": "Crew AA",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 13,
+      "unit": null,
+      "cells": [
+       0.9323,
+       0.9319,
+       0.9363,
+       0.9341,
+       0.9451,
+       0.7955,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0.9383
+      ],
+      "capacity_ratio": 0.9149,
+      "losses": {
+       "absence": 0.0217,
+       "fatigue": 0.0415,
+       "heat": 0.0,
+       "presenteeism": 0.0219,
+       "disruption": 0.0
+      },
+      "why": "7 night shifts in a row. Fatigue loss rises after night 6.",
+      "action": "Review the night run length"
+     },
+     {
+      "name": "Crew AB",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 14,
+      "unit": null,
+      "cells": [
+       0.9549,
+       0.6919,
+       0.8711,
+       0.9485,
+       0.8781,
+       0.9428,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0.942
+      ],
+      "capacity_ratio": 0.8898,
+      "losses": {
+       "absence": 0.0202,
+       "fatigue": 0.0422,
+       "heat": 0.0,
+       "presenteeism": 0.0128,
+       "disruption": 0.035
+      },
+      "why": "7 night shifts in a row. Fatigue loss rises after night 6.",
+      "action": "Review the night run length"
+     },
+     {
+      "name": "Crew AC",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       0.9572,
+       0.8742,
+       0.8802,
+       null,
+       0.9647,
+       0.8747,
+       0.9528,
+       0.8799,
+       0.9593,
+       0.8772,
+       null,
+       0.8694,
+       0.9571,
+       null
+      ],
+      "capacity_ratio": 0.9124,
+      "losses": {
+       "absence": 0.0484,
+       "fatigue": 0.0257,
+       "heat": 0.0,
+       "presenteeism": 0.0134,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     }
+    ]
+   },
+   {
+    "key": "ps-1",
+    "name": "Power Station 1",
+    "capacity_ratio": 0.9076,
+    "crews": [
+     {
+      "name": "Crew A",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": "Boiler",
+      "cells": [
+       0.8646,
+       null,
+       null,
+       null,
+       null,
+       0.9512,
+       0.9499,
+       0.8683,
+       0.8685,
+       null,
+       null,
+       null,
+       null,
+       0.787
+      ],
+      "capacity_ratio": 0.8799,
+      "losses": {
+       "absence": 0.073,
+       "fatigue": 0.0288,
+       "heat": 0.0,
+       "presenteeism": 0.0184,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew B",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 13,
+      "unit": "Turbine",
+      "cells": [
+       null,
+       0.9773,
+       0.9052,
+       0.9043,
+       0.9127,
+       null,
+       null,
+       null,
+       null,
+       0.7169,
+       0.9798,
+       0.9098,
+       0.9851,
+       null
+      ],
+      "capacity_ratio": 0.9104,
+      "losses": {
+       "absence": 0.0469,
+       "fatigue": 0.0092,
+       "heat": 0.0,
+       "presenteeism": 0.0096,
+       "disruption": 0.0238
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew C",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": "Coal handling",
+      "cells": [
+       null,
+       null,
+       null,
+       null,
+       0.9528,
+       0.8711,
+       0.9524,
+       0.8683,
+       null,
+       null,
+       null,
+       null,
+       0.7869,
+       0.873
+      ],
+      "capacity_ratio": 0.8824,
+      "losses": {
+       "absence": 0.073,
+       "fatigue": 0.0282,
+       "heat": 0.0,
+       "presenteeism": 0.0164,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew D",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": "Boiler",
+      "cells": [
+       0.9825,
+       null,
+       null,
+       null,
+       null,
+       0.7196,
+       0.9798,
+       0.8939,
+       0.8914,
+       null,
+       null,
+       null,
+       null,
+       0.7985
+      ],
+      "capacity_ratio": 0.8829,
+      "losses": {
+       "absence": 0.0317,
+       "fatigue": 0.0091,
+       "heat": 0.0,
+       "presenteeism": 0.0116,
+       "disruption": 0.0646
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew E",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": "Turbine",
+      "cells": [
+       null,
+       0.8845,
+       0.7942,
+       0.8798,
+       0.9799,
+       null,
+       null,
+       null,
+       null,
+       0.7475,
+       0.7916,
+       0.9931,
+       0.9928,
+       null
+      ],
+      "capacity_ratio": 0.8805,
+      "losses": {
+       "absence": 0.08,
+       "fatigue": 0.0108,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.0287
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew F",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 8,
+      "unit": "Coal handling",
+      "cells": [
+       null,
+       null,
+       null,
+       null,
+       0.9779,
+       0.9733,
+       0.9778,
+       0.9694,
+       null,
+       null,
+       null,
+       null,
+       0.9672,
+       0.8518
+      ],
+      "capacity_ratio": 0.9519,
+      "losses": {
+       "absence": 0.0206,
+       "fatigue": 0.0275,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.0
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Crew G",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": "Boiler",
+      "cells": [
+       0.9745,
+       0.9739,
+       0.7326,
+       null,
+       null,
+       null,
+       null,
+       0.894,
+       0.7127,
+       0.8972,
+       0.9781,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.8777,
+      "losses": {
+       "absence": 0.0629,
+       "fatigue": 0.0104,
+       "heat": 0.0,
+       "presenteeism": 0.0099,
+       "disruption": 0.0392
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew H",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": "Turbine",
+      "cells": [
+       0.9774,
+       null,
+       null,
+       null,
+       null,
+       0.9779,
+       0.8816,
+       0.8905,
+       0.9777,
+       null,
+       null,
+       null,
+       null,
+       0.9787
+      ],
+      "capacity_ratio": 0.944,
+      "losses": {
+       "absence": 0.0351,
+       "fatigue": 0.0095,
+       "heat": 0.0,
+       "presenteeism": 0.0114,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew J",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": "Coal handling",
+      "cells": [
+       null,
+       null,
+       null,
+       null,
+       0.9798,
+       0.9895,
+       0.9887,
+       0.9672,
+       null,
+       null,
+       null,
+       null,
+       0.9747,
+       0.9902
+      ],
+      "capacity_ratio": 0.981,
+      "losses": {
+       "absence": 0.0,
+       "fatigue": 0.0092,
+       "heat": 0.0,
+       "presenteeism": 0.0097,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew K",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 8,
+      "unit": "Boiler",
+      "cells": [
+       0.8824,
+       0.9891,
+       0.9942,
+       null,
+       null,
+       null,
+       null,
+       0.8679,
+       0.8676,
+       0.9931,
+       0.9969,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.9398,
+      "losses": {
+       "absence": 0.0522,
+       "fatigue": 0.008,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew L",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": "Turbine",
+      "cells": [
+       0.9842,
+       0.8783,
+       null,
+       null,
+       null,
+       null,
+       0.9813,
+       0.8777,
+       0.9739,
+       0.9832,
+       null,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.9452,
+      "losses": {
+       "absence": 0.0364,
+       "fatigue": 0.0121,
+       "heat": 0.0,
+       "presenteeism": 0.0064,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew M",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": "Coal handling",
+      "cells": [
+       null,
+       0.9586,
+       0.9559,
+       0.8465,
+       0.844,
+       null,
+       null,
+       null,
+       null,
+       0.8467,
+       0.9494,
+       0.8512,
+       0.6029,
+       null
+      ],
+      "capacity_ratio": 0.8533,
+      "losses": {
+       "absence": 0.08,
+       "fatigue": 0.0265,
+       "heat": 0.0,
+       "presenteeism": 0.0194,
+       "disruption": 0.0208
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew N",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": "Boiler",
+      "cells": [
+       0.8445,
+       null,
+       null,
+       null,
+       null,
+       0.9743,
+       0.7051,
+       0.9851,
+       0.8845,
+       null,
+       null,
+       null,
+       null,
+       0.9691
+      ],
+      "capacity_ratio": 0.8884,
+      "losses": {
+       "absence": 0.0177,
+       "fatigue": 0.0085,
+       "heat": 0.0,
+       "presenteeism": 0.0134,
+       "disruption": 0.072
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew P",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 12,
+      "unit": "Turbine",
+      "cells": [
+       0.8786,
+       0.9574,
+       0.9584,
+       0.884,
+       null,
+       null,
+       null,
+       null,
+       0.9606,
+       0.9546,
+       0.959,
+       0.8827,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.9287,
+      "losses": {
+       "absence": 0.0308,
+       "fatigue": 0.0247,
+       "heat": 0.0,
+       "presenteeism": 0.0158,
+       "disruption": 0.0
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Crew Q",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 8,
+      "unit": "Coal handling",
+      "cells": [
+       null,
+       null,
+       0.9626,
+       0.8485,
+       0.8501,
+       0.9523,
+       null,
+       null,
+       null,
+       null,
+       0.9671,
+       0.8402,
+       0.8422,
+       0.6993
+      ],
+      "capacity_ratio": 0.8695,
+      "losses": {
+       "absence": 0.0606,
+       "fatigue": 0.0257,
+       "heat": 0.0,
+       "presenteeism": 0.0109,
+       "disruption": 0.0333
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew R",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": "Boiler",
+      "cells": [
+       null,
+       0.962,
+       0.8712,
+       0.6488,
+       0.9623,
+       null,
+       null,
+       null,
+       null,
+       0.7976,
+       0.8826,
+       0.7583,
+       0.9603,
+       null
+      ],
+      "capacity_ratio": 0.855,
+      "losses": {
+       "absence": 0.0444,
+       "fatigue": 0.0259,
+       "heat": 0.0,
+       "presenteeism": 0.012,
+       "disruption": 0.0627
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew S",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": "Turbine",
+      "cells": [
+       null,
+       null,
+       0.9694,
+       0.9742,
+       0.8687,
+       0.9704,
+       null,
+       null,
+       null,
+       null,
+       0.9768,
+       0.9696,
+       0.9736,
+       0.7721
+      ],
+      "capacity_ratio": 0.9317,
+      "losses": {
+       "absence": 0.0408,
+       "fatigue": 0.0275,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.0
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Crew T",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": "Coal handling",
+      "cells": [
+       null,
+       0.8845,
+       0.8119,
+       0.973,
+       0.9711,
+       null,
+       null,
+       null,
+       null,
+       0.9632,
+       0.9787,
+       0.9664,
+       0.9733,
+       null
+      ],
+      "capacity_ratio": 0.9385,
+      "losses": {
+       "absence": 0.0335,
+       "fatigue": 0.0083,
+       "heat": 0.0,
+       "presenteeism": 0.0197,
+       "disruption": 0.0
+      },
+      "why": "At-work impairment well above the site average in the December pulse.",
+      "action": "Book the on-site clinic for this crew"
+     },
+     {
+      "name": "Crew U",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": "Boiler",
+      "cells": [
+       null,
+       null,
+       0.7965,
+       0.9814,
+       0.9817,
+       0.9787,
+       null,
+       null,
+       null,
+       null,
+       0.565,
+       0.9649,
+       0.8829,
+       0.9749
+      ],
+      "capacity_ratio": 0.8791,
+      "losses": {
+       "absence": 0.0759,
+       "fatigue": 0.0084,
+       "heat": 0.0,
+       "presenteeism": 0.0134,
+       "disruption": 0.0232
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew V",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 8,
+      "unit": "Turbine",
+      "cells": [
+       0.9759,
+       0.9685,
+       0.9728,
+       0.9658,
+       null,
+       null,
+       null,
+       null,
+       0.859,
+       0.9695,
+       0.9762,
+       0.9767,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.9573,
+      "losses": {
+       "absence": 0.0155,
+       "fatigue": 0.0079,
+       "heat": 0.0,
+       "presenteeism": 0.0194,
+       "disruption": 0.0
+      },
+      "why": "At-work impairment well above the site average in the December pulse.",
+      "action": "Book the on-site clinic for this crew"
+     },
+     {
+      "name": "Crew W",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": "Coal handling",
+      "cells": [
+       null,
+       null,
+       null,
+       0.9569,
+       0.8577,
+       0.9493,
+       0.9616,
+       null,
+       null,
+       null,
+       null,
+       0.9642,
+       0.9632,
+       0.9605
+      ],
+      "capacity_ratio": 0.9441,
+      "losses": {
+       "absence": 0.0157,
+       "fatigue": 0.0265,
+       "heat": 0.0,
+       "presenteeism": 0.0136,
+       "disruption": 0.0
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Crew X",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": "Boiler",
+      "cells": [
+       0.8867,
+       0.9727,
+       0.9743,
+       0.9737,
+       null,
+       null,
+       null,
+       null,
+       0.9644,
+       0.9715,
+       0.9658,
+       0.972,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.9597,
+      "losses": {
+       "absence": 0.0113,
+       "fatigue": 0.0051,
+       "heat": 0.0,
+       "presenteeism": 0.0239,
+       "disruption": 0.0
+      },
+      "why": "At-work impairment well above the site average in the December pulse.",
+      "action": "Book the on-site clinic for this crew"
+     },
+     {
+      "name": "Crew Y",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": "Turbine",
+      "cells": [
+       null,
+       null,
+       null,
+       0.977,
+       0.9728,
+       0.9671,
+       0.9635,
+       null,
+       null,
+       null,
+       null,
+       0.8591,
+       0.9689,
+       0.9689
+      ],
+      "capacity_ratio": 0.9521,
+      "losses": {
+       "absence": 0.0168,
+       "fatigue": 0.0095,
+       "heat": 0.0,
+       "presenteeism": 0.0216,
+       "disruption": 0.0
+      },
+      "why": "At-work impairment well above the site average in the December pulse.",
+      "action": "Book the on-site clinic for this crew"
+     },
+     {
+      "name": "Crew Z",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": "Coal handling",
+      "cells": [
+       0.7536,
+       0.9621,
+       0.9683,
+       null,
+       null,
+       null,
+       null,
+       0.9554,
+       0.9512,
+       0.8694,
+       0.8628,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.9027,
+      "losses": {
+       "absence": 0.0282,
+       "fatigue": 0.0294,
+       "heat": 0.0,
+       "presenteeism": 0.0098,
+       "disruption": 0.03
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew AA",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": "Boiler",
+      "cells": [
+       null,
+       0.8711,
+       0.9573,
+       0.8755,
+       0.6779,
+       null,
+       null,
+       null,
+       null,
+       0.8637,
+       0.8744,
+       0.9558,
+       0.9616,
+       null
+      ],
+      "capacity_ratio": 0.8784,
+      "losses": {
+       "absence": 0.0552,
+       "fatigue": 0.0265,
+       "heat": 0.0,
+       "presenteeism": 0.0155,
+       "disruption": 0.0244
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew AB",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": "Turbine",
+      "cells": [
+       null,
+       null,
+       null,
+       null,
+       0.887,
+       0.9738,
+       0.8796,
+       0.9709,
+       null,
+       null,
+       null,
+       null,
+       0.8844,
+       0.8813
+      ],
+      "capacity_ratio": 0.9118,
+      "losses": {
+       "absence": 0.0645,
+       "fatigue": 0.0236,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew AC",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": "Coal handling",
+      "cells": [
+       null,
+       null,
+       null,
+       null,
+       0.8759,
+       0.8894,
+       0.9718,
+       0.9727,
+       null,
+       null,
+       null,
+       null,
+       0.8031,
+       0.9808
+      ],
+      "capacity_ratio": 0.9086,
+      "losses": {
+       "absence": 0.069,
+       "fatigue": 0.01,
+       "heat": 0.0,
+       "presenteeism": 0.0124,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew AD",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": "Boiler",
+      "cells": [
+       null,
+       0.7677,
+       0.8569,
+       0.9567,
+       0.9457,
+       null,
+       null,
+       null,
+       null,
+       0.8595,
+       0.9547,
+       0.8609,
+       0.9515,
+       null
+      ],
+      "capacity_ratio": 0.892,
+      "losses": {
+       "absence": 0.0606,
+       "fatigue": 0.0295,
+       "heat": 0.0,
+       "presenteeism": 0.0178,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew AE",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": "Turbine",
+      "cells": [
+       0.7252,
+       0.7934,
+       null,
+       null,
+       null,
+       null,
+       0.8713,
+       0.9538,
+       0.9542,
+       0.9539,
+       null,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.8741,
+      "losses": {
+       "absence": 0.0444,
+       "fatigue": 0.0285,
+       "heat": 0.0,
+       "presenteeism": 0.0166,
+       "disruption": 0.0363
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew AF",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 12,
+      "unit": "Coal handling",
+      "cells": [
+       null,
+       0.9518,
+       0.9562,
+       0.9588,
+       0.8123,
+       null,
+       null,
+       null,
+       null,
+       0.8783,
+       0.8056,
+       0.88,
+       0.9583,
+       null
+      ],
+      "capacity_ratio": 0.8981,
+      "losses": {
+       "absence": 0.0606,
+       "fatigue": 0.0253,
+       "heat": 0.0,
+       "presenteeism": 0.016,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew AG",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": "Boiler",
+      "cells": [
+       null,
+       null,
+       0.9879,
+       0.9895,
+       0.9891,
+       0.9971,
+       null,
+       null,
+       null,
+       null,
+       0.6777,
+       0.7893,
+       0.9899,
+       0.8108
+      ],
+      "capacity_ratio": 0.9053,
+      "losses": {
+       "absence": 0.0571,
+       "fatigue": 0.0101,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.0275
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     }
+    ]
+   },
+   {
+    "key": "mine-a-pp",
+    "name": "Mine A \u00b7 Processing plant",
+    "capacity_ratio": 0.8943,
+    "crews": [
+     {
+      "name": "Crew A",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 12,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       0.8927,
+       0.8821,
+       0.6932,
+       0.8846,
+       null,
+       null,
+       null,
+       null,
+       0.8873,
+       0.8169,
+       0.976,
+       0.8944
+      ],
+      "capacity_ratio": 0.8625,
+      "losses": {
+       "absence": 0.099,
+       "fatigue": 0.0277,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.0109
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew B",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       0.9694,
+       0.8836,
+       null,
+       null,
+       null,
+       null,
+       0.8748,
+       0.974,
+       0.7132,
+       0.9811,
+       null,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.899,
+      "losses": {
+       "absence": 0.0328,
+       "fatigue": 0.0099,
+       "heat": 0.0,
+       "presenteeism": 0.0162,
+       "disruption": 0.042
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew C",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       null,
+       0.8985,
+       0.8915,
+       0.6925,
+       0.8459,
+       null,
+       null,
+       null,
+       null,
+       0.8868,
+       0.814,
+       0.8458
+      ],
+      "capacity_ratio": 0.8387,
+      "losses": {
+       "absence": 0.0915,
+       "fatigue": 0.007,
+       "heat": 0.0,
+       "presenteeism": 0.0135,
+       "disruption": 0.0492
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew D",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 12,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       null,
+       0.987,
+       0.7662,
+       0.827,
+       0.7354,
+       null,
+       null,
+       null,
+       null,
+       0.9112,
+       0.9828,
+       0.975
+      ],
+      "capacity_ratio": 0.8753,
+      "losses": {
+       "absence": 0.0732,
+       "fatigue": 0.0073,
+       "heat": 0.0,
+       "presenteeism": 0.0088,
+       "disruption": 0.0355
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew E",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 12,
+      "unit": null,
+      "cells": [
+       null,
+       0.7285,
+       0.9855,
+       0.9756,
+       0.8914,
+       null,
+       null,
+       null,
+       null,
+       0.8961,
+       0.9786,
+       0.8962,
+       0.982,
+       null
+      ],
+      "capacity_ratio": 0.9164,
+      "losses": {
+       "absence": 0.0308,
+       "fatigue": 0.0099,
+       "heat": 0.0,
+       "presenteeism": 0.0115,
+       "disruption": 0.0315
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew F",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 8,
+      "unit": null,
+      "cells": [
+       0.8486,
+       0.9569,
+       null,
+       null,
+       null,
+       null,
+       0.8383,
+       0.9565,
+       0.9541,
+       0.9587,
+       null,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.9173,
+      "losses": {
+       "absence": 0.0408,
+       "fatigue": 0.0088,
+       "heat": 0.0,
+       "presenteeism": 0.0331,
+       "disruption": 0.0
+      },
+      "why": "At-work impairment well above the site average in the December pulse.",
+      "action": "Book the on-site clinic for this crew"
+     },
+     {
+      "name": "Crew G",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       null,
+       0.9667,
+       0.8553,
+       0.9557,
+       0.8517,
+       null,
+       null,
+       null,
+       null,
+       0.9621,
+       0.8643,
+       0.9642
+      ],
+      "capacity_ratio": 0.9157,
+      "losses": {
+       "absence": 0.0465,
+       "fatigue": 0.0288,
+       "heat": 0.0,
+       "presenteeism": 0.0089,
+       "disruption": 0.0
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Crew H",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       0.953,
+       0.9589,
+       0.9584,
+       0.8749,
+       null,
+       null,
+       null,
+       null,
+       0.9608,
+       0.9503,
+       0.9582,
+       0.9581,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.9462,
+      "losses": {
+       "absence": 0.0113,
+       "fatigue": 0.0305,
+       "heat": 0.0,
+       "presenteeism": 0.012,
+       "disruption": 0.0
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Crew J",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       0.7919,
+       0.9621,
+       0.9603,
+       0.96,
+       null,
+       null,
+       null,
+       null,
+       0.9573,
+       0.8756,
+       0.959,
+       0.9664,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.9288,
+      "losses": {
+       "absence": 0.0113,
+       "fatigue": 0.0259,
+       "heat": 0.0,
+       "presenteeism": 0.0122,
+       "disruption": 0.0218
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Crew K",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 8,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       null,
+       null,
+       0.9504,
+       0.9485,
+       0.9522,
+       0.9578,
+       null,
+       null,
+       null,
+       null,
+       0.9534,
+       0.7419
+      ],
+      "capacity_ratio": 0.9138,
+      "losses": {
+       "absence": 0.0408,
+       "fatigue": 0.0279,
+       "heat": 0.0,
+       "presenteeism": 0.0175,
+       "disruption": 0.0
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Crew L",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 13,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       null,
+       0.9008,
+       0.9024,
+       0.8967,
+       0.9748,
+       null,
+       null,
+       null,
+       null,
+       0.6285,
+       0.8994,
+       0.9781
+      ],
+      "capacity_ratio": 0.8779,
+      "losses": {
+       "absence": 0.0455,
+       "fatigue": 0.0083,
+       "heat": 0.0,
+       "presenteeism": 0.0173,
+       "disruption": 0.0511
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew M",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 13,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       null,
+       null,
+       0.9634,
+       0.9654,
+       0.9552,
+       0.8298,
+       null,
+       null,
+       null,
+       null,
+       0.9612,
+       0.9584
+      ],
+      "capacity_ratio": 0.9375,
+      "losses": {
+       "absence": 0.0253,
+       "fatigue": 0.0259,
+       "heat": 0.0,
+       "presenteeism": 0.0113,
+       "disruption": 0.0
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Crew N",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.8829,
+       0.7915,
+       null,
+       null,
+       null,
+       null,
+       0.888,
+       0.8877,
+       0.992,
+       0.9961,
+       null,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.9038,
+      "losses": {
+       "absence": 0.0885,
+       "fatigue": 0.0077,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew P",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 8,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       null,
+       0.6643,
+       0.8494,
+       0.6044,
+       0.8468,
+       null,
+       null,
+       null,
+       null,
+       0.7442,
+       0.7439,
+       0.964
+      ],
+      "capacity_ratio": 0.7718,
+      "losses": {
+       "absence": 0.1333,
+       "fatigue": 0.0258,
+       "heat": 0.0,
+       "presenteeism": 0.0103,
+       "disruption": 0.0587
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew Q",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       0.8777,
+       null,
+       null,
+       null,
+       null,
+       0.9689,
+       0.981,
+       0.8804,
+       0.975,
+       null,
+       null,
+       null,
+       null,
+       0.9821
+      ],
+      "capacity_ratio": 0.9404,
+      "losses": {
+       "absence": 0.0351,
+       "fatigue": 0.0086,
+       "heat": 0.0,
+       "presenteeism": 0.0159,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew R",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       0.8508,
+       0.954,
+       0.9608,
+       0.9632,
+       null,
+       null,
+       null,
+       null,
+       0.9627,
+       0.9514,
+       0.8574,
+       0.957
+      ],
+      "capacity_ratio": 0.9311,
+      "losses": {
+       "absence": 0.0274,
+       "fatigue": 0.0296,
+       "heat": 0.0,
+       "presenteeism": 0.0119,
+       "disruption": 0.0
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Crew S",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "size": 12,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       0.8759,
+       0.9519,
+       0.8015,
+       0.9557,
+       null,
+       null,
+       null,
+       null,
+       0.9502,
+       0.9559,
+       0.872,
+       0.8427
+      ],
+      "capacity_ratio": 0.8994,
+      "losses": {
+       "absence": 0.0408,
+       "fatigue": 0.0296,
+       "heat": 0.0,
+       "presenteeism": 0.0186,
+       "disruption": 0.0116
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Crew T",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 13,
+      "unit": null,
+      "cells": [
+       0.9071,
+       0.9027,
+       null,
+       null,
+       null,
+       null,
+       0.6469,
+       0.9771,
+       0.6731,
+       0.8376,
+       null,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.8253,
+      "losses": {
+       "absence": 0.05,
+       "fatigue": 0.009,
+       "heat": 0.0,
+       "presenteeism": 0.0139,
+       "disruption": 0.1018
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     }
+    ]
+   },
+   {
+    "key": "eng",
+    "name": "Engineering and maintenance",
+    "capacity_ratio": 0.909,
+    "crews": [
+     {
+      "name": "Crew A",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.9804,
+       0.8741,
+       null,
+       null,
+       0.7898,
+       0.9753,
+       0.9815,
+       0.9814,
+       0.9843,
+       null,
+       null,
+       0.9803,
+       0.9755,
+       null
+      ],
+      "capacity_ratio": 0.9446,
+      "losses": {
+       "absence": 0.0364,
+       "fatigue": 0.0089,
+       "heat": 0.0,
+       "presenteeism": 0.0102,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew B",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       0.876,
+       0.9769,
+       null,
+       null,
+       0.8916,
+       0.982,
+       0.885,
+       0.7997,
+       0.7959,
+       null,
+       null,
+       0.9796,
+       0.8789,
+       null
+      ],
+      "capacity_ratio": 0.8938,
+      "losses": {
+       "absence": 0.0851,
+       "fatigue": 0.0079,
+       "heat": 0.0,
+       "presenteeism": 0.0132,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew C",
+      "pattern": "Swing shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       0.8797,
+       0.7912,
+       0.9795,
+       null,
+       0.7886,
+       0.8709,
+       0.6602,
+       null,
+       0.8817,
+       0.964,
+       0.8787,
+       null,
+       0.7965,
+       0.783
+      ],
+      "capacity_ratio": 0.8437,
+      "losses": {
+       "absence": 0.0987,
+       "fatigue": 0.0184,
+       "heat": 0.0,
+       "presenteeism": 0.0085,
+       "disruption": 0.0307
+      },
+      "why": "Short-notice shift changes about 3 times a month.",
+      "action": "Lock the swing roster 48 hours ahead"
+     },
+     {
+      "name": "Crew D",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.8765,
+       0.9746,
+       null,
+       null,
+       0.9793,
+       0.9844,
+       0.8799,
+       0.9863,
+       0.9815,
+       null,
+       null,
+       0.88,
+       0.978,
+       null
+      ],
+      "capacity_ratio": 0.9455,
+      "losses": {
+       "absence": 0.0364,
+       "fatigue": 0.0096,
+       "heat": 0.0,
+       "presenteeism": 0.0085,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew E",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       0.9739,
+       0.9763,
+       null,
+       null,
+       0.8916,
+       0.9816,
+       0.8236,
+       0.9751,
+       0.9009,
+       null,
+       null,
+       0.9797,
+       0.8968,
+       null
+      ],
+      "capacity_ratio": 0.9317,
+      "losses": {
+       "absence": 0.0493,
+       "fatigue": 0.0105,
+       "heat": 0.0,
+       "presenteeism": 0.0086,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew F",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 8,
+      "unit": null,
+      "cells": [
+       0.9934,
+       0.7621,
+       null,
+       null,
+       0.8718,
+       0.6557,
+       0.987,
+       0.8738,
+       0.9899,
+       null,
+       null,
+       0.9797,
+       0.9955,
+       null
+      ],
+      "capacity_ratio": 0.8987,
+      "losses": {
+       "absence": 0.0541,
+       "fatigue": 0.0116,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.0356
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew G",
+      "pattern": "Swing shift",
+      "suppressed": false,
+      "size": 8,
+      "unit": null,
+      "cells": [
+       0.98,
+       0.9776,
+       null,
+       0.5772,
+       0.8667,
+       0.975,
+       null,
+       0.9829,
+       0.9826,
+       0.9773,
+       null,
+       0.9787,
+       0.9834,
+       0.9783
+      ],
+      "capacity_ratio": 0.9287,
+      "losses": {
+       "absence": 0.0233,
+       "fatigue": 0.0196,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.0284
+      },
+      "why": "Short-notice shift changes about 3 times a month.",
+      "action": "Lock the swing roster 48 hours ahead"
+     },
+     {
+      "name": "Crew H",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 7,
+      "unit": null,
+      "cells": [
+       0.973,
+       0.7291,
+       null,
+       null,
+       0.8504,
+       0.979,
+       0.8463,
+       0.9816,
+       0.9798,
+       null,
+       null,
+       0.8478,
+       0.9752,
+       null
+      ],
+      "capacity_ratio": 0.9029,
+      "losses": {
+       "absence": 0.0763,
+       "fatigue": 0.0108,
+       "heat": 0.0,
+       "presenteeism": 0.01,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew J",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       0.9758,
+       0.9641,
+       null,
+       null,
+       0.8,
+       0.8899,
+       0.81,
+       0.8761,
+       0.8893,
+       null,
+       null,
+       0.9732,
+       0.8901,
+       null
+      ],
+      "capacity_ratio": 0.8945,
+      "losses": {
+       "absence": 0.0777,
+       "fatigue": 0.0103,
+       "heat": 0.0,
+       "presenteeism": 0.0175,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew K",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       0.7981,
+       0.8811,
+       null,
+       null,
+       0.9734,
+       0.8809,
+       0.9807,
+       0.8858,
+       0.8815,
+       null,
+       null,
+       0.8786,
+       0.5832,
+       null
+      ],
+      "capacity_ratio": 0.8531,
+      "losses": {
+       "absence": 0.125,
+       "fatigue": 0.0107,
+       "heat": 0.0,
+       "presenteeism": 0.0112,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew L",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       0.9818,
+       0.9734,
+       null,
+       null,
+       0.9784,
+       0.9827,
+       0.9759,
+       0.797,
+       0.8768,
+       null,
+       null,
+       0.9827,
+       0.8873,
+       null
+      ],
+      "capacity_ratio": 0.9352,
+      "losses": {
+       "absence": 0.0435,
+       "fatigue": 0.0109,
+       "heat": 0.0,
+       "presenteeism": 0.0104,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew M",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 8,
+      "unit": null,
+      "cells": [
+       0.9891,
+       0.8726,
+       null,
+       null,
+       0.9862,
+       0.9849,
+       0.9884,
+       0.9929,
+       0.9865,
+       null,
+       null,
+       0.8679,
+       0.9913,
+       null
+      ],
+      "capacity_ratio": 0.9609,
+      "losses": {
+       "absence": 0.0274,
+       "fatigue": 0.0117,
+       "heat": 0.0,
+       "presenteeism": 0.0,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew N",
+      "pattern": "Swing shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       0.8851,
+       null,
+       0.9654,
+       0.8819,
+       0.8877,
+       null,
+       0.9732,
+       0.9609,
+       0.9616,
+       null,
+       0.9622,
+       0.9678,
+       0.9692,
+       null
+      ],
+      "capacity_ratio": 0.9407,
+      "losses": {
+       "absence": 0.0269,
+       "fatigue": 0.0212,
+       "heat": 0.0,
+       "presenteeism": 0.0111,
+       "disruption": 0.0
+      },
+      "why": "Short-notice shift changes about 3 times a month.",
+      "action": "Lock the swing roster 48 hours ahead"
+     },
+     {
+      "name": "Crew P",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 7,
+      "unit": null,
+      "cells": [
+       0.9688,
+       0.7331,
+       null,
+       null,
+       0.8445,
+       0.9804,
+       0.8406,
+       0.8498,
+       0.9754,
+       null,
+       null,
+       0.9678,
+       0.7278,
+       null
+      ],
+      "capacity_ratio": 0.8714,
+      "losses": {
+       "absence": 0.1053,
+       "fatigue": 0.0121,
+       "heat": 0.0,
+       "presenteeism": 0.0113,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew Q",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       0.8845,
+       0.9733,
+       null,
+       null,
+       0.7374,
+       0.8873,
+       0.7372,
+       0.8906,
+       0.8079,
+       null,
+       null,
+       0.8925,
+       0.9765,
+       null
+      ],
+      "capacity_ratio": 0.8615,
+      "losses": {
+       "absence": 0.1143,
+       "fatigue": 0.0127,
+       "heat": 0.0,
+       "presenteeism": 0.0115,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew R",
+      "pattern": "Swing shift",
+      "suppressed": false,
+      "size": 7,
+      "unit": null,
+      "cells": [
+       0.9576,
+       0.8339,
+       0.9739,
+       null,
+       0.6329,
+       0.8346,
+       0.9662,
+       null,
+       0.7145,
+       0.9625,
+       0.9611,
+       null,
+       0.9673,
+       0.9625
+      ],
+      "capacity_ratio": 0.882,
+      "losses": {
+       "absence": 0.0526,
+       "fatigue": 0.0198,
+       "heat": 0.0,
+       "presenteeism": 0.0146,
+       "disruption": 0.031
+      },
+      "why": "Short-notice shift changes about 3 times a month.",
+      "action": "Lock the swing roster 48 hours ahead"
+     },
+     {
+      "name": "Crew S",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 12,
+      "unit": null,
+      "cells": [
+       0.9749,
+       0.829,
+       null,
+       null,
+       0.9725,
+       0.9845,
+       0.9875,
+       0.9064,
+       0.9811,
+       null,
+       null,
+       0.9848,
+       0.9846,
+       null
+      ],
+      "capacity_ratio": 0.9547,
+      "losses": {
+       "absence": 0.0274,
+       "fatigue": 0.0086,
+       "heat": 0.0,
+       "presenteeism": 0.0093,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew T",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 12,
+      "unit": null,
+      "cells": [
+       0.9814,
+       0.6895,
+       null,
+       null,
+       0.8979,
+       0.9674,
+       0.98,
+       0.9765,
+       0.8264,
+       null,
+       null,
+       0.8988,
+       0.8976,
+       null
+      ],
+      "capacity_ratio": 0.901,
+      "losses": {
+       "absence": 0.0452,
+       "fatigue": 0.0108,
+       "heat": 0.0,
+       "presenteeism": 0.0108,
+       "disruption": 0.0322
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew U",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 12,
+      "unit": null,
+      "cells": [
+       0.8947,
+       0.8953,
+       null,
+       null,
+       0.759,
+       0.9738,
+       0.8943,
+       0.9662,
+       0.9754,
+       null,
+       null,
+       0.7386,
+       0.98,
+       null
+      ],
+      "capacity_ratio": 0.8942,
+      "losses": {
+       "absence": 0.0714,
+       "fatigue": 0.0108,
+       "heat": 0.0,
+       "presenteeism": 0.013,
+       "disruption": 0.0106
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew V",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.9785,
+       0.9876,
+       null,
+       null,
+       0.8788,
+       0.777,
+       0.9772,
+       0.981,
+       0.9853,
+       null,
+       null,
+       0.9735,
+       0.7818,
+       null
+      ],
+      "capacity_ratio": 0.9208,
+      "losses": {
+       "absence": 0.0599,
+       "fatigue": 0.0118,
+       "heat": 0.0,
+       "presenteeism": 0.0075,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew W",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       0.9733,
+       0.9826,
+       null,
+       null,
+       0.8887,
+       0.9714,
+       0.9772,
+       0.9858,
+       0.7596,
+       null,
+       null,
+       0.9767,
+       0.9741,
+       null
+      ],
+      "capacity_ratio": 0.943,
+      "losses": {
+       "absence": 0.011,
+       "fatigue": 0.0115,
+       "heat": 0.0,
+       "presenteeism": 0.0105,
+       "disruption": 0.024
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew X",
+      "pattern": "Day shift",
+      "suppressed": true
+     }
+    ]
+   }
+  ]
+ },
+ "opportunities": [
+  {
+   "driver": "fatigue",
+   "site": "mine-a-ug",
+   "title": "15 night crews at Mine A \u00b7 Underground work runs of 7 nights or more; crews C and D run 11 in a row with 4 short rests",
+   "action": "Move the site's night crews to a 4-on, 4-off pattern from 21 December",
+   "crews": 15,
+   "recoverable_hours_month": 1000,
+   "start": "2026-12-21"
+  },
+  {
+   "driver": "absence",
+   "site": "ps-2",
+   "title": "Sick leave in Power Station 2 boiler crews is up 1.2 points over 3 weeks",
+   "action": "Run the respiratory check with occupational health and pre-book relief cover",
+   "crews": 10,
+   "recoverable_hours_month": 400,
+   "start": "2026-12-21"
+  },
+  {
+   "driver": "presenteeism",
+   "site": "mine-a-ug",
+   "title": "Mine A \u00b7 Underground reports the highest at-work impairment in the December pulse",
+   "action": "Offer the on-site musculoskeletal clinic and re-pulse in February",
+   "crews": 28,
+   "recoverable_hours_month": 600,
+   "start": "2026-12-21"
+  }
+ ],
+ "recoverable_hours_month": 2000,
+ "forecast": {
+  "start": "2026-12-17",
+  "end": "2026-12-30",
+  "target": 0.88,
+  "days": [
+   {
+    "date": "2026-12-17",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-18",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-19",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-20",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-21",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-22",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-23",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-24",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-25",
+    "holiday": true
+   },
+   {
+    "date": "2026-12-26",
+    "holiday": true
+   },
+   {
+    "date": "2026-12-27",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-28",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-29",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-30",
+    "holiday": false
+   }
+  ],
+  "sites": {
+   "all": {
+    "name": "All sites",
+    "planned": [
+     {
+      "ratio": 0.8621,
+      "low": 0.8503,
+      "high": 0.8737,
+      "planned_hours": 11521
+     },
+     {
+      "ratio": 0.8745,
+      "low": 0.8644,
+      "high": 0.8863,
+      "planned_hours": 11243
+     },
+     {
+      "ratio": 0.8708,
+      "low": 0.8576,
+      "high": 0.8832,
+      "planned_hours": 10113
+     },
+     {
+      "ratio": 0.8761,
+      "low": 0.8605,
+      "high": 0.8923,
+      "planned_hours": 7019
+     },
+     {
+      "ratio": 0.8629,
+      "low": 0.8497,
+      "high": 0.8752,
+      "planned_hours": 12954
+     },
+     {
+      "ratio": 0.881,
+      "low": 0.8698,
+      "high": 0.891,
+      "planned_hours": 12783
+     },
+     {
+      "ratio": 0.8839,
+      "low": 0.8707,
+      "high": 0.8956,
+      "planned_hours": 12700
+     },
+     {
+      "ratio": 0.8824,
+      "low": 0.8713,
+      "high": 0.8945,
+      "planned_hours": 12121
+     },
+     {
+      "ratio": 0.8642,
+      "low": 0.8438,
+      "high": 0.8831,
+      "planned_hours": 4847
+     },
+     {
+      "ratio": 0.8614,
+      "low": 0.8389,
+      "high": 0.8795,
+      "planned_hours": 5077
+     },
+     {
+      "ratio": 0.873,
+      "low": 0.8568,
+      "high": 0.8901,
+      "planned_hours": 6122
+     },
+     {
+      "ratio": 0.8358,
+      "low": 0.8234,
+      "high": 0.8487,
+      "planned_hours": 13140
+     },
+     {
+      "ratio": 0.8789,
+      "low": 0.8663,
+      "high": 0.8903,
+      "planned_hours": 12545
+     },
+     {
+      "ratio": 0.8809,
+      "low": 0.8691,
+      "high": 0.893,
+      "planned_hours": 12845
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.8621,
+      "low": 0.8503,
+      "high": 0.8737,
+      "planned_hours": 11521
+     },
+     {
+      "ratio": 0.8745,
+      "low": 0.8644,
+      "high": 0.8863,
+      "planned_hours": 11243
+     },
+     {
+      "ratio": 0.8708,
+      "low": 0.8576,
+      "high": 0.8832,
+      "planned_hours": 10113
+     },
+     {
+      "ratio": 0.8761,
+      "low": 0.8605,
+      "high": 0.8923,
+      "planned_hours": 7019
+     },
+     {
+      "ratio": 0.8681,
+      "low": 0.8551,
+      "high": 0.8806,
+      "planned_hours": 13004
+     },
+     {
+      "ratio": 0.8836,
+      "low": 0.871,
+      "high": 0.8946,
+      "planned_hours": 13080
+     },
+     {
+      "ratio": 0.8869,
+      "low": 0.8758,
+      "high": 0.8983,
+      "planned_hours": 12932
+     },
+     {
+      "ratio": 0.8868,
+      "low": 0.8747,
+      "high": 0.8983,
+      "planned_hours": 11813
+     },
+     {
+      "ratio": 0.8777,
+      "low": 0.8577,
+      "high": 0.8958,
+      "planned_hours": 4052
+     },
+     {
+      "ratio": 0.8786,
+      "low": 0.8579,
+      "high": 0.8986,
+      "planned_hours": 3796
+     },
+     {
+      "ratio": 0.889,
+      "low": 0.866,
+      "high": 0.9074,
+      "planned_hours": 4753
+     },
+     {
+      "ratio": 0.8462,
+      "low": 0.8332,
+      "high": 0.8588,
+      "planned_hours": 12092
+     },
+     {
+      "ratio": 0.8829,
+      "low": 0.8687,
+      "high": 0.895,
+      "planned_hours": 12510
+     },
+     {
+      "ratio": 0.8851,
+      "low": 0.8707,
+      "high": 0.8964,
+      "planned_hours": 12930
+     }
+    ]
+   },
+   "mine-a-ug": {
+    "name": "Mine A \u00b7 Underground",
+    "planned": [
+     {
+      "ratio": 0.8323,
+      "low": 0.8122,
+      "high": 0.8512,
+      "planned_hours": 4125
+     },
+     {
+      "ratio": 0.8492,
+      "low": 0.828,
+      "high": 0.8691,
+      "planned_hours": 3871
+     },
+     {
+      "ratio": 0.8532,
+      "low": 0.8321,
+      "high": 0.8721,
+      "planned_hours": 4188
+     },
+     {
+      "ratio": 0.8468,
+      "low": 0.8209,
+      "high": 0.874,
+      "planned_hours": 1936
+     },
+     {
+      "ratio": 0.8409,
+      "low": 0.8209,
+      "high": 0.8606,
+      "planned_hours": 4086
+     },
+     {
+      "ratio": 0.8609,
+      "low": 0.8388,
+      "high": 0.8809,
+      "planned_hours": 3951
+     },
+     {
+      "ratio": 0.8632,
+      "low": 0.8419,
+      "high": 0.8831,
+      "planned_hours": 3854
+     },
+     {
+      "ratio": 0.8596,
+      "low": 0.8406,
+      "high": 0.8764,
+      "planned_hours": 4386
+     },
+     {
+      "ratio": 0.8323,
+      "low": 0.7988,
+      "high": 0.8644,
+      "planned_hours": 1871
+     },
+     {
+      "ratio": 0.8345,
+      "low": 0.8048,
+      "high": 0.8631,
+      "planned_hours": 2259
+     },
+     {
+      "ratio": 0.8413,
+      "low": 0.8158,
+      "high": 0.8671,
+      "planned_hours": 2490
+     },
+     {
+      "ratio": 0.805,
+      "low": 0.7834,
+      "high": 0.8261,
+      "planned_hours": 4886
+     },
+     {
+      "ratio": 0.8561,
+      "low": 0.8342,
+      "high": 0.8752,
+      "planned_hours": 4141
+     },
+     {
+      "ratio": 0.8546,
+      "low": 0.8343,
+      "high": 0.8735,
+      "planned_hours": 4166
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.8323,
+      "low": 0.8122,
+      "high": 0.8512,
+      "planned_hours": 4125
+     },
+     {
+      "ratio": 0.8492,
+      "low": 0.828,
+      "high": 0.8691,
+      "planned_hours": 3871
+     },
+     {
+      "ratio": 0.8532,
+      "low": 0.8321,
+      "high": 0.8721,
+      "planned_hours": 4188
+     },
+     {
+      "ratio": 0.8468,
+      "low": 0.8209,
+      "high": 0.874,
+      "planned_hours": 1936
+     },
+     {
+      "ratio": 0.8497,
+      "low": 0.8285,
+      "high": 0.8699,
+      "planned_hours": 4149
+     },
+     {
+      "ratio": 0.8669,
+      "low": 0.8473,
+      "high": 0.8866,
+      "planned_hours": 4258
+     },
+     {
+      "ratio": 0.869,
+      "low": 0.8471,
+      "high": 0.8891,
+      "planned_hours": 4095
+     },
+     {
+      "ratio": 0.8689,
+      "low": 0.848,
+      "high": 0.8882,
+      "planned_hours": 4086
+     },
+     {
+      "ratio": 0.8517,
+      "low": 0.8146,
+      "high": 0.8854,
+      "planned_hours": 1079
+     },
+     {
+      "ratio": 0.8529,
+      "low": 0.8171,
+      "high": 0.8853,
+      "planned_hours": 984
+     },
+     {
+      "ratio": 0.8625,
+      "low": 0.8229,
+      "high": 0.898,
+      "planned_hours": 1129
+     },
+     {
+      "ratio": 0.8213,
+      "low": 0.7999,
+      "high": 0.8415,
+      "planned_hours": 3850
+     },
+     {
+      "ratio": 0.8651,
+      "low": 0.8445,
+      "high": 0.8852,
+      "planned_hours": 4113
+     },
+     {
+      "ratio": 0.8665,
+      "low": 0.8463,
+      "high": 0.8855,
+      "planned_hours": 4255
+     }
+    ]
+   },
+   "ps-2": {
+    "name": "Power Station 2",
+    "planned": [
+     {
+      "ratio": 0.8589,
+      "low": 0.8112,
+      "high": 0.9078,
+      "planned_hours": 830
+     },
+     {
+      "ratio": 0.8694,
+      "low": 0.8286,
+      "high": 0.9102,
+      "planned_hours": 1097
+     },
+     {
+      "ratio": 0.8734,
+      "low": 0.8337,
+      "high": 0.9122,
+      "planned_hours": 1120
+     },
+     {
+      "ratio": 0.8791,
+      "low": 0.85,
+      "high": 0.9105,
+      "planned_hours": 1833
+     },
+     {
+      "ratio": 0.8569,
+      "low": 0.8244,
+      "high": 0.8912,
+      "planned_hours": 2060
+     },
+     {
+      "ratio": 0.8814,
+      "low": 0.8524,
+      "high": 0.9116,
+      "planned_hours": 1769
+     },
+     {
+      "ratio": 0.8827,
+      "low": 0.8552,
+      "high": 0.9133,
+      "planned_hours": 1739
+     },
+     {
+      "ratio": 0.8806,
+      "low": 0.8434,
+      "high": 0.9187,
+      "planned_hours": 1026
+     },
+     {
+      "ratio": 0.8749,
+      "low": 0.8171,
+      "high": 0.9265,
+      "planned_hours": 608
+     },
+     {
+      "ratio": 0.8642,
+      "low": 0.8202,
+      "high": 0.9115,
+      "planned_hours": 882
+     },
+     {
+      "ratio": 0.8771,
+      "low": 0.8328,
+      "high": 0.9164,
+      "planned_hours": 1118
+     },
+     {
+      "ratio": 0.8348,
+      "low": 0.8049,
+      "high": 0.8699,
+      "planned_hours": 1879
+     },
+     {
+      "ratio": 0.8743,
+      "low": 0.849,
+      "high": 0.9027,
+      "planned_hours": 2042
+     },
+     {
+      "ratio": 0.8827,
+      "low": 0.856,
+      "high": 0.9204,
+      "planned_hours": 1766
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.8589,
+      "low": 0.8112,
+      "high": 0.9078,
+      "planned_hours": 830
+     },
+     {
+      "ratio": 0.8694,
+      "low": 0.8286,
+      "high": 0.9102,
+      "planned_hours": 1097
+     },
+     {
+      "ratio": 0.8734,
+      "low": 0.8337,
+      "high": 0.9122,
+      "planned_hours": 1120
+     },
+     {
+      "ratio": 0.8791,
+      "low": 0.85,
+      "high": 0.9105,
+      "planned_hours": 1833
+     },
+     {
+      "ratio": 0.873,
+      "low": 0.8481,
+      "high": 0.9038,
+      "planned_hours": 2046
+     },
+     {
+      "ratio": 0.8894,
+      "low": 0.861,
+      "high": 0.9212,
+      "planned_hours": 1761
+     },
+     {
+      "ratio": 0.8872,
+      "low": 0.8574,
+      "high": 0.9211,
+      "planned_hours": 1732
+     },
+     {
+      "ratio": 0.8916,
+      "low": 0.8604,
+      "high": 0.9353,
+      "planned_hours": 1020
+     },
+     {
+      "ratio": 0.8857,
+      "low": 0.8284,
+      "high": 0.9306,
+      "planned_hours": 604
+     },
+     {
+      "ratio": 0.8809,
+      "low": 0.8452,
+      "high": 0.9157,
+      "planned_hours": 875
+     },
+     {
+      "ratio": 0.8836,
+      "low": 0.8495,
+      "high": 0.9239,
+      "planned_hours": 1112
+     },
+     {
+      "ratio": 0.848,
+      "low": 0.8192,
+      "high": 0.8787,
+      "planned_hours": 1867
+     },
+     {
+      "ratio": 0.8782,
+      "low": 0.8497,
+      "high": 0.911,
+      "planned_hours": 2033
+     },
+     {
+      "ratio": 0.8878,
+      "low": 0.8618,
+      "high": 0.9206,
+      "planned_hours": 1761
+     }
+    ]
+   },
+   "mine-b-oc": {
+    "name": "Mine B \u00b7 Opencast",
+    "planned": [
+     {
+      "ratio": 0.8559,
+      "low": 0.8261,
+      "high": 0.8818,
+      "planned_hours": 2386
+     },
+     {
+      "ratio": 0.8638,
+      "low": 0.841,
+      "high": 0.8873,
+      "planned_hours": 2595
+     },
+     {
+      "ratio": 0.87,
+      "low": 0.8462,
+      "high": 0.8911,
+      "planned_hours": 2680
+     },
+     {
+      "ratio": 0.8591,
+      "low": 0.8135,
+      "high": 0.9019,
+      "planned_hours": 804
+     },
+     {
+      "ratio": 0.855,
+      "low": 0.8286,
+      "high": 0.8809,
+      "planned_hours": 2657
+     },
+     {
+      "ratio": 0.8711,
+      "low": 0.8468,
+      "high": 0.8928,
+      "planned_hours": 2634
+     },
+     {
+      "ratio": 0.8747,
+      "low": 0.8528,
+      "high": 0.8972,
+      "planned_hours": 2378
+     },
+     {
+      "ratio": 0.8756,
+      "low": 0.8511,
+      "high": 0.9005,
+      "planned_hours": 2508
+     },
+     {
+      "ratio": 0.8449,
+      "low": 0.7843,
+      "high": 0.9056,
+      "planned_hours": 451
+     },
+     {
+      "ratio": 0.848,
+      "low": 0.7829,
+      "high": 0.917,
+      "planned_hours": 357
+     },
+     {
+      "ratio": 0.8612,
+      "low": 0.801,
+      "high": 0.9248,
+      "planned_hours": 392
+     },
+     {
+      "ratio": 0.8326,
+      "low": 0.8045,
+      "high": 0.8605,
+      "planned_hours": 2293
+     },
+     {
+      "ratio": 0.8731,
+      "low": 0.8509,
+      "high": 0.8987,
+      "planned_hours": 2240
+     },
+     {
+      "ratio": 0.876,
+      "low": 0.8516,
+      "high": 0.9005,
+      "planned_hours": 2489
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.8559,
+      "low": 0.8261,
+      "high": 0.8818,
+      "planned_hours": 2386
+     },
+     {
+      "ratio": 0.8638,
+      "low": 0.841,
+      "high": 0.8873,
+      "planned_hours": 2595
+     },
+     {
+      "ratio": 0.87,
+      "low": 0.8462,
+      "high": 0.8911,
+      "planned_hours": 2680
+     },
+     {
+      "ratio": 0.8591,
+      "low": 0.8135,
+      "high": 0.9019,
+      "planned_hours": 804
+     },
+     {
+      "ratio": 0.8545,
+      "low": 0.8302,
+      "high": 0.8764,
+      "planned_hours": 2659
+     },
+     {
+      "ratio": 0.8715,
+      "low": 0.8446,
+      "high": 0.8959,
+      "planned_hours": 2633
+     },
+     {
+      "ratio": 0.8748,
+      "low": 0.8488,
+      "high": 0.8987,
+      "planned_hours": 2378
+     },
+     {
+      "ratio": 0.8766,
+      "low": 0.8494,
+      "high": 0.9001,
+      "planned_hours": 2506
+     },
+     {
+      "ratio": 0.8474,
+      "low": 0.7825,
+      "high": 0.9057,
+      "planned_hours": 451
+     },
+     {
+      "ratio": 0.8422,
+      "low": 0.7722,
+      "high": 0.917,
+      "planned_hours": 356
+     },
+     {
+      "ratio": 0.8594,
+      "low": 0.793,
+      "high": 0.9248,
+      "planned_hours": 392
+     },
+     {
+      "ratio": 0.8336,
+      "low": 0.8032,
+      "high": 0.8626,
+      "planned_hours": 2293
+     },
+     {
+      "ratio": 0.874,
+      "low": 0.8464,
+      "high": 0.9017,
+      "planned_hours": 2240
+     },
+     {
+      "ratio": 0.8767,
+      "low": 0.8526,
+      "high": 0.8987,
+      "planned_hours": 2489
+     }
+    ]
+   },
+   "ps-1": {
+    "name": "Power Station 1",
+    "planned": [
+     {
+      "ratio": 0.8857,
+      "low": 0.8549,
+      "high": 0.9173,
+      "planned_hours": 1193
+     },
+     {
+      "ratio": 0.9031,
+      "low": 0.8744,
+      "high": 0.9333,
+      "planned_hours": 1286
+     },
+     {
+      "ratio": 0.9037,
+      "low": 0.8759,
+      "high": 0.9387,
+      "planned_hours": 1126
+     },
+     {
+      "ratio": 0.899,
+      "low": 0.8754,
+      "high": 0.9305,
+      "planned_hours": 1533
+     },
+     {
+      "ratio": 0.888,
+      "low": 0.8625,
+      "high": 0.9178,
+      "planned_hours": 1693
+     },
+     {
+      "ratio": 0.8982,
+      "low": 0.8697,
+      "high": 0.926,
+      "planned_hours": 1581
+     },
+     {
+      "ratio": 0.895,
+      "low": 0.8696,
+      "high": 0.9276,
+      "planned_hours": 1739
+     },
+     {
+      "ratio": 0.9044,
+      "low": 0.8782,
+      "high": 0.9337,
+      "planned_hours": 1331
+     },
+     {
+      "ratio": 0.8956,
+      "low": 0.8604,
+      "high": 0.9298,
+      "planned_hours": 926
+     },
+     {
+      "ratio": 0.8987,
+      "low": 0.8657,
+      "high": 0.9342,
+      "planned_hours": 998
+     },
+     {
+      "ratio": 0.9104,
+      "low": 0.8786,
+      "high": 0.9409,
+      "planned_hours": 1125
+     },
+     {
+      "ratio": 0.8618,
+      "low": 0.8238,
+      "high": 0.8945,
+      "planned_hours": 1563
+     },
+     {
+      "ratio": 0.9,
+      "low": 0.8748,
+      "high": 0.9262,
+      "planned_hours": 1683
+     },
+     {
+      "ratio": 0.8983,
+      "low": 0.8717,
+      "high": 0.9316,
+      "planned_hours": 1579
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.8857,
+      "low": 0.8549,
+      "high": 0.9173,
+      "planned_hours": 1193
+     },
+     {
+      "ratio": 0.9031,
+      "low": 0.8744,
+      "high": 0.9333,
+      "planned_hours": 1286
+     },
+     {
+      "ratio": 0.9037,
+      "low": 0.8759,
+      "high": 0.9387,
+      "planned_hours": 1126
+     },
+     {
+      "ratio": 0.899,
+      "low": 0.8754,
+      "high": 0.9305,
+      "planned_hours": 1533
+     },
+     {
+      "ratio": 0.8865,
+      "low": 0.8536,
+      "high": 0.9169,
+      "planned_hours": 1695
+     },
+     {
+      "ratio": 0.8961,
+      "low": 0.8731,
+      "high": 0.926,
+      "planned_hours": 1582
+     },
+     {
+      "ratio": 0.9016,
+      "low": 0.8807,
+      "high": 0.9275,
+      "planned_hours": 1737
+     },
+     {
+      "ratio": 0.9019,
+      "low": 0.8717,
+      "high": 0.936,
+      "planned_hours": 1329
+     },
+     {
+      "ratio": 0.8963,
+      "low": 0.8622,
+      "high": 0.9295,
+      "planned_hours": 927
+     },
+     {
+      "ratio": 0.8994,
+      "low": 0.8595,
+      "high": 0.9373,
+      "planned_hours": 999
+     },
+     {
+      "ratio": 0.909,
+      "low": 0.878,
+      "high": 0.9409,
+      "planned_hours": 1125
+     },
+     {
+      "ratio": 0.8633,
+      "low": 0.8302,
+      "high": 0.8981,
+      "planned_hours": 1564
+     },
+     {
+      "ratio": 0.9025,
+      "low": 0.8798,
+      "high": 0.9308,
+      "planned_hours": 1682
+     },
+     {
+      "ratio": 0.8957,
+      "low": 0.8694,
+      "high": 0.9265,
+      "planned_hours": 1580
+     }
+    ]
+   },
+   "mine-a-pp": {
+    "name": "Mine A \u00b7 Processing plant",
+    "planned": [
+     {
+      "ratio": 0.8956,
+      "low": 0.862,
+      "high": 0.9261,
+      "planned_hours": 1154
+     },
+     {
+      "ratio": 0.9049,
+      "low": 0.8581,
+      "high": 0.9451,
+      "planned_hours": 657
+     },
+     {
+      "ratio": 0.9064,
+      "low": 0.8654,
+      "high": 0.9441,
+      "planned_hours": 665
+     },
+     {
+      "ratio": 0.9074,
+      "low": 0.8653,
+      "high": 0.9444,
+      "planned_hours": 683
+     },
+     {
+      "ratio": 0.8751,
+      "low": 0.826,
+      "high": 0.9171,
+      "planned_hours": 626
+     },
+     {
+      "ratio": 0.8904,
+      "low": 0.8517,
+      "high": 0.9238,
+      "planned_hours": 1112
+     },
+     {
+      "ratio": 0.9026,
+      "low": 0.8714,
+      "high": 0.9332,
+      "planned_hours": 1099
+     },
+     {
+      "ratio": 0.9049,
+      "low": 0.8732,
+      "high": 0.9348,
+      "planned_hours": 1080
+     },
+     {
+      "ratio": 0.8976,
+      "low": 0.8616,
+      "high": 0.9358,
+      "planned_hours": 834
+     },
+     {
+      "ratio": 0.9037,
+      "low": 0.8576,
+      "high": 0.9467,
+      "planned_hours": 471
+     },
+     {
+      "ratio": 0.9092,
+      "low": 0.8662,
+      "high": 0.9461,
+      "planned_hours": 664
+     },
+     {
+      "ratio": 0.8822,
+      "low": 0.833,
+      "high": 0.9232,
+      "planned_hours": 694
+     },
+     {
+      "ratio": 0.9008,
+      "low": 0.8555,
+      "high": 0.9381,
+      "planned_hours": 619
+     },
+     {
+      "ratio": 0.9041,
+      "low": 0.8713,
+      "high": 0.9358,
+      "planned_hours": 1108
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.8956,
+      "low": 0.862,
+      "high": 0.9261,
+      "planned_hours": 1154
+     },
+     {
+      "ratio": 0.9049,
+      "low": 0.8581,
+      "high": 0.9451,
+      "planned_hours": 657
+     },
+     {
+      "ratio": 0.9064,
+      "low": 0.8654,
+      "high": 0.9441,
+      "planned_hours": 665
+     },
+     {
+      "ratio": 0.9074,
+      "low": 0.8653,
+      "high": 0.9444,
+      "planned_hours": 683
+     },
+     {
+      "ratio": 0.8792,
+      "low": 0.8281,
+      "high": 0.9307,
+      "planned_hours": 624
+     },
+     {
+      "ratio": 0.8965,
+      "low": 0.8626,
+      "high": 0.9259,
+      "planned_hours": 1109
+     },
+     {
+      "ratio": 0.9003,
+      "low": 0.8666,
+      "high": 0.9334,
+      "planned_hours": 1100
+     },
+     {
+      "ratio": 0.9027,
+      "low": 0.8672,
+      "high": 0.9347,
+      "planned_hours": 1081
+     },
+     {
+      "ratio": 0.8983,
+      "low": 0.8653,
+      "high": 0.9344,
+      "planned_hours": 833
+     },
+     {
+      "ratio": 0.9023,
+      "low": 0.8577,
+      "high": 0.9467,
+      "planned_hours": 471
+     },
+     {
+      "ratio": 0.9141,
+      "low": 0.8697,
+      "high": 0.9462,
+      "planned_hours": 663
+     },
+     {
+      "ratio": 0.8798,
+      "low": 0.834,
+      "high": 0.9231,
+      "planned_hours": 695
+     },
+     {
+      "ratio": 0.8978,
+      "low": 0.8536,
+      "high": 0.9381,
+      "planned_hours": 620
+     },
+     {
+      "ratio": 0.9046,
+      "low": 0.8726,
+      "high": 0.9358,
+      "planned_hours": 1109
+     }
+    ]
+   },
+   "eng": {
+    "name": "Engineering and maintenance",
+    "planned": [
+     {
+      "ratio": 0.9023,
+      "low": 0.8791,
+      "high": 0.9265,
+      "planned_hours": 1833
+     },
+     {
+      "ratio": 0.9175,
+      "low": 0.8931,
+      "high": 0.9432,
+      "planned_hours": 1737
+     },
+     {
+      "ratio": 0.9083,
+      "low": 0.8452,
+      "high": 0.9712,
+      "planned_hours": 333
+     },
+     {
+      "ratio": 0.9142,
+      "low": 0.8537,
+      "high": 0.9734,
+      "planned_hours": 231
+     },
+     {
+      "ratio": 0.9026,
+      "low": 0.8773,
+      "high": 0.9276,
+      "planned_hours": 1832
+     },
+     {
+      "ratio": 0.9192,
+      "low": 0.8938,
+      "high": 0.942,
+      "planned_hours": 1735
+     },
+     {
+      "ratio": 0.9178,
+      "low": 0.8949,
+      "high": 0.9399,
+      "planned_hours": 1892
+     },
+     {
+      "ratio": 0.919,
+      "low": 0.8932,
+      "high": 0.9426,
+      "planned_hours": 1790
+     },
+     {
+      "ratio": 0.895,
+      "low": 0.8092,
+      "high": 0.9654,
+      "planned_hours": 158
+     },
+     {
+      "ratio": 0.9158,
+      "low": 0.8261,
+      "high": 0.9764,
+      "planned_hours": 111
+     },
+     {
+      "ratio": 0.9122,
+      "low": 0.8578,
+      "high": 0.9704,
+      "planned_hours": 332
+     },
+     {
+      "ratio": 0.8837,
+      "low": 0.8597,
+      "high": 0.9053,
+      "planned_hours": 1825
+     },
+     {
+      "ratio": 0.9162,
+      "low": 0.89,
+      "high": 0.938,
+      "planned_hours": 1819
+     },
+     {
+      "ratio": 0.9185,
+      "low": 0.897,
+      "high": 0.9422,
+      "planned_hours": 1736
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.9023,
+      "low": 0.8791,
+      "high": 0.9265,
+      "planned_hours": 1833
+     },
+     {
+      "ratio": 0.9175,
+      "low": 0.8931,
+      "high": 0.9432,
+      "planned_hours": 1737
+     },
+     {
+      "ratio": 0.9083,
+      "low": 0.8452,
+      "high": 0.9712,
+      "planned_hours": 333
+     },
+     {
+      "ratio": 0.9142,
+      "low": 0.8537,
+      "high": 0.9734,
+      "planned_hours": 231
+     },
+     {
+      "ratio": 0.903,
+      "low": 0.8746,
+      "high": 0.9276,
+      "planned_hours": 1831
+     },
+     {
+      "ratio": 0.9174,
+      "low": 0.8967,
+      "high": 0.9406,
+      "planned_hours": 1737
+     },
+     {
+      "ratio": 0.9195,
+      "low": 0.8976,
+      "high": 0.9424,
+      "planned_hours": 1891
+     },
+     {
+      "ratio": 0.9181,
+      "low": 0.8938,
+      "high": 0.9388,
+      "planned_hours": 1791
+     },
+     {
+      "ratio": 0.8942,
+      "low": 0.8091,
+      "high": 0.9654,
+      "planned_hours": 158
+     },
+     {
+      "ratio": 0.9164,
+      "low": 0.8257,
+      "high": 0.9764,
+      "planned_hours": 111
+     },
+     {
+      "ratio": 0.9134,
+      "low": 0.8636,
+      "high": 0.9704,
+      "planned_hours": 332
+     },
+     {
+      "ratio": 0.8854,
+      "low": 0.8611,
+      "high": 0.91,
+      "planned_hours": 1823
+     },
+     {
+      "ratio": 0.9161,
+      "low": 0.8911,
+      "high": 0.9381,
+      "planned_hours": 1820
+     },
+     {
+      "ratio": 0.9178,
+      "low": 0.895,
+      "high": 0.9408,
+      "planned_hours": 1736
+     }
+    ]
+   }
+  },
+  "pressure_points": [
+   {
+    "date": "2026-12-28",
+    "site": "Mine A \u00b7 Underground",
+    "ratio": 0.805,
+    "short_hours": 366,
+    "driver": "Post-festive return",
+    "response": "Pre-book a relief crew"
+   },
+   {
+    "date": "2026-12-17",
+    "site": "Mine A \u00b7 Underground",
+    "ratio": 0.8323,
+    "short_hours": 197,
+    "driver": "Return after the public holiday",
+    "response": "Pre-book a relief crew"
+   },
+   {
+    "date": "2026-12-21",
+    "site": "Mine A \u00b7 Underground",
+    "ratio": 0.8409,
+    "short_hours": 160,
+    "driver": "Monday absence peak",
+    "response": "Pre-book a relief crew"
+   },
+   {
+    "date": "2026-12-18",
+    "site": "Mine A \u00b7 Underground",
+    "ratio": 0.8492,
+    "short_hours": 119,
+    "driver": "The site's usual level, no single spike",
+    "response": "Review standing cover for the site"
+   },
+   {
+    "date": "2026-12-19",
+    "site": "Mine A \u00b7 Underground",
+    "ratio": 0.8532,
+    "short_hours": 112,
+    "driver": "The site's usual level, no single spike",
+    "response": "Review standing cover for the site"
+   },
+   {
+    "date": "2026-12-28",
+    "site": "Mine B \u00b7 Opencast",
+    "ratio": 0.8326,
+    "short_hours": 109,
+    "driver": "Post-festive return",
+    "response": "Pre-book a relief crew"
+   }
+  ],
+  "actions_from": "2026-12-21",
+  "draws": 300,
+  "range_percentiles": [
+   10,
+   90
+  ]
+ },
+ "method": {
+  "true_per_point": 0.0016,
+  "estimated_per_point": 0.00161,
+  "ci90": [
+   0.00154,
+   0.00169
+  ],
+  "applied": true,
+  "reference_score": 50.0,
+  "rows": 19413,
+  "capacity_ratio_estimated": 0.878,
+  "capacity_ratio_true": 0.8781
+ }
+}

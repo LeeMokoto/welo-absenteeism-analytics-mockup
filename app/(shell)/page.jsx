@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { aggregates as sickLeave, meta as sickLeaveMeta } from "@/modules/sick-leave/data/sampleData";
 import { num, pct } from "@/modules/sick-leave/format";
 import { CurrencyNote, Money } from "@/components/platform/Currency";
@@ -18,6 +19,8 @@ export default async function Overview() {
 
   const manifest = await getTenantManifest();
   const m = manifest.modules;
+  // A tenant with productive capacity lands on it; this overview is for one without.
+  if (m.capacity) redirect("/capacity");
   const sl = sickLeave.headline;
 
   return (

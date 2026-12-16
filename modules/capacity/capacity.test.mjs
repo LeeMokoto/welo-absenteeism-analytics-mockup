@@ -1,0 +1,82 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+import { check } from "../../scripts/build-capacity-module-data.mjs";
+import { BANDS, band, dayLabel, dayMonth, hours, lossesFor, pct, points } from "./format.js";
+import capacityModule from "./module.js";
+
+/*
+  The capacity module: the build's check on the feed it carries, the
+  formatting the screens rely on, and the module contract.
+*/
+
+const FEED = fileURLToPath(new URL("../../model/data/outputs/capacity_feed.base.json", import.meta.url));
+const feed = existsSync(FEED) ? JSON.parse(readFileSync(FEED, "utf8")) : null;
+const skip = !feed && "capacity feed not built";
+
+test("the shipped feed passes the build's check", { skip }, () => {
+  assert.deepEqual(check("base", feed), []);
+});
+
+test("the build refuses a feed that describes a person", { skip }, () => {
+  const bad = structuredClone(feed);
+  bad.groups.sites[0].crews[0].employee_id = 123;
+  assert.ok(check("base", bad).some((p) => p.includes("employee_id")));
+});
+
+test("the build refuses figures for a suppressed crew", { skip }, () => {
+  const bad = structuredClone(feed);
+  const site = bad.groups.sites.find((s) => s.crews.some((c) => c.suppressed));
+  const crew = site.crews.find((c) => c.suppressed);
+  crew.capacity_ratio = 0.81;
+  assert.ok(check("base", bad).some((p) => p.includes("suppressed") && p.includes("capacity_ratio")));
+});
+
+test("the build refuses a small crew that is not suppressed", { skip }, () => {
+  const bad = structuredClone(feed);
+  const crew = bad.groups.sites[0].crews.find((c) => !c.suppressed);
+  crew.size = 3;
+  assert.ok(check("base", bad).some((p) => p.includes("is not suppressed")));
+});
+
+test("percentages, hours and points read the way the canvas shows them", () => {
+  assert.equal(pct(0.8762), "87.6%");
+  assert.equal(pct(0.88, 0), "88%");
+  assert.equal(pct(null), "n/a");
+  assert.equal(hours(32510), "32,510 h");
+  assert.equal(points(-0.7), "−0.7 pts");
+  assert.equal(points(1.24), "+1.2 pts");
+  assert.equal(points(-0.04), "0.0 pts");
+});
+
+test("dates are read as days, whatever the time zone", () => {
+  assert.equal(dayMonth("2026-12-16"), "16 December");
+  assert.equal(dayLabel("2026-12-28"), "Mon 28 Dec");
+  assert.equal(dayLabel("2026-12-17"), "Thu 17 Dec");
+});
+
+test("the heatmap bands cut where the canvas does, and a day off has no band", () => {
+  assert.equal(band(0.95).label, "92%+");
+  assert.equal(band(0.92).label, "92%+");
+  assert.equal(band(0.9).label, "88 to 92");
+  assert.equal(band(0.85).label, "84 to 88");
+  assert.equal(band(0.7).label, "under 84");
+  assert.equal(band(null), null);
+  assert.equal(BANDS.length, 4);
+});
+
+test("a screen shows only the losses the tenant measures", () => {
+  assert.deepEqual(lossesFor({ drivers_measured: ["presenteeism", "absence", "disruption"] }),
+    ["absence", "presenteeism", "disruption"]);
+  if (feed) assert.ok(!lossesFor(feed).includes("heat"), "the base tenant does not measure heat");
+});
+
+test("the module sits under Capacity and names its groups screen from the tenant", () => {
+  assert.equal(capacityModule.navGroup, "Capacity");
+  assert.equal(capacityModule.enabledBy, "capacity");
+  const groups = capacityModule.screens.find((s) => s.href === "/capacity/groups");
+  assert.equal(groups.labelFrom, "groupLabel");
+  assert.ok(capacityModule.guardrails.some((g) => /person/.test(g)));
+});
