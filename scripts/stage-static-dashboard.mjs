@@ -17,6 +17,7 @@
 
 import { copyFileSync, mkdirSync, rmSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -36,6 +37,34 @@ const FILES = [
   ["model/data/outputs/dashboard_feed.hospitality.js", "model/data/outputs/dashboard_feed.hospitality.js"],
 ];
 
+/*
+  The feeds go out with their per-person sections removed.
+
+  The pipeline's feed carries one record per employee (`individuals`) and a
+  per-employee work list (`intervention_queue`). The dashboard no longer
+  shows either: the product reports on crews, teams and other groups only,
+  never a health-based score for a person. Hiding the screen is not enough,
+  because a staged feed is a file anyone can open, so the records are taken
+  out of the copy the browser loads. The source feed is left as it is for the
+  pipeline.
+*/
+const FEED = /dashboard_feed(\.[a-z]+)?\.js$/;
+const PER_PERSON = ["individuals", "intervention_queue"];
+
+function aggregateFeed(src) {
+  const sandbox = { window: {} };
+  vm.runInNewContext(readFileSync(src, "utf8"), sandbox);
+  const feed = sandbox.window.WELO_FEED;
+  if (!feed || typeof feed !== "object") {
+    throw new Error(`stage-static-dashboard: ${src} did not set window.WELO_FEED.`);
+  }
+  for (const key of PER_PERSON) delete feed[key];
+  return (
+    "// Staged by scripts/stage-static-dashboard.mjs: aggregate sections only.\n" +
+    `window.WELO_FEED = ${JSON.stringify(feed)};\n`
+  );
+}
+
 rmSync(DEST, { recursive: true, force: true });
 
 let copied = 0;
@@ -48,7 +77,8 @@ for (const [from, to] of FILES) {
   }
   const dst = join(DEST, to);
   mkdirSync(dirname(dst), { recursive: true });
-  copyFileSync(src, dst);
+  if (FEED.test(from)) writeFileSync(dst, aggregateFeed(src));
+  else copyFileSync(src, dst);
   copied++;
 }
 

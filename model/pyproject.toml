@@ -43,7 +43,7 @@ vertex = [
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["welo_inference*", "welo_pipeline*"]
+include = ["welo_inference*", "welo_pipeline*", "capacity*"]
 
 # agent_prompts.json is the shared source of truth for the agent system prompts
 # (also read by the Next.js route), so it must ship with the package, not just

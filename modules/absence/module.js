@@ -16,6 +16,8 @@ export const absenceModule = {
   summary:
     "Predicted absence, fatigue and cost exposure across the covered workforce, with live what-if scoring against the trained model.",
   enabledBy: "absence",
+  // The navigation group its screens sit in; see getNavigation in manifest.js.
+  navGroup: "Drivers",
   home: "/absence",
   screens: [
     { href: "/absence", label: "Portfolio and cohorts" },

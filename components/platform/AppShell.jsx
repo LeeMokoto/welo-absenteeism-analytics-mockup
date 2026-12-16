@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CurrencyProvider, CurrencyToggle } from "./Currency";
@@ -78,12 +79,12 @@ export default function AppShell({ manifest, navigation, session, rate, tenants 
   setTenantScope(t.key);
 
   return (
-    <CurrencyProvider rate={rate}>
+    <CurrencyProvider rate={rate} initial={t.currency} scope={t.key}>
     <div className={"shell" + (t.quietNotes ? " quiet-notes" : "")}>
       <header className="shell-header">
         <div className="shell-brand">
           <Link href="/" className="shell-mark">welo.</Link>
-          <span className="shell-product">Workforce Health Platform</span>
+          <span className="shell-product">Workforce Capacity Platform</span>
         </div>
         <div className="shell-tenant">
           <span className="shell-tenant-name">{t.name}</span>
@@ -104,16 +105,27 @@ export default function AppShell({ manifest, navigation, session, rate, tenants 
 
       <div className="shell-body">
         <nav className="shell-nav" aria-label="Platform navigation">
-          {navigation.map((group) => (
-            <div key={group.section} className="nav-group">
-              <div className="nav-section">{group.section}</div>
-              {group.items.map((item) => (
-                <NavLink key={item.href} item={item} active={isActive(item.href)} />
-              ))}
-            </div>
-          ))}
+          {navigation.map((group) => {
+            // Head each module's screens only where the group holds more
+            // than one module; a lone module needs no second heading.
+            const modules = new Set(group.items.map((item) => item.module).filter(Boolean));
+            return (
+              <div key={group.section} className="nav-group">
+                <div className="nav-section">{group.section}</div>
+                {group.items.map((item, i) => (
+                  <Fragment key={item.href}>
+                    {modules.size > 1 && item.module && item.module !== group.items[i - 1]?.module ? (
+                      <div className="nav-module">{item.module}</div>
+                    ) : null}
+                    <NavLink item={item} active={isActive(item.href)} />
+                  </Fragment>
+                ))}
+              </div>
+            );
+          })}
           <div className="nav-foot">
-            Cohorts under {manifest.suppressionThreshold} are suppressed across every view.
+            Groups under {manifest.suppressionThreshold} people are suppressed across every view.
+            {t.privacyNote ? <> {t.privacyNote}</> : null}
           </div>
         </nav>
 

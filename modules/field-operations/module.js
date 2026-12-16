@@ -24,6 +24,8 @@ export const fieldOperationsModule = {
   summary:
     "Crew and standby cover for the next two weeks, the overtime it costs, and the health causes behind it, by region and depot.",
   enabledBy: "fieldOperations",
+  // The navigation group its screens sit in; see getNavigation in manifest.js.
+  navGroup: "Drivers",
   home: "/field",
   screens: [
     { href: "/field", label: "Crew and standby cover" },

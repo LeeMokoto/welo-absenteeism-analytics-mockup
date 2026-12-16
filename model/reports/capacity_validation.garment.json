@@ -1,0 +1,142 @@
+{
+  "rows": 1197,
+  "crews": 24,
+  "days": 59,
+  "period": [
+    "2015-01-01",
+    "2015-03-11"
+  ],
+  "drivers_measured": [
+    "absence",
+    "disruption",
+    "fatigue"
+  ],
+  "params": {
+    "overtime_allowance_h": 2.0,
+    "fatigue_loss_per_excess_h": 0.0,
+    "fatigue_loss_by_department": {
+      "finishing": 0.0215
+    },
+    "fatigue_loss_cap": 0.25,
+    "fatigue_score_reference": 50.0,
+    "fatigue_loss_per_score_point": 0.0,
+    "heat_threshold_c": 26.6,
+    "heat_loss_per_degree": 0.02,
+    "heat_loss_cap": 0.3
+  },
+  "calibration": {
+    "applied": true,
+    "by_department": {
+      "finishing": {
+        "relative_effect_per_excess_h": -0.0215,
+        "ci90_relative": [
+          -0.0317,
+          -0.0069
+        ],
+        "applied": true,
+        "reason": "Overtime above the allowance reduced per-worker efficiency across the whole interval."
+      },
+      "sewing": {
+        "relative_effect_per_excess_h": -0.0108,
+        "ci90_relative": [
+          -0.0291,
+          0.0125
+        ],
+        "applied": false,
+        "reason": "The interval includes no loss, so this department's fatigue slope stays at zero."
+      }
+    }
+  },
+  "loss_share_of_planned_minutes": {
+    "absence_minutes": 0.0193,
+    "fatigue_minutes": 0.0043,
+    "heat_minutes": 0.0,
+    "presenteeism_minutes": 0.0,
+    "disruption_minutes": 0.0011
+  },
+  "mean_capacity_ratio": 0.9656,
+  "driver_effects": {
+    "finishing": {
+      "rows": 506,
+      "crews": 12,
+      "mean_efficiency": 0.753,
+      "effects": {
+        "shortfall_share": {
+          "per_unit": -0.1129,
+          "ci90": [
+            -0.3553,
+            0.0469
+          ],
+          "relative_per_unit": -0.1499
+        },
+        "excess_overtime_h": {
+          "per_unit": -0.0162,
+          "ci90": [
+            -0.0239,
+            -0.0052
+          ],
+          "relative_per_unit": -0.0215
+        }
+      },
+      "not_estimable": [
+        "disruption_share",
+        "style_changes"
+      ]
+    },
+    "sewing": {
+      "rows": 691,
+      "crews": 12,
+      "mean_efficiency": 0.722,
+      "effects": {
+        "shortfall_share": {
+          "per_unit": -0.2792,
+          "ci90": [
+            -0.6124,
+            -0.098
+          ],
+          "relative_per_unit": -0.3867
+        },
+        "excess_overtime_h": {
+          "per_unit": -0.0078,
+          "ci90": [
+            -0.021,
+            0.009
+          ],
+          "relative_per_unit": -0.0108
+        },
+        "disruption_share": {
+          "per_unit": -0.7016,
+          "ci90": [
+            -35.9656,
+            -0.5135
+          ],
+          "relative_per_unit": -0.9717
+        },
+        "style_changes": {
+          "per_unit": -0.0786,
+          "ci90": [
+            -0.0981,
+            -0.0568
+          ],
+          "relative_per_unit": -0.1089
+        }
+      },
+      "not_estimable": []
+    }
+  },
+  "capacity_vs_delivered_output": {
+    "within_crew_correlation": 0.2631,
+    "note": "Partly arithmetic: both measures scale with headcount. See driver_effects and forecast for the non-arithmetic evidence."
+  },
+  "forecast": {
+    "train_rows": 943,
+    "test_rows": 254,
+    "holdout_from": "2015-02-26",
+    "baseline_mae": 0.0991,
+    "health_drivers_mae": 0.0969,
+    "all_drivers_mae": 0.0953,
+    "health_drivers_mae_change_pct": -2.22,
+    "all_drivers_mae_change_pct": -3.83
+  },
+  "run_name": "capacity_garment_v1"
+}
