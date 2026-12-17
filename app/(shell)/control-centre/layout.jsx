@@ -13,7 +13,9 @@ import { getTenantManifest } from "@/lib/platform/tenantContext";
 */
 export default async function ControlCentreLayout({ children }) {
   const manifest = await getTenantManifest();
-  if (!manifest.modules.controlCentre) notFound();
+  // The cohort screens read the absence data, so a tenant without the absence
+  // module (a grower with only a capacity feed) does not get them.
+  if (!manifest.modules.controlCentre || !manifest.modules.absence) notFound();
 
   return (
     <div className="page">
