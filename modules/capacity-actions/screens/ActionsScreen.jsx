@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { scopedStorageKey } from "@/lib/platform/tenants";
+import { lossLabel } from "@/modules/capacity/format";
 import { dayMonth, hours } from "@/modules/capacity/format";
 
 /*
@@ -103,7 +104,9 @@ export default function ActionsScreen({ feed, tenant, canApprove, initial = null
                 <button key={a.key} type="button" className="cap-queue-item" aria-pressed={sel.key === a.key}
                   onClick={() => setPicked(a.key)}>
                   <span className="cap-queue-main">
-                    <span className="cap-queue-meta">{DRIVER[a.driver] || a.driver} · {a.site}</span>
+                    <span className="cap-queue-meta">
+                      {a.driver === "fatigue" ? lossLabel("fatigue", tenant) : DRIVER[a.driver] || a.driver} · {a.site}
+                    </span>
                     <span className="cap-queue-title">{a.title}</span>
                   </span>
                   <span className="cap-queue-side">
@@ -164,7 +167,7 @@ export default function ActionsScreen({ feed, tenant, canApprove, initial = null
               <Check ok>
                 {sel.checks.clinical === "none"
                   ? "Uses no clinical data"
-                  : "Uses no clinical data outside occupational health"}
+                  : `Uses no clinical data outside ${sel.checks.clinical}`}
               </Check>
             </ul>
           </div>

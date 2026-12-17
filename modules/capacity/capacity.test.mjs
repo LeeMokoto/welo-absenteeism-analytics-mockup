@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import { check } from "../../scripts/build-capacity-module-data.mjs";
-import { BANDS, band, dayLabel, dayMonth, hours, lossesFor, pct, points } from "./format.js";
+import { BANDS, band, dayLabel, dayMonth, hours, lossLabel, lossesFor, pct, points } from "./format.js";
 import capacityModule from "./module.js";
 
 /*
@@ -36,6 +36,23 @@ test("the Transport feed passes the build's check and carries hours of service",
   assert.deepEqual(check("transport", trFeed), []);
   assert.equal(trFeed.drivers.fatigue.variant, "duty-hours");
   assert.equal(trFeed.output_label, "On time vs plan");
+});
+
+const SV = fileURLToPath(new URL("../../model/data/outputs/capacity_feed.service.json", import.meta.url));
+const svFeed = existsSync(SV) ? JSON.parse(readFileSync(SV, "utf8")) : null;
+
+test("the Service feed passes the build's check and carries workload strain", { skip: !svFeed && "service feed not built" }, () => {
+  assert.deepEqual(check("service", svFeed), []);
+  assert.equal(svFeed.drivers.fatigue.variant, "strain");
+  assert.equal(svFeed.output_label, "Cases vs plan");
+  assert.equal(svFeed.notes.absence_other, "family responsibility and other");
+});
+
+test("the fatigue-type loss is named for the tenant's driver", () => {
+  assert.equal(lossLabel("fatigue", { driverVariant: "strain" }), "Workload strain");
+  assert.equal(lossLabel("fatigue", { driverVariant: "duty-hours" }), "Fatigue");
+  assert.equal(lossLabel("fatigue", null), "Fatigue");
+  assert.equal(lossLabel("absence", { driverVariant: "strain" }), "Absence");
 });
 
 test("temperatures follow the tenant's units", async () => {

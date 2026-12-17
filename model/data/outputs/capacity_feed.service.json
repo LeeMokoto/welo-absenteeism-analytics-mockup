@@ -1,0 +1,4333 @@
+{
+ "tenant": "service",
+ "name": "Demo Shared Services",
+ "synthetic": true,
+ "as_of": "2026-12-12",
+ "suppression_threshold": 5,
+ "cost_per_hour_rand": 210.0,
+ "cost_basis": "per loaded hour",
+ "output_label": "Cases vs plan",
+ "target_ratio": 0.86,
+ "sites": 6,
+ "crews": 52,
+ "crews_reportable": 51,
+ "drivers_measured": [
+  "absence",
+  "fatigue",
+  "presenteeism",
+  "disruption"
+ ],
+ "weather_source": null,
+ "notes": {
+  "disruption": "System outages and load-shedding",
+  "presenteeism": {
+   "pulse_month": "December",
+   "response_rate": 0.714,
+   "languages": "English, isiZulu or Afrikaans"
+  },
+  "fatigue": "Overtime, long night runs, backlog weeks",
+  "absence_other": "family responsibility and other"
+ },
+ "windows": {
+  "week": {
+   "label": "This week",
+   "start": "2026-12-06",
+   "end": "2026-12-12",
+   "planned_hours": 28500,
+   "effective_hours": 24501,
+   "capacity_ratio": 0.8597,
+   "losses": {
+    "absence": {
+     "hours": 1599,
+     "share": 0.0561
+    },
+    "fatigue": {
+     "hours": 717,
+     "share": 0.0251
+    },
+    "heat": {
+     "hours": 0,
+     "share": 0.0
+    },
+    "presenteeism": {
+     "hours": 1018,
+     "share": 0.0357
+    },
+    "disruption": {
+     "hours": 666,
+     "share": 0.0234
+    }
+   },
+   "health_loss_hours": 3334,
+   "previous_capacity_ratio": 0.8675,
+   "trend_points": -0.8,
+   "cost_rand": 700140,
+   "absence_split": {
+    "sick": 0.7725,
+    "other": 0.2275
+   },
+   "sites": [
+    {
+     "key": "claims",
+     "name": "Claims processing",
+     "crews": 8,
+     "capacity_ratio": 0.8341,
+     "absence": 0.0564,
+     "fatigue": 0.0445,
+     "presenteeism": 0.046,
+     "heat": 0.0,
+     "disruption": 0.0189,
+     "output_vs_plan": 1.049,
+     "output_unit": "cases closed in service level",
+     "trend_points": 3.3
+    },
+    {
+     "key": "inbound-night",
+     "name": "Inbound contact \u00b7 night",
+     "crews": 10,
+     "capacity_ratio": 0.8372,
+     "absence": 0.0709,
+     "fatigue": 0.0355,
+     "presenteeism": 0.0396,
+     "heat": 0.0,
+     "disruption": 0.0169,
+     "output_vs_plan": 0.9587,
+     "output_unit": "calls handled",
+     "trend_points": -0.7
+    },
+    {
+     "key": "onboarding",
+     "name": "Onboarding and KYC",
+     "crews": 7,
+     "capacity_ratio": 0.8402,
+     "absence": 0.0488,
+     "fatigue": 0.0415,
+     "presenteeism": 0.0215,
+     "heat": 0.0,
+     "disruption": 0.048,
+     "output_vs_plan": 1.0513,
+     "output_unit": "cases closed in service level",
+     "trend_points": -5.5
+    },
+    {
+     "key": "inbound-day",
+     "name": "Inbound contact \u00b7 day",
+     "crews": 13,
+     "capacity_ratio": 0.8677,
+     "absence": 0.053,
+     "fatigue": 0.0116,
+     "presenteeism": 0.0368,
+     "heat": 0.0,
+     "disruption": 0.031,
+     "output_vs_plan": 0.9978,
+     "output_unit": "calls handled",
+     "trend_points": -1.9
+    },
+    {
+     "key": "collections",
+     "name": "Collections",
+     "crews": 6,
+     "capacity_ratio": 0.8767,
+     "absence": 0.0707,
+     "fatigue": 0.0129,
+     "presenteeism": 0.0397,
+     "heat": 0.0,
+     "disruption": 0.0,
+     "output_vs_plan": 1.0252,
+     "output_unit": "calls handled",
+     "trend_points": 0.6
+    },
+    {
+     "key": "finance",
+     "name": "Finance operations",
+     "crews": 8,
+     "capacity_ratio": 0.9161,
+     "absence": 0.0391,
+     "fatigue": 0.0046,
+     "presenteeism": 0.028,
+     "heat": 0.0,
+     "disruption": 0.0122,
+     "output_vs_plan": 1.0182,
+     "output_unit": "cases closed in service level",
+     "trend_points": -0.2
+    }
+   ]
+  },
+  "four_weeks": {
+   "label": "4 weeks",
+   "start": "2026-11-15",
+   "end": "2026-12-12",
+   "planned_hours": 111061,
+   "effective_hours": 96577,
+   "capacity_ratio": 0.8696,
+   "losses": {
+    "absence": {
+     "hours": 5634,
+     "share": 0.0507
+    },
+    "fatigue": {
+     "hours": 2181,
+     "share": 0.0196
+    },
+    "heat": {
+     "hours": 0,
+     "share": 0.0
+    },
+    "presenteeism": {
+     "hours": 4003,
+     "share": 0.036
+    },
+    "disruption": {
+     "hours": 2665,
+     "share": 0.024
+    }
+   },
+   "health_loss_hours": 11819,
+   "previous_capacity_ratio": 0.8735,
+   "trend_points": -0.4,
+   "cost_rand": 2481990,
+   "absence_split": {
+    "sick": 0.7128,
+    "other": 0.2872
+   },
+   "sites": [
+    {
+     "key": "claims",
+     "name": "Claims processing",
+     "crews": 8,
+     "capacity_ratio": 0.8326,
+     "absence": 0.0544,
+     "fatigue": 0.0362,
+     "presenteeism": 0.0473,
+     "heat": 0.0,
+     "disruption": 0.0295,
+     "output_vs_plan": 1.0287,
+     "output_unit": "cases closed in service level",
+     "trend_points": -4.5
+    },
+    {
+     "key": "inbound-night",
+     "name": "Inbound contact \u00b7 night",
+     "crews": 10,
+     "capacity_ratio": 0.8353,
+     "absence": 0.0627,
+     "fatigue": 0.0356,
+     "presenteeism": 0.0393,
+     "heat": 0.0,
+     "disruption": 0.0271,
+     "output_vs_plan": 0.9585,
+     "output_unit": "calls handled",
+     "trend_points": -0.5
+    },
+    {
+     "key": "collections",
+     "name": "Collections",
+     "crews": 6,
+     "capacity_ratio": 0.8721,
+     "absence": 0.0565,
+     "fatigue": 0.0128,
+     "presenteeism": 0.0415,
+     "heat": 0.0,
+     "disruption": 0.017,
+     "output_vs_plan": 1.0253,
+     "output_unit": "calls handled",
+     "trend_points": 2.1
+    },
+    {
+     "key": "onboarding",
+     "name": "Onboarding and KYC",
+     "crews": 7,
+     "capacity_ratio": 0.8818,
+     "absence": 0.0461,
+     "fatigue": 0.0146,
+     "presenteeism": 0.0223,
+     "heat": 0.0,
+     "disruption": 0.0353,
+     "output_vs_plan": 1.0244,
+     "output_unit": "cases closed in service level",
+     "trend_points": -0.5
+    },
+    {
+     "key": "inbound-day",
+     "name": "Inbound contact \u00b7 day",
+     "crews": 13,
+     "capacity_ratio": 0.8882,
+     "absence": 0.0457,
+     "fatigue": 0.0112,
+     "presenteeism": 0.0352,
+     "heat": 0.0,
+     "disruption": 0.0197,
+     "output_vs_plan": 1.017,
+     "output_unit": "calls handled",
+     "trend_points": 0.5
+    },
+    {
+     "key": "finance",
+     "name": "Finance operations",
+     "crews": 8,
+     "capacity_ratio": 0.9074,
+     "absence": 0.0412,
+     "fatigue": 0.007,
+     "presenteeism": 0.0282,
+     "heat": 0.0,
+     "disruption": 0.0162,
+     "output_vs_plan": 1.0337,
+     "output_unit": "cases closed in service level",
+     "trend_points": 1.1
+    }
+   ]
+  },
+  "quarter": {
+   "label": "Quarter",
+   "start": "2026-09-13",
+   "end": "2026-12-12",
+   "planned_hours": 351933,
+   "effective_hours": 307574,
+   "capacity_ratio": 0.874,
+   "losses": {
+    "absence": {
+     "hours": 18456,
+     "share": 0.0524
+    },
+    "fatigue": {
+     "hours": 5983,
+     "share": 0.017
+    },
+    "heat": {
+     "hours": 0,
+     "share": 0.0
+    },
+    "presenteeism": {
+     "hours": 12600,
+     "share": 0.0358
+    },
+    "disruption": {
+     "hours": 7320,
+     "share": 0.0208
+    }
+   },
+   "health_loss_hours": 37039,
+   "previous_capacity_ratio": 0.8759,
+   "trend_points": -0.2,
+   "cost_rand": 7778190,
+   "absence_split": {
+    "sick": 0.7008,
+    "other": 0.2992
+   },
+   "sites": [
+    {
+     "key": "inbound-night",
+     "name": "Inbound contact \u00b7 night",
+     "crews": 10,
+     "capacity_ratio": 0.8386,
+     "absence": 0.0671,
+     "fatigue": 0.0349,
+     "presenteeism": 0.0395,
+     "heat": 0.0,
+     "disruption": 0.0199,
+     "output_vs_plan": 0.9673,
+     "output_unit": "calls handled",
+     "trend_points": 0.2
+    },
+    {
+     "key": "claims",
+     "name": "Claims processing",
+     "crews": 8,
+     "capacity_ratio": 0.8588,
+     "absence": 0.0517,
+     "fatigue": 0.0203,
+     "presenteeism": 0.0483,
+     "heat": 0.0,
+     "disruption": 0.0209,
+     "output_vs_plan": 1.0188,
+     "output_unit": "cases closed in service level",
+     "trend_points": -2.2
+    },
+    {
+     "key": "collections",
+     "name": "Collections",
+     "crews": 6,
+     "capacity_ratio": 0.8624,
+     "absence": 0.0649,
+     "fatigue": 0.0164,
+     "presenteeism": 0.0389,
+     "heat": 0.0,
+     "disruption": 0.0173,
+     "output_vs_plan": 1.0251,
+     "output_unit": "calls handled",
+     "trend_points": 1.1
+    },
+    {
+     "key": "inbound-day",
+     "name": "Inbound contact \u00b7 day",
+     "crews": 13,
+     "capacity_ratio": 0.8874,
+     "absence": 0.0434,
+     "fatigue": 0.0107,
+     "presenteeism": 0.0355,
+     "heat": 0.0,
+     "disruption": 0.0229,
+     "output_vs_plan": 1.0143,
+     "output_unit": "calls handled",
+     "trend_points": -0.9
+    },
+    {
+     "key": "onboarding",
+     "name": "Onboarding and KYC",
+     "crews": 7,
+     "capacity_ratio": 0.889,
+     "absence": 0.0509,
+     "fatigue": 0.0143,
+     "presenteeism": 0.0226,
+     "heat": 0.0,
+     "disruption": 0.0232,
+     "output_vs_plan": 1.032,
+     "output_unit": "cases closed in service level",
+     "trend_points": -0.2
+    },
+    {
+     "key": "finance",
+     "name": "Finance operations",
+     "crews": 8,
+     "capacity_ratio": 0.9042,
+     "absence": 0.0436,
+     "fatigue": 0.0068,
+     "presenteeism": 0.0274,
+     "heat": 0.0,
+     "disruption": 0.018,
+     "output_vs_plan": 1.0311,
+     "output_unit": "cases closed in service level",
+     "trend_points": 1.6
+    }
+   ]
+  }
+ },
+ "groups": {
+  "days": [
+   "2026-11-29",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-05",
+   "2026-12-06",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-12"
+  ],
+  "sites": [
+   {
+    "key": "claims",
+    "name": "Claims processing",
+    "capacity_ratio": 0.8176,
+    "crews": [
+     {
+      "name": "Team A",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       null,
+       0.8317,
+       0.7465,
+       0.8938,
+       0.8217,
+       0.5298,
+       0.8917,
+       null,
+       0.9004,
+       0.8227,
+       0.8177,
+       0.6467,
+       0.8941,
+       0.8924
+      ],
+      "capacity_ratio": 0.7984,
+      "losses": {
+       "absence": 0.0536,
+       "fatigue": 0.0456,
+       "heat": 0.0,
+       "presenteeism": 0.0533,
+       "disruption": 0.0492
+      },
+      "why": "2 backlog Saturdays in two weeks, about 12 h overtime a person in those weeks.",
+      "action": "Cap Saturday overtime and share the backlog"
+     },
+     {
+      "name": "Team B",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 12,
+      "unit": null,
+      "cells": [
+       null,
+       0.8988,
+       0.6848,
+       0.5201,
+       0.889,
+       0.8931,
+       0.8863,
+       null,
+       0.5298,
+       0.7736,
+       0.7673,
+       0.7692,
+       0.8902,
+       0.7852
+      ],
+      "capacity_ratio": 0.7658,
+      "losses": {
+       "absence": 0.0752,
+       "fatigue": 0.043,
+       "heat": 0.0,
+       "presenteeism": 0.0575,
+       "disruption": 0.0585
+      },
+      "why": "2 backlog Saturdays in two weeks, about 12 h overtime a person in those weeks.",
+      "action": "Cap Saturday overtime and share the backlog"
+     },
+     {
+      "name": "Team C",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       null,
+       0.8263,
+       0.7351,
+       0.7597,
+       0.835,
+       0.8945,
+       0.8837,
+       null,
+       0.9005,
+       0.8923,
+       0.8966,
+       0.896,
+       0.8208,
+       0.8934
+      ],
+      "capacity_ratio": 0.8491,
+      "losses": {
+       "absence": 0.035,
+       "fatigue": 0.046,
+       "heat": 0.0,
+       "presenteeism": 0.0565,
+       "disruption": 0.0134
+      },
+      "why": "2 backlog Saturdays in two weeks, about 12 h overtime a person in those weeks.",
+      "action": "Cap Saturday overtime and share the backlog"
+     },
+     {
+      "name": "Team D",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 12,
+      "unit": null,
+      "cells": [
+       null,
+       0.9076,
+       0.76,
+       0.8472,
+       0.7796,
+       0.9067,
+       0.9095,
+       null,
+       0.7768,
+       0.9193,
+       0.8379,
+       0.7705,
+       0.8468,
+       0.9067
+      ],
+      "capacity_ratio": 0.841,
+      "losses": {
+       "absence": 0.045,
+       "fatigue": 0.0446,
+       "heat": 0.0,
+       "presenteeism": 0.0436,
+       "disruption": 0.0258
+      },
+      "why": "2 backlog Saturdays in two weeks, about 12 h overtime a person in those weeks.",
+      "action": "Cap Saturday overtime and share the backlog"
+     },
+     {
+      "name": "Team E",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       null,
+       0.7604,
+       0.6964,
+       0.9081,
+       0.9146,
+       0.914,
+       0.9085,
+       null,
+       0.8362,
+       0.9177,
+       0.9087,
+       0.7609,
+       0.9217,
+       0.7945
+      ],
+      "capacity_ratio": 0.852,
+      "losses": {
+       "absence": 0.0527,
+       "fatigue": 0.0459,
+       "heat": 0.0,
+       "presenteeism": 0.0368,
+       "disruption": 0.0126
+      },
+      "why": "2 backlog Saturdays in two weeks, about 12 h overtime a person in those weeks.",
+      "action": "Cap Saturday overtime and share the backlog"
+     },
+     {
+      "name": "Team F",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 14,
+      "unit": null,
+      "cells": [
+       null,
+       0.6978,
+       0.7596,
+       0.6824,
+       0.9073,
+       0.9084,
+       0.917,
+       null,
+       0.8027,
+       0.8502,
+       0.8642,
+       0.8546,
+       0.8463,
+       0.9213
+      ],
+      "capacity_ratio": 0.8256,
+      "losses": {
+       "absence": 0.06,
+       "fatigue": 0.0466,
+       "heat": 0.0,
+       "presenteeism": 0.0386,
+       "disruption": 0.0293
+      },
+      "why": "2 backlog Saturdays in two weeks, about 12 h overtime a person in those weeks.",
+      "action": "Cap Saturday overtime and share the backlog"
+     },
+     {
+      "name": "Team G",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       null,
+       0.7738,
+       0.5067,
+       0.7725,
+       0.7716,
+       0.8991,
+       0.4774,
+       null,
+       0.7728,
+       0.9183,
+       0.9025,
+       0.8321,
+       0.5648,
+       0.9028
+      ],
+      "capacity_ratio": 0.7621,
+      "losses": {
+       "absence": 0.0804,
+       "fatigue": 0.0431,
+       "heat": 0.0,
+       "presenteeism": 0.0437,
+       "disruption": 0.0708
+      },
+      "why": "2 backlog Saturdays in two weeks, about 12 h overtime a person in those weeks.",
+      "action": "Cap Saturday overtime and share the backlog"
+     },
+     {
+      "name": "Team H",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 11,
+      "unit": null,
+      "cells": [
+       null,
+       0.7663,
+       0.7657,
+       0.917,
+       0.9156,
+       0.7798,
+       0.8124,
+       null,
+       0.915,
+       0.8453,
+       0.9114,
+       0.9182,
+       0.915,
+       0.6354
+      ],
+      "capacity_ratio": 0.8501,
+      "losses": {
+       "absence": 0.0466,
+       "fatigue": 0.0416,
+       "heat": 0.0,
+       "presenteeism": 0.0402,
+       "disruption": 0.0215
+      },
+      "why": "2 backlog Saturdays in two weeks, about 11 h overtime a person in those weeks.",
+      "action": "Cap Saturday overtime and share the backlog"
+     }
+    ]
+   },
+   {
+    "key": "inbound-night",
+    "name": "Inbound contact \u00b7 night",
+    "capacity_ratio": 0.8407,
+    "crews": [
+     {
+      "name": "Team A",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 12,
+      "unit": "Floor 4",
+      "cells": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       0.924,
+       0.9184,
+       0.7788,
+       0.5698,
+       0.9352,
+       0.834,
+       0.7507,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.812,
+      "losses": {
+       "absence": 0.0769,
+       "fatigue": 0.0401,
+       "heat": 0.0,
+       "presenteeism": 0.0383,
+       "disruption": 0.0327
+      },
+      "why": "7 nights in a row. Strain rises after night 5.",
+      "action": "Move to a rotating 4-night pattern"
+     },
+     {
+      "name": "Team B",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 15,
+      "unit": "Floor 4",
+      "cells": [
+       0.8741,
+       0.9289,
+       0.9151,
+       null,
+       null,
+       null,
+       0.8022,
+       0.858,
+       0.9265,
+       0.9108,
+       null,
+       null,
+       null,
+       0.7995
+      ],
+      "capacity_ratio": 0.8768,
+      "losses": {
+       "absence": 0.0475,
+       "fatigue": 0.0278,
+       "heat": 0.0,
+       "presenteeism": 0.048,
+       "disruption": 0.0
+      },
+      "why": "At-work impairment well above the function average in the December pulse.",
+      "action": "Offer the wellbeing service to this team"
+     },
+     {
+      "name": "Team C",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 11,
+      "unit": "Floor 4",
+      "cells": [
+       null,
+       null,
+       null,
+       null,
+       0.7668,
+       0.7587,
+       0.8238,
+       0.8234,
+       0.8324,
+       0.6855,
+       0.7951,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": 0.7819,
+      "losses": {
+       "absence": 0.1287,
+       "fatigue": 0.0389,
+       "heat": 0.0,
+       "presenteeism": 0.0505,
+       "disruption": 0.0
+      },
+      "why": "7 nights in a row. Strain rises after night 5.",
+      "action": "Move to a rotating 4-night pattern"
+     },
+     {
+      "name": "Team D",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 11,
+      "unit": "Floor 4",
+      "cells": [
+       0.8676,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0.8366,
+       0.8387,
+       0.8454,
+       0.8427,
+       0.921,
+       0.8361,
+       0.7391,
+       null
+      ],
+      "capacity_ratio": 0.8398,
+      "losses": {
+       "absence": 0.0743,
+       "fatigue": 0.0431,
+       "heat": 0.0,
+       "presenteeism": 0.0428,
+       "disruption": 0.0
+      },
+      "why": "7 nights in a row. Strain rises after night 5.",
+      "action": "Move to a rotating 4-night pattern"
+     },
+     {
+      "name": "Team E",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 15,
+      "unit": "Floor 4",
+      "cells": [
+       0.6679,
+       0.8724,
+       0.9291,
+       0.9302,
+       0.5943,
+       0.8968,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0.9272,
+       0.8137,
+       0.93
+      ],
+      "capacity_ratio": 0.8392,
+      "losses": {
+       "absence": 0.0353,
+       "fatigue": 0.036,
+       "heat": 0.0,
+       "presenteeism": 0.0384,
+       "disruption": 0.051
+      },
+      "why": "7 nights in a row. Strain rises after night 5.",
+      "action": "Move to a rotating 4-night pattern"
+     },
+     {
+      "name": "Team F",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 12,
+      "unit": "Floor 4",
+      "cells": [
+       null,
+       null,
+       null,
+       0.785,
+       0.8544,
+       0.9293,
+       0.7797,
+       null,
+       null,
+       null,
+       0.7368,
+       0.9196,
+       0.6578,
+       0.853
+      ],
+      "capacity_ratio": 0.8142,
+      "losses": {
+       "absence": 0.0571,
+       "fatigue": 0.0314,
+       "heat": 0.0,
+       "presenteeism": 0.0418,
+       "disruption": 0.0555
+      },
+      "why": "More outage time than the function average. Not a health loss.",
+      "action": "Check system incidents"
+     },
+     {
+      "name": "Team G",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 11,
+      "unit": "Floor 4",
+      "cells": [
+       null,
+       null,
+       0.8538,
+       0.6845,
+       0.7784,
+       0.9308,
+       null,
+       null,
+       null,
+       0.9297,
+       0.9274,
+       0.9237,
+       0.9329,
+       null
+      ],
+      "capacity_ratio": 0.8683,
+      "losses": {
+       "absence": 0.0425,
+       "fatigue": 0.0295,
+       "heat": 0.0,
+       "presenteeism": 0.0388,
+       "disruption": 0.0209
+      },
+      "why": "Steady schedule with little overtime.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Team H",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 11,
+      "unit": "Floor 4",
+      "cells": [
+       null,
+       0.9253,
+       0.9114,
+       0.9111,
+       0.7745,
+       0.9147,
+       0.9004,
+       0.8011,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0.6898
+      ],
+      "capacity_ratio": 0.8516,
+      "losses": {
+       "absence": 0.063,
+       "fatigue": 0.0433,
+       "heat": 0.0,
+       "presenteeism": 0.0421,
+       "disruption": 0.0
+      },
+      "why": "7 nights in a row. Strain rises after night 5.",
+      "action": "Move to a rotating 4-night pattern"
+     },
+     {
+      "name": "Team J",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 13,
+      "unit": "Floor 4",
+      "cells": [
+       0.9431,
+       null,
+       null,
+       null,
+       0.8754,
+       0.814,
+       0.9442,
+       0.8763,
+       null,
+       null,
+       null,
+       0.8126,
+       0.8012,
+       0.8721
+      ],
+      "capacity_ratio": 0.8648,
+      "losses": {
+       "absence": 0.0807,
+       "fatigue": 0.0294,
+       "heat": 0.0,
+       "presenteeism": 0.0251,
+       "disruption": 0.0
+      },
+      "why": "Absence above the function average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Team K",
+      "pattern": "Night shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 11,
+      "unit": "Floor 4",
+      "cells": [
+       0.6534,
+       0.7845,
+       0.7834,
+       0.9207,
+       0.8264,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0.8583,
+       0.9381,
+       0.8576,
+       0.9383
+      ],
+      "capacity_ratio": 0.8389,
+      "losses": {
+       "absence": 0.0746,
+       "fatigue": 0.037,
+       "heat": 0.0,
+       "presenteeism": 0.0282,
+       "disruption": 0.0212
+      },
+      "why": "7 nights in a row. Strain rises after night 5.",
+      "action": "Move to a rotating 4-night pattern"
+     }
+    ]
+   },
+   {
+    "key": "collections",
+    "name": "Collections",
+    "capacity_ratio": 0.8739,
+    "crews": [
+     {
+      "name": "Team A",
+      "pattern": "Evening shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 12,
+      "unit": "Floor 2",
+      "cells": [
+       null,
+       0.8005,
+       0.952,
+       0.7513,
+       0.8769,
+       0.9473,
+       null,
+       null,
+       0.8823,
+       0.9471,
+       0.9577,
+       0.9418,
+       0.9446,
+       null
+      ],
+      "capacity_ratio": 0.8979,
+      "losses": {
+       "absence": 0.0536,
+       "fatigue": 0.0185,
+       "heat": 0.0,
+       "presenteeism": 0.0301,
+       "disruption": 0.0
+      },
+      "why": "Strain above the function average.",
+      "action": "Review overtime with the team lead"
+     },
+     {
+      "name": "Team B",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 13,
+      "unit": "Floor 2",
+      "cells": [
+       null,
+       0.8097,
+       0.8559,
+       0.8651,
+       0.8633,
+       0.9278,
+       null,
+       null,
+       0.8702,
+       0.8077,
+       0.8038,
+       0.9233,
+       0.7451,
+       null
+      ],
+      "capacity_ratio": 0.8458,
+      "losses": {
+       "absence": 0.0887,
+       "fatigue": 0.0153,
+       "heat": 0.0,
+       "presenteeism": 0.0502,
+       "disruption": 0.0
+      },
+      "why": "Absence above the function average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Team C",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 12,
+      "unit": "Floor 2",
+      "cells": [
+       null,
+       0.8005,
+       0.9476,
+       0.9532,
+       0.8762,
+       0.8723,
+       null,
+       null,
+       0.8825,
+       0.8067,
+       0.9444,
+       0.8039,
+       0.8745,
+       null
+      ],
+      "capacity_ratio": 0.8747,
+      "losses": {
+       "absence": 0.0761,
+       "fatigue": 0.0113,
+       "heat": 0.0,
+       "presenteeism": 0.0379,
+       "disruption": 0.0
+      },
+      "why": "Steady schedule with little overtime.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Team D",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 12,
+      "unit": "Floor 2",
+      "cells": [
+       null,
+       0.9498,
+       0.8719,
+       0.8786,
+       0.8767,
+       0.8688,
+       null,
+       null,
+       0.8742,
+       0.8065,
+       0.9438,
+       0.803,
+       0.942,
+       null
+      ],
+      "capacity_ratio": 0.8803,
+      "losses": {
+       "absence": 0.0695,
+       "fatigue": 0.0069,
+       "heat": 0.0,
+       "presenteeism": 0.0433,
+       "disruption": 0.0
+      },
+      "why": "Steady schedule with little overtime.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Team E",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 10,
+      "unit": "Floor 2",
+      "cells": [
+       null,
+       0.864,
+       0.9564,
+       0.8685,
+       0.8685,
+       0.959,
+       null,
+       null,
+       0.8649,
+       0.959,
+       0.8727,
+       0.9504,
+       0.9443,
+       null
+      ],
+      "capacity_ratio": 0.9099,
+      "losses": {
+       "absence": 0.0468,
+       "fatigue": 0.0055,
+       "heat": 0.0,
+       "presenteeism": 0.0378,
+       "disruption": 0.0
+      },
+      "why": "Steady schedule with little overtime.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Team F",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 13,
+      "unit": "Floor 2",
+      "cells": [
+       null,
+       0.7866,
+       0.9375,
+       0.7623,
+       0.8779,
+       0.806,
+       null,
+       null,
+       0.8189,
+       0.8757,
+       0.8139,
+       0.8776,
+       0.9374,
+       null
+      ],
+      "capacity_ratio": 0.8481,
+      "losses": {
+       "absence": 0.0879,
+       "fatigue": 0.0168,
+       "heat": 0.0,
+       "presenteeism": 0.038,
+       "disruption": 0.0091
+      },
+      "why": "About 4.1 h overtime a person a week.",
+      "action": "Review overtime with the team lead"
+     }
+    ]
+   },
+   {
+    "key": "inbound-day",
+    "name": "Inbound contact \u00b7 day",
+    "capacity_ratio": 0.8773,
+    "crews": [
+     {
+      "name": "Team A",
+      "pattern": "Evening shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 15,
+      "unit": "Floor 3",
+      "cells": [
+       null,
+       0.8869,
+       0.844,
+       0.9001,
+       0.8958,
+       0.9517,
+       null,
+       null,
+       0.9632,
+       0.5777,
+       0.8937,
+       0.8967,
+       0.8935,
+       null
+      ],
+      "capacity_ratio": 0.8689,
+      "losses": {
+       "absence": 0.0619,
+       "fatigue": 0.0157,
+       "heat": 0.0,
+       "presenteeism": 0.0262,
+       "disruption": 0.0273
+      },
+      "why": "Colds and flu on floor 3: sick leave rising for 3 weeks.",
+      "action": "Let mildly ill staff work from home"
+     },
+     {
+      "name": "Team B",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 14,
+      "unit": "Floor 2",
+      "cells": [
+       null,
+       0.8884,
+       0.8755,
+       0.9388,
+       0.9471,
+       0.9367,
+       null,
+       null,
+       0.8776,
+       0.6502,
+       0.8874,
+       0.822,
+       0.8849,
+       null
+      ],
+      "capacity_ratio": 0.8708,
+      "losses": {
+       "absence": 0.0466,
+       "fatigue": 0.0103,
+       "heat": 0.0,
+       "presenteeism": 0.0445,
+       "disruption": 0.0279
+      },
+      "why": "At-work impairment well above the function average in the December pulse.",
+      "action": "Offer the wellbeing service to this team"
+     },
+     {
+      "name": "Team C",
+      "pattern": "Evening shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 13,
+      "unit": "Floor 3",
+      "cells": [
+       null,
+       0.9495,
+       0.9474,
+       0.8806,
+       0.8697,
+       0.8142,
+       null,
+       null,
+       0.9476,
+       0.9443,
+       0.9451,
+       0.5563,
+       0.8827,
+       null
+      ],
+      "capacity_ratio": 0.8723,
+      "losses": {
+       "absence": 0.0438,
+       "fatigue": 0.0158,
+       "heat": 0.0,
+       "presenteeism": 0.0358,
+       "disruption": 0.0323
+      },
+      "why": "More outage time than the function average. Not a health loss.",
+      "action": "Check system incidents"
+     },
+     {
+      "name": "Team D",
+      "pattern": "Evening shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 10,
+      "unit": "Floor 2",
+      "cells": [
+       null,
+       0.8456,
+       0.9377,
+       0.9422,
+       0.9453,
+       0.8567,
+       null,
+       null,
+       0.6218,
+       0.9414,
+       0.941,
+       0.8613,
+       0.8543,
+       null
+      ],
+      "capacity_ratio": 0.8732,
+      "losses": {
+       "absence": 0.0474,
+       "fatigue": 0.014,
+       "heat": 0.0,
+       "presenteeism": 0.0417,
+       "disruption": 0.0237
+      },
+      "why": "At-work impairment well above the function average in the December pulse.",
+      "action": "Offer the wellbeing service to this team"
+     },
+     {
+      "name": "Team E",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 15,
+      "unit": "Floor 3",
+      "cells": [
+       null,
+       0.5434,
+       0.8874,
+       0.9571,
+       0.892,
+       0.8866,
+       null,
+       null,
+       0.8888,
+       0.5593,
+       0.9466,
+       0.8943,
+       0.8295,
+       null
+      ],
+      "capacity_ratio": 0.827,
+      "losses": {
+       "absence": 0.0617,
+       "fatigue": 0.0112,
+       "heat": 0.0,
+       "presenteeism": 0.036,
+       "disruption": 0.064
+      },
+      "why": "Colds and flu on floor 3: sick leave rising for 3 weeks.",
+      "action": "Let mildly ill staff work from home"
+     },
+     {
+      "name": "Team F",
+      "pattern": "Evening shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 15,
+      "unit": "Floor 2",
+      "cells": [
+       null,
+       0.964,
+       0.9533,
+       0.7027,
+       0.8382,
+       0.7479,
+       null,
+       null,
+       0.9568,
+       0.8991,
+       0.742,
+       0.9579,
+       0.8826,
+       null
+      ],
+      "capacity_ratio": 0.863,
+      "losses": {
+       "absence": 0.0444,
+       "fatigue": 0.0142,
+       "heat": 0.0,
+       "presenteeism": 0.0285,
+       "disruption": 0.05
+      },
+      "why": "More outage time than the function average. Not a health loss.",
+      "action": "Check system incidents"
+     },
+     {
+      "name": "Team G",
+      "pattern": "Evening shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 12,
+      "unit": "Floor 3",
+      "cells": [
+       null,
+       0.9526,
+       0.8451,
+       0.9486,
+       0.8011,
+       0.8705,
+       null,
+       null,
+       0.9453,
+       0.4886,
+       0.9477,
+       0.8634,
+       0.8713,
+       null
+      ],
+      "capacity_ratio": 0.8478,
+      "losses": {
+       "absence": 0.0706,
+       "fatigue": 0.0112,
+       "heat": 0.0,
+       "presenteeism": 0.039,
+       "disruption": 0.0314
+      },
+      "why": "Colds and flu on floor 3: sick leave rising for 3 weeks.",
+      "action": "Let mildly ill staff work from home"
+     },
+     {
+      "name": "Team H",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 14,
+      "unit": "Floor 2",
+      "cells": [
+       null,
+       0.8439,
+       0.9557,
+       0.9534,
+       0.8933,
+       0.9525,
+       null,
+       null,
+       0.8786,
+       0.9548,
+       0.9446,
+       0.952,
+       0.9516,
+       null
+      ],
+      "capacity_ratio": 0.9273,
+      "losses": {
+       "absence": 0.0269,
+       "fatigue": 0.0104,
+       "heat": 0.0,
+       "presenteeism": 0.0354,
+       "disruption": 0.0
+      },
+      "why": "Steady schedule with little overtime.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Team J",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 14,
+      "unit": "Floor 3",
+      "cells": [
+       null,
+       0.9501,
+       0.8156,
+       0.9415,
+       0.8744,
+       0.8113,
+       null,
+       null,
+       0.8751,
+       0.9383,
+       0.8227,
+       0.9341,
+       0.9399,
+       null
+      ],
+      "capacity_ratio": 0.8888,
+      "losses": {
+       "absence": 0.0541,
+       "fatigue": 0.0073,
+       "heat": 0.0,
+       "presenteeism": 0.0498,
+       "disruption": 0.0
+      },
+      "why": "Colds and flu on floor 3: sick leave rising for 3 weeks.",
+      "action": "Let mildly ill staff work from home"
+     },
+     {
+      "name": "Team K",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 12,
+      "unit": "Floor 2",
+      "cells": [
+       null,
+       0.8713,
+       0.9445,
+       0.6234,
+       0.9409,
+       0.9366,
+       null,
+       null,
+       0.9341,
+       0.9329,
+       0.801,
+       0.8637,
+       0.9453,
+       null
+      ],
+      "capacity_ratio": 0.8777,
+      "losses": {
+       "absence": 0.0396,
+       "fatigue": 0.0089,
+       "heat": 0.0,
+       "presenteeism": 0.049,
+       "disruption": 0.0248
+      },
+      "why": "At-work impairment well above the function average in the December pulse.",
+      "action": "Offer the wellbeing service to this team"
+     },
+     {
+      "name": "Team L",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 10,
+      "unit": "Floor 3",
+      "cells": [
+       null,
+       0.8648,
+       0.9662,
+       0.9528,
+       0.9648,
+       0.954,
+       null,
+       null,
+       0.9627,
+       0.9609,
+       0.7866,
+       0.7147,
+       0.9607,
+       null
+      ],
+      "capacity_ratio": 0.905,
+      "losses": {
+       "absence": 0.0565,
+       "fatigue": 0.0067,
+       "heat": 0.0,
+       "presenteeism": 0.0318,
+       "disruption": 0.0
+      },
+      "why": "Colds and flu on floor 3: sick leave rising for 3 weeks.",
+      "action": "Let mildly ill staff work from home"
+     },
+     {
+      "name": "Team M",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 12,
+      "unit": "Floor 2",
+      "cells": [
+       null,
+       0.8857,
+       0.9503,
+       0.7144,
+       0.952,
+       0.9407,
+       null,
+       null,
+       0.9484,
+       0.7818,
+       0.9536,
+       0.8789,
+       0.8754,
+       null
+      ],
+      "capacity_ratio": 0.8877,
+      "losses": {
+       "absence": 0.0312,
+       "fatigue": 0.0135,
+       "heat": 0.0,
+       "presenteeism": 0.0338,
+       "disruption": 0.0339
+      },
+      "why": "More outage time than the function average. Not a health loss.",
+      "action": "Check system incidents"
+     },
+     {
+      "name": "Team N",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 14,
+      "unit": "Floor 3",
+      "cells": [
+       null,
+       0.9524,
+       0.7785,
+       0.9009,
+       0.9644,
+       0.9682,
+       null,
+       null,
+       0.9018,
+       0.843,
+       0.9009,
+       0.902,
+       0.9583,
+       null
+      ],
+      "capacity_ratio": 0.9054,
+      "losses": {
+       "absence": 0.0598,
+       "fatigue": 0.0071,
+       "heat": 0.0,
+       "presenteeism": 0.0277,
+       "disruption": 0.0
+      },
+      "why": "Colds and flu on floor 3: sick leave rising for 3 weeks.",
+      "action": "Let mildly ill staff work from home"
+     }
+    ]
+   },
+   {
+    "key": "onboarding",
+    "name": "Onboarding and KYC",
+    "capacity_ratio": 0.8648,
+    "crews": [
+     {
+      "name": "Team A",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 13,
+      "unit": null,
+      "cells": [
+       null,
+       0.9702,
+       0.9705,
+       0.9681,
+       0.9703,
+       0.8195,
+       null,
+       null,
+       0.74,
+       0.8309,
+       0.81,
+       0.9419,
+       0.9231,
+       0.5498
+      ],
+      "capacity_ratio": 0.8736,
+      "losses": {
+       "absence": 0.0252,
+       "fatigue": 0.0258,
+       "heat": 0.0,
+       "presenteeism": 0.0239,
+       "disruption": 0.0515
+      },
+      "why": "About 7.0 h overtime a person a week.",
+      "action": "Review overtime with the team lead"
+     },
+     {
+      "name": "Team B",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 14,
+      "unit": null,
+      "cells": [
+       null,
+       0.8661,
+       0.9125,
+       0.91,
+       0.9737,
+       0.768,
+       null,
+       null,
+       0.9381,
+       0.8213,
+       0.9346,
+       0.9379,
+       0.8278,
+       0.7868
+      ],
+      "capacity_ratio": 0.8832,
+      "losses": {
+       "absence": 0.0432,
+       "fatigue": 0.0243,
+       "heat": 0.0,
+       "presenteeism": 0.0195,
+       "disruption": 0.0298
+      },
+      "why": "About 6.2 h overtime a person a week.",
+      "action": "Review overtime with the team lead"
+     },
+     {
+      "name": "Team C",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       null,
+       0.9598,
+       0.9588,
+       0.79,
+       0.9632,
+       0.8074,
+       null,
+       null,
+       0.7498,
+       0.9266,
+       0.6073,
+       0.921,
+       0.8404,
+       0.7716
+      ],
+      "capacity_ratio": 0.8456,
+      "losses": {
+       "absence": 0.026,
+       "fatigue": 0.0231,
+       "heat": 0.0,
+       "presenteeism": 0.0353,
+       "disruption": 0.0699
+      },
+      "why": "About 6.4 h overtime a person a week.",
+      "action": "Review overtime with the team lead"
+     },
+     {
+      "name": "Team D",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 13,
+      "unit": null,
+      "cells": [
+       null,
+       0.9123,
+       0.9128,
+       0.9786,
+       0.9781,
+       0.7694,
+       null,
+       null,
+       0.9436,
+       0.8747,
+       0.8802,
+       0.8734,
+       0.9431,
+       0.7881
+      ],
+      "capacity_ratio": 0.9,
+      "losses": {
+       "absence": 0.0399,
+       "fatigue": 0.0253,
+       "heat": 0.0,
+       "presenteeism": 0.0147,
+       "disruption": 0.0201
+      },
+      "why": "About 6.3 h overtime a person a week.",
+      "action": "Review overtime with the team lead"
+     },
+     {
+      "name": "Team E",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       null,
+       0.8789,
+       0.7987,
+       0.974,
+       0.9669,
+       0.7377,
+       null,
+       null,
+       0.928,
+       0.8476,
+       0.7767,
+       0.8508,
+       0.9338,
+       0.7835
+      ],
+      "capacity_ratio": 0.8636,
+      "losses": {
+       "absence": 0.0594,
+       "fatigue": 0.0266,
+       "heat": 0.0,
+       "presenteeism": 0.0232,
+       "disruption": 0.0273
+      },
+      "why": "About 6.8 h overtime a person a week.",
+      "action": "Review overtime with the team lead"
+     },
+     {
+      "name": "Team F",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 12,
+      "unit": null,
+      "cells": [
+       null,
+       0.8138,
+       0.8886,
+       0.8947,
+       0.8956,
+       0.7544,
+       null,
+       null,
+       0.667,
+       0.7248,
+       0.8599,
+       0.711,
+       0.8713,
+       0.7781
+      ],
+      "capacity_ratio": 0.805,
+      "losses": {
+       "absence": 0.0775,
+       "fatigue": 0.0239,
+       "heat": 0.0,
+       "presenteeism": 0.0245,
+       "disruption": 0.0691
+      },
+      "why": "About 6.7 h overtime a person a week.",
+      "action": "Review overtime with the team lead"
+     },
+     {
+      "name": "Team G",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       null,
+       0.9885,
+       0.7969,
+       0.9796,
+       0.9839,
+       0.8339,
+       null,
+       null,
+       0.7849,
+       0.9448,
+       0.8584,
+       0.9415,
+       0.7853,
+       0.6781
+      ],
+      "capacity_ratio": 0.8751,
+      "losses": {
+       "absence": 0.0668,
+       "fatigue": 0.024,
+       "heat": 0.0,
+       "presenteeism": 0.0141,
+       "disruption": 0.02
+      },
+      "why": "About 6.4 h overtime a person a week.",
+      "action": "Review overtime with the team lead"
+     }
+    ]
+   },
+   {
+    "key": "finance",
+    "name": "Finance operations",
+    "capacity_ratio": 0.9158,
+    "crews": [
+     {
+      "name": "Team A",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 14,
+      "unit": null,
+      "cells": [
+       null,
+       0.9107,
+       0.9755,
+       0.9741,
+       0.8736,
+       0.9758,
+       null,
+       null,
+       0.971,
+       0.9023,
+       0.6485,
+       0.9758,
+       0.8436,
+       null
+      ],
+      "capacity_ratio": 0.9047,
+      "losses": {
+       "absence": 0.0275,
+       "fatigue": 0.0035,
+       "heat": 0.0,
+       "presenteeism": 0.0235,
+       "disruption": 0.0408
+      },
+      "why": "More outage time than the function average. Not a health loss.",
+      "action": "Check system incidents"
+     },
+     {
+      "name": "Team B",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       null,
+       0.8797,
+       0.9534,
+       0.947,
+       0.952,
+       0.9507,
+       null,
+       null,
+       0.8634,
+       0.9614,
+       0.9542,
+       0.956,
+       0.9531,
+       null
+      ],
+      "capacity_ratio": 0.936,
+      "losses": {
+       "absence": 0.0193,
+       "fatigue": 0.0077,
+       "heat": 0.0,
+       "presenteeism": 0.0369,
+       "disruption": 0.0
+      },
+      "why": "At-work impairment well above the function average in the December pulse.",
+      "action": "Offer the wellbeing service to this team"
+     },
+     {
+      "name": "Team C",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       null,
+       0.891,
+       0.8765,
+       0.9695,
+       0.9627,
+       0.9629,
+       null,
+       null,
+       0.8781,
+       0.9641,
+       0.8756,
+       0.9735,
+       0.972,
+       null
+      ],
+      "capacity_ratio": 0.9313,
+      "losses": {
+       "absence": 0.0381,
+       "fatigue": 0.007,
+       "heat": 0.0,
+       "presenteeism": 0.0236,
+       "disruption": 0.0
+      },
+      "why": "Steady schedule with little overtime.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Team D",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       null,
+       0.7834,
+       0.8587,
+       0.9471,
+       0.9526,
+       0.6671,
+       null,
+       null,
+       0.8587,
+       0.9485,
+       0.8642,
+       0.8578,
+       0.7784,
+       null
+      ],
+      "capacity_ratio": 0.8492,
+      "losses": {
+       "absence": 0.0842,
+       "fatigue": 0.0043,
+       "heat": 0.0,
+       "presenteeism": 0.0432,
+       "disruption": 0.0191
+      },
+      "why": "Absence above the function average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Team E",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       null,
+       0.9749,
+       0.9699,
+       0.8858,
+       0.8846,
+       0.7939,
+       null,
+       null,
+       0.8806,
+       0.9779,
+       0.8819,
+       0.9775,
+       0.9737,
+       null
+      ],
+      "capacity_ratio": 0.9187,
+      "losses": {
+       "absence": 0.0569,
+       "fatigue": 0.0038,
+       "heat": 0.0,
+       "presenteeism": 0.0205,
+       "disruption": 0.0
+      },
+      "why": "Absence above the function average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Team F",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 10,
+      "unit": null,
+      "cells": [
+       null,
+       0.9607,
+       0.9653,
+       0.9619,
+       0.9602,
+       0.8738,
+       null,
+       null,
+       0.7919,
+       0.9653,
+       0.9653,
+       0.9533,
+       0.9533,
+       null
+      ],
+      "capacity_ratio": 0.9337,
+      "losses": {
+       "absence": 0.0288,
+       "fatigue": 0.004,
+       "heat": 0.0,
+       "presenteeism": 0.0334,
+       "disruption": 0.0
+      },
+      "why": "Steady schedule with little overtime.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Team G",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 12,
+      "unit": null,
+      "cells": [
+       null,
+       0.8972,
+       0.8964,
+       0.8882,
+       0.9696,
+       0.9694,
+       null,
+       null,
+       0.8946,
+       0.9726,
+       0.9732,
+       0.9705,
+       0.9661,
+       null
+      ],
+      "capacity_ratio": 0.9387,
+      "losses": {
+       "absence": 0.0321,
+       "fatigue": 0.0034,
+       "heat": 0.0,
+       "presenteeism": 0.0257,
+       "disruption": 0.0
+      },
+      "why": "Steady schedule with little overtime.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Team H",
+      "pattern": "Day shift",
+      "suppressed": true
+     }
+    ]
+   }
+  ]
+ },
+ "opportunities": [
+  {
+   "key": "open-presenteeism-backlog",
+   "driver": "presenteeism",
+   "site": "claims",
+   "title": "Claims processing teams report the most stress, after 3 backlog weeks with Saturday overtime",
+   "action": "Cap Saturday overtime and rotate backlog work across back office teams",
+   "crews": 8,
+   "owner": "Claims processing manager",
+   "recoverable_hours_month": 340,
+   "recoverable_range": [
+    280,
+    390
+   ],
+   "start": "2026-12-14",
+   "site_name": "Claims processing"
+  },
+  {
+   "key": "open-strain-nights",
+   "driver": "fatigue",
+   "site": "inbound-night",
+   "title": "6 of the 10 night contact teams work more than 5 nights in a row",
+   "action": "Move the 6 night teams on long runs to a rotating 4-night pattern from 14 December",
+   "crews": 6,
+   "owner": "Contact centre manager",
+   "recoverable_hours_month": 190,
+   "recoverable_range": [
+    90,
+    300
+   ],
+   "start": "2026-12-14",
+   "site_name": "Inbound contact \u00b7 night"
+  },
+  {
+   "key": "open-absence-floor",
+   "driver": "absence",
+   "site": "inbound-day",
+   "title": "Sick leave among inbound contact day teams on floor 3 is up 1.0 points over 3 weeks, with colds and flu high in the December pulse",
+   "action": "Let mildly ill staff work from home instead of coming in",
+   "crews": 7,
+   "owner": "Contact centre manager",
+   "recoverable_hours_month": 190,
+   "recoverable_range": [
+    150,
+    240
+   ],
+   "start": "2026-12-14",
+   "site_name": "Inbound contact \u00b7 day"
+  }
+ ],
+ "recoverable_hours_month": 720,
+ "action_horizon": "a month",
+ "forecast": {
+  "start": "2026-12-13",
+  "end": "2026-12-26",
+  "target": 0.86,
+  "days": [
+   {
+    "date": "2026-12-13",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-14",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-15",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-16",
+    "holiday": true
+   },
+   {
+    "date": "2026-12-17",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-18",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-19",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-20",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-21",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-22",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-23",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-24",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-25",
+    "holiday": true
+   },
+   {
+    "date": "2026-12-26",
+    "holiday": true
+   }
+  ],
+  "sites": {
+   "all": {
+    "name": "All sites",
+    "planned": [
+     {
+      "ratio": 0.8544,
+      "low": 0.7964,
+      "high": 0.9011,
+      "planned_hours": 569
+     },
+     {
+      "ratio": 0.8638,
+      "low": 0.8404,
+      "high": 0.8845,
+      "planned_hours": 5061
+     },
+     {
+      "ratio": 0.8717,
+      "low": 0.8546,
+      "high": 0.8887,
+      "planned_hours": 5240
+     },
+     {
+      "ratio": 0.8333,
+      "low": 0.7862,
+      "high": 0.8771,
+      "planned_hours": 669
+     },
+     {
+      "ratio": 0.8593,
+      "low": 0.8423,
+      "high": 0.878,
+      "planned_hours": 5344
+     },
+     {
+      "ratio": 0.8698,
+      "low": 0.8496,
+      "high": 0.8869,
+      "planned_hours": 5318
+     },
+     {
+      "ratio": 0.8321,
+      "low": 0.7968,
+      "high": 0.8662,
+      "planned_hours": 1113
+     },
+     {
+      "ratio": 0.8374,
+      "low": 0.7836,
+      "high": 0.8891,
+      "planned_hours": 544
+     },
+     {
+      "ratio": 0.8661,
+      "low": 0.8449,
+      "high": 0.8858,
+      "planned_hours": 5052
+     },
+     {
+      "ratio": 0.8801,
+      "low": 0.8596,
+      "high": 0.8976,
+      "planned_hours": 5155
+     },
+     {
+      "ratio": 0.8825,
+      "low": 0.8629,
+      "high": 0.9,
+      "planned_hours": 5016
+     },
+     {
+      "ratio": 0.8826,
+      "low": 0.864,
+      "high": 0.8996,
+      "planned_hours": 5199
+     },
+     {
+      "ratio": 0.8436,
+      "low": 0.7922,
+      "high": 0.8928,
+      "planned_hours": 679
+     },
+     {
+      "ratio": 0.844,
+      "low": 0.7923,
+      "high": 0.8905,
+      "planned_hours": 677
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.8544,
+      "low": 0.7964,
+      "high": 0.9011,
+      "planned_hours": 569
+     },
+     {
+      "ratio": 0.8728,
+      "low": 0.8494,
+      "high": 0.8916,
+      "planned_hours": 5267
+     },
+     {
+      "ratio": 0.8835,
+      "low": 0.8641,
+      "high": 0.9004,
+      "planned_hours": 5128
+     },
+     {
+      "ratio": 0.8464,
+      "low": 0.7775,
+      "high": 0.899,
+      "planned_hours": 318
+     },
+     {
+      "ratio": 0.8715,
+      "low": 0.8539,
+      "high": 0.8883,
+      "planned_hours": 5119
+     },
+     {
+      "ratio": 0.8806,
+      "low": 0.8608,
+      "high": 0.897,
+      "planned_hours": 5206
+     },
+     {
+      "ratio": 0.8454,
+      "low": 0.7996,
+      "high": 0.8802,
+      "planned_hours": 878
+     },
+     {
+      "ratio": 0.8495,
+      "low": 0.8031,
+      "high": 0.8961,
+      "planned_hours": 771
+     },
+     {
+      "ratio": 0.8692,
+      "low": 0.8484,
+      "high": 0.8876,
+      "planned_hours": 5270
+     },
+     {
+      "ratio": 0.8837,
+      "low": 0.8631,
+      "high": 0.9001,
+      "planned_hours": 5128
+     },
+     {
+      "ratio": 0.8865,
+      "low": 0.8672,
+      "high": 0.9036,
+      "planned_hours": 4862
+     },
+     {
+      "ratio": 0.8844,
+      "low": 0.8661,
+      "high": 0.9005,
+      "planned_hours": 5146
+     },
+     {
+      "ratio": 0.8464,
+      "low": 0.7963,
+      "high": 0.8932,
+      "planned_hours": 653
+     },
+     {
+      "ratio": 0.8466,
+      "low": 0.8066,
+      "high": 0.8918,
+      "planned_hours": 878
+     }
+    ]
+   },
+   "claims": {
+    "name": "Claims processing",
+    "planned": [
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8272,
+      "low": 0.7875,
+      "high": 0.8633,
+      "planned_hours": 919
+     },
+     {
+      "ratio": 0.8405,
+      "low": 0.8051,
+      "high": 0.8724,
+      "planned_hours": 915
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8235,
+      "low": 0.7824,
+      "high": 0.8621,
+      "planned_hours": 920
+     },
+     {
+      "ratio": 0.8318,
+      "low": 0.7915,
+      "high": 0.87,
+      "planned_hours": 917
+     },
+     {
+      "ratio": 0.8254,
+      "low": 0.7819,
+      "high": 0.8705,
+      "planned_hours": 462
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8635,
+      "low": 0.8201,
+      "high": 0.9011,
+      "planned_hours": 830
+     },
+     {
+      "ratio": 0.8822,
+      "low": 0.8435,
+      "high": 0.9145,
+      "planned_hours": 825
+     },
+     {
+      "ratio": 0.8812,
+      "low": 0.8427,
+      "high": 0.9155,
+      "planned_hours": 824
+     },
+     {
+      "ratio": 0.8749,
+      "low": 0.8362,
+      "high": 0.9194,
+      "planned_hours": 825
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8756,
+      "low": 0.8389,
+      "high": 0.9164,
+      "planned_hours": 861
+     },
+     {
+      "ratio": 0.8883,
+      "low": 0.8512,
+      "high": 0.9208,
+      "planned_hours": 857
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8736,
+      "low": 0.8302,
+      "high": 0.9101,
+      "planned_hours": 862
+     },
+     {
+      "ratio": 0.8806,
+      "low": 0.8392,
+      "high": 0.919,
+      "planned_hours": 858
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8685,
+      "low": 0.8254,
+      "high": 0.9079,
+      "planned_hours": 862
+     },
+     {
+      "ratio": 0.8867,
+      "low": 0.8477,
+      "high": 0.921,
+      "planned_hours": 857
+     },
+     {
+      "ratio": 0.8869,
+      "low": 0.8481,
+      "high": 0.9215,
+      "planned_hours": 856
+     },
+     {
+      "ratio": 0.8808,
+      "low": 0.8434,
+      "high": 0.9265,
+      "planned_hours": 857
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ]
+   },
+   "inbound-night": {
+    "name": "Inbound contact \u00b7 night",
+    "planned": [
+     {
+      "ratio": 0.8544,
+      "low": 0.7964,
+      "high": 0.9011,
+      "planned_hours": 569
+     },
+     {
+      "ratio": 0.8225,
+      "low": 0.771,
+      "high": 0.869,
+      "planned_hours": 485
+     },
+     {
+      "ratio": 0.8321,
+      "low": 0.7853,
+      "high": 0.8783,
+      "planned_hours": 686
+     },
+     {
+      "ratio": 0.8333,
+      "low": 0.7862,
+      "high": 0.8771,
+      "planned_hours": 669
+     },
+     {
+      "ratio": 0.8232,
+      "low": 0.779,
+      "high": 0.868,
+      "planned_hours": 761
+     },
+     {
+      "ratio": 0.8447,
+      "low": 0.7988,
+      "high": 0.8917,
+      "planned_hours": 755
+     },
+     {
+      "ratio": 0.8369,
+      "low": 0.7922,
+      "high": 0.8824,
+      "planned_hours": 651
+     },
+     {
+      "ratio": 0.8374,
+      "low": 0.7836,
+      "high": 0.8891,
+      "planned_hours": 544
+     },
+     {
+      "ratio": 0.8141,
+      "low": 0.7634,
+      "high": 0.868,
+      "planned_hours": 561
+     },
+     {
+      "ratio": 0.8269,
+      "low": 0.7739,
+      "high": 0.8685,
+      "planned_hours": 693
+     },
+     {
+      "ratio": 0.8415,
+      "low": 0.7885,
+      "high": 0.8911,
+      "planned_hours": 554
+     },
+     {
+      "ratio": 0.8541,
+      "low": 0.807,
+      "high": 0.8964,
+      "planned_hours": 678
+     },
+     {
+      "ratio": 0.8436,
+      "low": 0.7922,
+      "high": 0.8928,
+      "planned_hours": 679
+     },
+     {
+      "ratio": 0.844,
+      "low": 0.7923,
+      "high": 0.8905,
+      "planned_hours": 677
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.8544,
+      "low": 0.7964,
+      "high": 0.9011,
+      "planned_hours": 569
+     },
+     {
+      "ratio": 0.8322,
+      "low": 0.7789,
+      "high": 0.8806,
+      "planned_hours": 699
+     },
+     {
+      "ratio": 0.852,
+      "low": 0.8035,
+      "high": 0.8998,
+      "planned_hours": 581
+     },
+     {
+      "ratio": 0.8464,
+      "low": 0.7775,
+      "high": 0.899,
+      "planned_hours": 318
+     },
+     {
+      "ratio": 0.8295,
+      "low": 0.7741,
+      "high": 0.8804,
+      "planned_hours": 546
+     },
+     {
+      "ratio": 0.8546,
+      "low": 0.8086,
+      "high": 0.8964,
+      "planned_hours": 652
+     },
+     {
+      "ratio": 0.8454,
+      "low": 0.7996,
+      "high": 0.8802,
+      "planned_hours": 878
+     },
+     {
+      "ratio": 0.8495,
+      "low": 0.8031,
+      "high": 0.8961,
+      "planned_hours": 771
+     },
+     {
+      "ratio": 0.837,
+      "low": 0.7943,
+      "high": 0.8839,
+      "planned_hours": 698
+     },
+     {
+      "ratio": 0.8407,
+      "low": 0.7841,
+      "high": 0.8814,
+      "planned_hours": 582
+     },
+     {
+      "ratio": 0.8532,
+      "low": 0.783,
+      "high": 0.9018,
+      "planned_hours": 317
+     },
+     {
+      "ratio": 0.8525,
+      "low": 0.7917,
+      "high": 0.9005,
+      "planned_hours": 542
+     },
+     {
+      "ratio": 0.8464,
+      "low": 0.7963,
+      "high": 0.8932,
+      "planned_hours": 653
+     },
+     {
+      "ratio": 0.8466,
+      "low": 0.8066,
+      "high": 0.8918,
+      "planned_hours": 878
+     }
+    ]
+   },
+   "collections": {
+    "name": "Collections",
+    "planned": [
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8604,
+      "low": 0.8038,
+      "high": 0.9075,
+      "planned_hours": 672
+     },
+     {
+      "ratio": 0.8742,
+      "low": 0.8239,
+      "high": 0.9196,
+      "planned_hours": 669
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.852,
+      "low": 0.8009,
+      "high": 0.8942,
+      "planned_hours": 674
+     },
+     {
+      "ratio": 0.8681,
+      "low": 0.8183,
+      "high": 0.9059,
+      "planned_hours": 670
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.856,
+      "low": 0.8104,
+      "high": 0.8921,
+      "planned_hours": 673
+     },
+     {
+      "ratio": 0.8707,
+      "low": 0.8247,
+      "high": 0.9173,
+      "planned_hours": 669
+     },
+     {
+      "ratio": 0.8683,
+      "low": 0.8138,
+      "high": 0.9196,
+      "planned_hours": 668
+     },
+     {
+      "ratio": 0.8677,
+      "low": 0.8148,
+      "high": 0.9171,
+      "planned_hours": 668
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8604,
+      "low": 0.8038,
+      "high": 0.9075,
+      "planned_hours": 672
+     },
+     {
+      "ratio": 0.8742,
+      "low": 0.8239,
+      "high": 0.9196,
+      "planned_hours": 669
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.852,
+      "low": 0.8009,
+      "high": 0.8942,
+      "planned_hours": 674
+     },
+     {
+      "ratio": 0.8681,
+      "low": 0.8183,
+      "high": 0.9059,
+      "planned_hours": 670
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.856,
+      "low": 0.8104,
+      "high": 0.8921,
+      "planned_hours": 673
+     },
+     {
+      "ratio": 0.8707,
+      "low": 0.8247,
+      "high": 0.9173,
+      "planned_hours": 669
+     },
+     {
+      "ratio": 0.8683,
+      "low": 0.8138,
+      "high": 0.9196,
+      "planned_hours": 668
+     },
+     {
+      "ratio": 0.8677,
+      "low": 0.8148,
+      "high": 0.9171,
+      "planned_hours": 668
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ]
+   },
+   "inbound-day": {
+    "name": "Inbound contact \u00b7 day",
+    "planned": [
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8704,
+      "low": 0.833,
+      "high": 0.9043,
+      "planned_hours": 1548
+     },
+     {
+      "ratio": 0.876,
+      "low": 0.845,
+      "high": 0.9065,
+      "planned_hours": 1540
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8652,
+      "low": 0.8316,
+      "high": 0.8941,
+      "planned_hours": 1551
+     },
+     {
+      "ratio": 0.8718,
+      "low": 0.8446,
+      "high": 0.9048,
+      "planned_hours": 1544
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8669,
+      "low": 0.8342,
+      "high": 0.8989,
+      "planned_hours": 1550
+     },
+     {
+      "ratio": 0.8827,
+      "low": 0.8524,
+      "high": 0.9155,
+      "planned_hours": 1539
+     },
+     {
+      "ratio": 0.8806,
+      "low": 0.8512,
+      "high": 0.9075,
+      "planned_hours": 1540
+     },
+     {
+      "ratio": 0.8823,
+      "low": 0.8478,
+      "high": 0.914,
+      "planned_hours": 1538
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.878,
+      "low": 0.8419,
+      "high": 0.911,
+      "planned_hours": 1542
+     },
+     {
+      "ratio": 0.8825,
+      "low": 0.8533,
+      "high": 0.9119,
+      "planned_hours": 1535
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8737,
+      "low": 0.8393,
+      "high": 0.903,
+      "planned_hours": 1544
+     },
+     {
+      "ratio": 0.8787,
+      "low": 0.8509,
+      "high": 0.9099,
+      "planned_hours": 1539
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8752,
+      "low": 0.8468,
+      "high": 0.9055,
+      "planned_hours": 1544
+     },
+     {
+      "ratio": 0.8886,
+      "low": 0.8579,
+      "high": 0.9207,
+      "planned_hours": 1534
+     },
+     {
+      "ratio": 0.8872,
+      "low": 0.8564,
+      "high": 0.9176,
+      "planned_hours": 1535
+     },
+     {
+      "ratio": 0.8888,
+      "low": 0.8565,
+      "high": 0.9192,
+      "planned_hours": 1533
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ]
+   },
+   "onboarding": {
+    "name": "Onboarding and KYC",
+    "planned": [
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.898,
+      "low": 0.8557,
+      "high": 0.9368,
+      "planned_hours": 735
+     },
+     {
+      "ratio": 0.9049,
+      "low": 0.8621,
+      "high": 0.9467,
+      "planned_hours": 732
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.9013,
+      "low": 0.858,
+      "high": 0.9395,
+      "planned_hours": 734
+     },
+     {
+      "ratio": 0.9083,
+      "low": 0.8713,
+      "high": 0.9478,
+      "planned_hours": 732
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8953,
+      "low": 0.8537,
+      "high": 0.9377,
+      "planned_hours": 735
+     },
+     {
+      "ratio": 0.9095,
+      "low": 0.8706,
+      "high": 0.9494,
+      "planned_hours": 732
+     },
+     {
+      "ratio": 0.9099,
+      "low": 0.8613,
+      "high": 0.9492,
+      "planned_hours": 731
+     },
+     {
+      "ratio": 0.9061,
+      "low": 0.8594,
+      "high": 0.9487,
+      "planned_hours": 732
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8914,
+      "low": 0.8483,
+      "high": 0.9324,
+      "planned_hours": 764
+     },
+     {
+      "ratio": 0.8978,
+      "low": 0.8529,
+      "high": 0.941,
+      "planned_hours": 761
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8934,
+      "low": 0.8465,
+      "high": 0.9341,
+      "planned_hours": 763
+     },
+     {
+      "ratio": 0.9012,
+      "low": 0.8624,
+      "high": 0.942,
+      "planned_hours": 761
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8879,
+      "low": 0.8467,
+      "high": 0.9322,
+      "planned_hours": 764
+     },
+     {
+      "ratio": 0.9035,
+      "low": 0.8663,
+      "high": 0.9344,
+      "planned_hours": 761
+     },
+     {
+      "ratio": 0.903,
+      "low": 0.854,
+      "high": 0.9434,
+      "planned_hours": 760
+     },
+     {
+      "ratio": 0.8992,
+      "low": 0.8543,
+      "high": 0.9328,
+      "planned_hours": 761
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ]
+   },
+   "finance": {
+    "name": "Finance operations",
+    "planned": [
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8935,
+      "low": 0.8504,
+      "high": 0.9328,
+      "planned_hours": 702
+     },
+     {
+      "ratio": 0.9049,
+      "low": 0.8682,
+      "high": 0.9413,
+      "planned_hours": 699
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8958,
+      "low": 0.8516,
+      "high": 0.9329,
+      "planned_hours": 703
+     },
+     {
+      "ratio": 0.9037,
+      "low": 0.8597,
+      "high": 0.9428,
+      "planned_hours": 699
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8877,
+      "low": 0.8426,
+      "high": 0.9394,
+      "planned_hours": 703
+     },
+     {
+      "ratio": 0.9027,
+      "low": 0.8632,
+      "high": 0.9425,
+      "planned_hours": 698
+     },
+     {
+      "ratio": 0.9054,
+      "low": 0.8665,
+      "high": 0.9423,
+      "planned_hours": 698
+     },
+     {
+      "ratio": 0.9079,
+      "low": 0.8692,
+      "high": 0.9459,
+      "planned_hours": 758
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8895,
+      "low": 0.8447,
+      "high": 0.9304,
+      "planned_hours": 729
+     },
+     {
+      "ratio": 0.8989,
+      "low": 0.8605,
+      "high": 0.9364,
+      "planned_hours": 726
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8907,
+      "low": 0.8489,
+      "high": 0.9292,
+      "planned_hours": 729
+     },
+     {
+      "ratio": 0.8977,
+      "low": 0.8545,
+      "high": 0.9381,
+      "planned_hours": 726
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8808,
+      "low": 0.8375,
+      "high": 0.9231,
+      "planned_hours": 729
+     },
+     {
+      "ratio": 0.8954,
+      "low": 0.857,
+      "high": 0.9367,
+      "planned_hours": 725
+     },
+     {
+      "ratio": 0.899,
+      "low": 0.8603,
+      "high": 0.9373,
+      "planned_hours": 725
+     },
+     {
+      "ratio": 0.9017,
+      "low": 0.8629,
+      "high": 0.941,
+      "planned_hours": 785
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ]
+   }
+  },
+  "pressure_points": [
+   {
+    "date": "2026-12-17",
+    "site": "Claims processing",
+    "ratio": 0.8235,
+    "short_hours": 34,
+    "driver": "Return after the public holiday",
+    "response": "Pre-book cover from another team"
+   },
+   {
+    "date": "2026-12-14",
+    "site": "Claims processing",
+    "ratio": 0.8272,
+    "short_hours": 30,
+    "driver": "Monday absence peak",
+    "response": "Pre-book cover from another team"
+   },
+   {
+    "date": "2026-12-17",
+    "site": "Inbound contact \u00b7 night",
+    "ratio": 0.8232,
+    "short_hours": 28,
+    "driver": "Return after the public holiday",
+    "response": "Pre-book cover from another team"
+   },
+   {
+    "date": "2026-12-18",
+    "site": "Claims processing",
+    "ratio": 0.8318,
+    "short_hours": 26,
+    "driver": "Backlog week overtime",
+    "response": "Share the backlog across teams"
+   },
+   {
+    "date": "2026-12-21",
+    "site": "Inbound contact \u00b7 night",
+    "ratio": 0.8141,
+    "short_hours": 26,
+    "driver": "Monday absence peak",
+    "response": "Pre-book cover from another team"
+   },
+   {
+    "date": "2026-12-22",
+    "site": "Inbound contact \u00b7 night",
+    "ratio": 0.8269,
+    "short_hours": 23,
+    "driver": "Night 7 in a row for 2 teams",
+    "response": "Bring the 4-night rotation forward"
+   }
+  ],
+  "actions_from": "2026-12-14",
+  "draws": 300,
+  "range_percentiles": [
+   10,
+   90
+  ]
+ },
+ "drivers": {
+  "absence": {
+   "hours": 5634,
+   "share": 0.0507,
+   "sick_share": 0.7128,
+   "monday_uplift": 0.274,
+   "return_uplift": 0.333,
+   "weeks": [
+    "2026-09-19",
+    "2026-09-26",
+    "2026-10-03",
+    "2026-10-10",
+    "2026-10-17",
+    "2026-10-24",
+    "2026-10-31",
+    "2026-11-07",
+    "2026-11-14",
+    "2026-11-21",
+    "2026-11-28",
+    "2026-12-05",
+    "2026-12-12"
+   ],
+   "by_site": [
+    {
+     "site": "Claims processing",
+     "values": [
+      0.0453,
+      0.0588,
+      0.0547,
+      0.0513,
+      0.0433,
+      0.0493,
+      0.0493,
+      0.0413,
+      0.0593,
+      0.0453,
+      0.0578,
+      0.0564,
+      0.0564
+     ]
+    },
+    {
+     "site": "Inbound contact \u00b7 night",
+     "values": [
+      0.0522,
+      0.0633,
+      0.0864,
+      0.0771,
+      0.0601,
+      0.0513,
+      0.072,
+      0.0795,
+      0.0799,
+      0.0587,
+      0.0609,
+      0.0604,
+      0.0709
+     ]
+    },
+    {
+     "site": "Collections",
+     "values": [
+      0.0484,
+      0.0509,
+      0.0828,
+      0.077,
+      0.0509,
+      0.0583,
+      0.0852,
+      0.078,
+      0.0804,
+      0.0434,
+      0.0384,
+      0.0731,
+      0.0707
+     ]
+    },
+    {
+     "site": "Inbound contact \u00b7 day",
+     "values": [
+      0.0487,
+      0.0538,
+      0.04,
+      0.0432,
+      0.0443,
+      0.0443,
+      0.0422,
+      0.0334,
+      0.0334,
+      0.0465,
+      0.0367,
+      0.0465,
+      0.053
+     ]
+    },
+    {
+     "site": "Onboarding and KYC",
+     "values": [
+      0.06,
+      0.0379,
+      0.0442,
+      0.0756,
+      0.0549,
+      0.0396,
+      0.0464,
+      0.0626,
+      0.051,
+      0.035,
+      0.0532,
+      0.0465,
+      0.0488
+     ]
+    },
+    {
+     "site": "Finance operations",
+     "values": [
+      0.0462,
+      0.0323,
+      0.0553,
+      0.0318,
+      0.0604,
+      0.0557,
+      0.0293,
+      0.0391,
+      0.051,
+      0.0343,
+      0.0499,
+      0.0408,
+      0.0391
+     ]
+    }
+   ],
+   "weekday": [
+    0.0625,
+    0.048,
+    0.0477,
+    0.0479,
+    0.0526,
+    0.0702,
+    0.0527
+   ],
+   "rising": [
+    {
+     "group": "Inbound contact \u00b7 day \u00b7 Floor 3 teams",
+     "crews": 7,
+     "now": 0.0512,
+     "before": 0.0416,
+     "rise_points": 1.0
+    },
+    {
+     "group": "Claims processing \u00b7 day shift",
+     "crews": 8,
+     "now": 0.0569,
+     "before": 0.0494,
+     "rise_points": 0.7
+    }
+   ]
+  },
+  "pulse": {
+   "level": "crew",
+   "sites_reported": null,
+   "sites": 6,
+   "month": "December",
+   "answered": 438,
+   "people": 613,
+   "response_rate": 0.714,
+   "crews_reported": 51,
+   "crews_reportable": 51,
+   "share": 0.0361,
+   "trend": [
+    {
+     "month": "Jul",
+     "share": 0.0371
+    },
+    {
+     "month": "Aug",
+     "share": 0.0387
+    },
+    {
+     "month": "Sep",
+     "share": 0.0358
+    },
+    {
+     "month": "Oct",
+     "share": 0.0358
+    },
+    {
+     "month": "Nov",
+     "share": 0.036
+    },
+    {
+     "month": "Dec",
+     "share": 0.0361
+    }
+   ],
+   "causes": [
+    "Stress",
+    "Sleep",
+    "Back, neck",
+    "Colds, flu"
+   ],
+   "by_site": [
+    {
+     "site": "Claims processing",
+     "total": 0.0463,
+     "causes": {
+      "Stress": 0.0213,
+      "Sleep": 0.0093,
+      "Back, neck": 0.0093,
+      "Colds, flu": 0.0065
+     }
+    },
+    {
+     "site": "Collections",
+     "total": 0.0398,
+     "causes": {
+      "Stress": 0.0175,
+      "Sleep": 0.008,
+      "Back, neck": 0.0072,
+      "Colds, flu": 0.0072
+     }
+    },
+    {
+     "site": "Inbound contact \u00b7 night",
+     "total": 0.0396,
+     "causes": {
+      "Stress": 0.0135,
+      "Sleep": 0.0135,
+      "Back, neck": 0.0063,
+      "Colds, flu": 0.0063
+     }
+    },
+    {
+     "site": "Inbound contact \u00b7 day",
+     "total": 0.037,
+     "causes": {
+      "Stress": 0.0126,
+      "Sleep": 0.0059,
+      "Back, neck": 0.0067,
+      "Colds, flu": 0.0118
+     }
+    },
+    {
+     "site": "Finance operations",
+     "total": 0.0292,
+     "causes": {
+      "Stress": 0.0123,
+      "Sleep": 0.0058,
+      "Back, neck": 0.0064,
+      "Colds, flu": 0.0047
+     }
+    },
+    {
+     "site": "Onboarding and KYC",
+     "total": 0.0218,
+     "causes": {
+      "Stress": 0.0087,
+      "Sleep": 0.0039,
+      "Back, neck": 0.0057,
+      "Colds, flu": 0.0035
+     }
+    }
+   ],
+   "worked_unwell": 0.403
+  },
+  "fatigue": {
+   "variant": "strain",
+   "hours": 2181,
+   "share": 0.0196,
+   "planned_hours": 111061,
+   "overtime_week_h": 3.4,
+   "backlog_saturdays": {
+    "function": "Claims processing",
+    "count": 3
+   },
+   "night_teams": {
+    "over": 6,
+    "total": 10,
+    "free_run": 5
+   },
+   "curve": [
+    {
+     "label": "Under 1.5 h",
+     "teams": 7,
+     "share": 0.0115
+    },
+    {
+     "label": "1.5 to 2.5 h",
+     "teams": 16,
+     "share": 0.0089
+    },
+    {
+     "label": "2.5 to 4 h",
+     "teams": 6,
+     "share": 0.0151
+    },
+    {
+     "label": "4 to 6 h",
+     "teams": 4,
+     "share": 0.0155
+    },
+    {
+     "label": "Over 6 h",
+     "teams": 8,
+     "share": 0.0362
+    }
+   ],
+   "by_function": [
+    {
+     "function": "Claims processing",
+     "teams": 8,
+     "people": 91,
+     "overtime_week_h": 9.7,
+     "saturdays": 3,
+     "longest_run": 6,
+     "run_unit": "days",
+     "strain_loss": 0.0362
+    },
+    {
+     "function": "Inbound contact \u00b7 night",
+     "teams": 10,
+     "people": 122,
+     "overtime_week_h": 2.1,
+     "saturdays": 0,
+     "longest_run": 7,
+     "run_unit": "nights",
+     "strain_loss": 0.0356
+    },
+    {
+     "function": "Onboarding and KYC",
+     "teams": 7,
+     "people": 82,
+     "overtime_week_h": 4.0,
+     "saturdays": 1,
+     "longest_run": 6,
+     "run_unit": "days",
+     "strain_loss": 0.0146
+    },
+    {
+     "function": "Collections",
+     "teams": 6,
+     "people": 72,
+     "overtime_week_h": 2.8,
+     "saturdays": 0,
+     "longest_run": 5,
+     "run_unit": "days",
+     "strain_loss": 0.0128
+    },
+    {
+     "function": "Inbound contact \u00b7 day",
+     "teams": 13,
+     "people": 170,
+     "overtime_week_h": 1.7,
+     "saturdays": 0,
+     "longest_run": 5,
+     "run_unit": "days",
+     "strain_loss": 0.0112
+    },
+    {
+     "function": "Finance operations",
+     "teams": 7,
+     "people": 76,
+     "overtime_week_h": 1.7,
+     "saturdays": 0,
+     "longest_run": 5,
+     "run_unit": "days",
+     "strain_loss": 0.007
+    }
+   ],
+   "pattern_check": {
+    "group": "Inbound contact, night teams",
+    "crews": 10,
+    "now": {
+     "pattern": "Nights, up to 7 in a row",
+     "over_free_run": 6,
+     "strain_loss": 0.0356,
+     "moved_strain_loss": 0.0404
+    },
+    "proposed": {
+     "pattern": "Rotating 4 nights",
+     "over_free_run": 0,
+     "moved_strain_loss": 0.0268
+    },
+    "relief_teams": 1,
+    "relief_from": "Inbound contact \u00b7 day",
+    "recoverable_hours_month": 190
+   }
+  }
+ },
+ "actions": [
+  {
+   "key": "open-presenteeism-backlog",
+   "status": "Waiting for approval",
+   "driver": "presenteeism",
+   "site": "Claims processing",
+   "title": "Cap Saturday overtime and rotate backlog work across back office teams",
+   "why": "Claims processing teams report the most stress, after 3 backlog weeks with Saturday overtime",
+   "change": "Cap Saturday overtime and rotate backlog work across back office teams",
+   "crews": 8,
+   "owner": "Claims processing manager",
+   "expected_hours_month": 340,
+   "expected_range": [
+    280,
+    390
+   ],
+   "measured_by": "Capacity of these teams against comparison teams in the same department, with teams fixed at the start; first read 30 days after the change.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "none"
+   }
+  },
+  {
+   "key": "open-strain-nights",
+   "status": "Waiting for approval",
+   "driver": "fatigue",
+   "site": "Inbound contact \u00b7 night",
+   "title": "Move the 6 night teams on long runs to a rotating 4-night pattern from 14 December",
+   "why": "6 of the 10 night contact teams work more than 5 nights in a row",
+   "change": "Move the 6 night teams on long runs to a rotating 4-night pattern from 14 December",
+   "crews": 6,
+   "owner": "Contact centre manager",
+   "expected_hours_month": 190,
+   "expected_range": [
+    90,
+    300
+   ],
+   "measured_by": "Capacity of these teams against comparison teams in the same department, with teams fixed at the start; first read 30 days after the change.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "none"
+   }
+  },
+  {
+   "key": "open-absence-floor",
+   "status": "Waiting for approval",
+   "driver": "absence",
+   "site": "Inbound contact \u00b7 day",
+   "title": "Let mildly ill staff work from home instead of coming in",
+   "why": "Sick leave among inbound contact day teams on floor 3 is up 1.0 points over 3 weeks, with colds and flu high in the December pulse",
+   "change": "Let mildly ill staff work from home instead of coming in",
+   "crews": 7,
+   "owner": "Contact centre manager",
+   "expected_hours_month": 190,
+   "expected_range": [
+    150,
+    240
+   ],
+   "measured_by": "Capacity of these teams against comparison teams in the same department, with teams fixed at the start; first read 30 days after the change.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "none"
+   }
+  },
+  {
+   "key": "flu-inbound-day",
+   "status": "Measured",
+   "result": "Inconclusive",
+   "driver": "absence",
+   "site": "Inbound contact \u00b7 day",
+   "title": "Flu vaccination drive, inbound contact day floors",
+   "why": null,
+   "change": "Flu vaccination at work for every team before winter",
+   "crews": 13,
+   "owner": "Employee wellness",
+   "start": "2026-04-13",
+   "expected_hours_month": 450,
+   "expected_range": [
+    380,
+    530
+   ],
+   "measured_hours_month": 320,
+   "measured_range": [
+    -30,
+    760
+   ],
+   "first_read": null,
+   "measured_by": "Capacity of these teams against 10 comparison teams in the same department, with teams fixed at the start.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "the wellbeing service"
+   }
+  },
+  {
+   "key": "month-end-finance",
+   "status": "Measured",
+   "result": "Inconclusive",
+   "driver": "fatigue",
+   "site": "Finance operations",
+   "title": "Month-end close started earlier, finance operations",
+   "why": null,
+   "change": "Close work starts a week earlier, so no month-end day runs more than an hour over",
+   "crews": 7,
+   "owner": "Finance operations manager",
+   "start": "2026-08-03",
+   "expected_hours_month": 190,
+   "expected_range": [
+    160,
+    220
+   ],
+   "measured_hours_month": -20,
+   "measured_range": [
+    -150,
+    120
+   ],
+   "first_read": null,
+   "measured_by": "Capacity of these teams against 8 comparison teams in the same department, with teams fixed at the start.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "none"
+   }
+  },
+  {
+   "key": "desk-onboarding",
+   "status": "Measured",
+   "result": "Confirmed",
+   "driver": "presenteeism",
+   "site": "Onboarding and KYC",
+   "title": "Desk and screen set-up checks, onboarding and KYC",
+   "why": null,
+   "change": "Every desk and screen set up with each person, then checked",
+   "crews": 7,
+   "owner": "Employee wellness",
+   "start": "2026-09-07",
+   "expected_hours_month": 180,
+   "expected_range": [
+    180,
+    180
+   ],
+   "measured_hours_month": 340,
+   "measured_range": [
+    210,
+    480
+   ],
+   "first_read": null,
+   "measured_by": "Capacity of these teams against 8 comparison teams in the same department, with teams fixed at the start.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "the wellbeing service"
+   }
+  },
+  {
+   "key": "breaks-collections",
+   "status": "Measuring",
+   "result": "Measuring",
+   "driver": "presenteeism",
+   "site": "Collections",
+   "title": "Protected breaks between call blocks, collections",
+   "why": null,
+   "change": "Two ten-minute breaks a shift, kept out of the call queue",
+   "crews": 6,
+   "owner": "Contact centre manager",
+   "start": "2026-11-23",
+   "expected_hours_month": 30,
+   "expected_range": [
+    30,
+    30
+   ],
+   "measured_hours_month": null,
+   "measured_range": null,
+   "first_read": "2026-12-23",
+   "measured_by": "Capacity of these teams against 10 comparison teams in the same department, with teams fixed at the start.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "none"
+   }
+  }
+ ],
+ "recovered": {
+  "since": "2026-04-13",
+  "hours_recovered": 1040,
+  "value_rand": 218400,
+  "measured": 3,
+  "confirmed": 1,
+  "inconclusive": 2,
+  "worse": 0,
+  "measuring": 1,
+  "first_read": "2026-12-23",
+  "actions": [
+   {
+    "key": "flu-inbound-day",
+    "title": "Flu vaccination drive, inbound contact day floors",
+    "driver": "absence",
+    "site": "Inbound contact \u00b7 day",
+    "start": "2026-04-13",
+    "crews": 13,
+    "comparison_crews": 10,
+    "change": "Flu vaccination at work for every team before winter",
+    "owner": "Employee wellness",
+    "expected_hours_month": 450,
+    "expected_range": [
+     380,
+     530
+    ],
+    "result": "Inconclusive",
+    "difference_points": 1.02,
+    "measured_hours_month": 320,
+    "measured_range": [
+     -30,
+     760
+    ],
+    "recovered_hours": 0,
+    "post_days": 91
+   },
+   {
+    "key": "month-end-finance",
+    "title": "Month-end close started earlier, finance operations",
+    "driver": "fatigue",
+    "site": "Finance operations",
+    "start": "2026-08-03",
+    "crews": 7,
+    "comparison_crews": 8,
+    "change": "Close work starts a week earlier, so no month-end day runs more than an hour over",
+    "owner": "Finance operations manager",
+    "expected_hours_month": 190,
+    "expected_range": [
+     160,
+     220
+    ],
+    "result": "Inconclusive",
+    "difference_points": -0.11,
+    "measured_hours_month": -20,
+    "measured_range": [
+     -150,
+     120
+    ],
+    "recovered_hours": 0,
+    "post_days": 91
+   },
+   {
+    "key": "desk-onboarding",
+    "title": "Desk and screen set-up checks, onboarding and KYC",
+    "driver": "presenteeism",
+    "site": "Onboarding and KYC",
+    "start": "2026-09-07",
+    "crews": 7,
+    "comparison_crews": 8,
+    "change": "Every desk and screen set up with each person, then checked",
+    "owner": "Employee wellness",
+    "expected_hours_month": 180,
+    "expected_range": [
+     180,
+     180
+    ],
+    "result": "Confirmed",
+    "difference_points": 2.13,
+    "measured_hours_month": 340,
+    "measured_range": [
+     210,
+     480
+    ],
+    "recovered_hours": 1040,
+    "post_days": 91
+   },
+   {
+    "key": "breaks-collections",
+    "title": "Protected breaks between call blocks, collections",
+    "driver": "presenteeism",
+    "site": "Collections",
+    "start": "2026-11-23",
+    "crews": 6,
+    "comparison_crews": 10,
+    "change": "Two ten-minute breaks a shift, kept out of the call queue",
+    "owner": "Contact centre manager",
+    "expected_hours_month": 30,
+    "expected_range": [
+     30,
+     30
+    ],
+    "result": "Measuring",
+    "first_read": "2026-12-23"
+   }
+  ],
+  "series": {
+   "key": "desk-onboarding",
+   "title": "Desk and screen set-up checks, onboarding and KYC",
+   "months": [
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+   ],
+   "start_month": "Sep",
+   "target": [
+    0.8908,
+    0.8737,
+    0.8986,
+    0.9165,
+    0.8983,
+    0.8795,
+    0.8604
+   ],
+   "comparison": [
+    0.875,
+    0.8739,
+    0.8863,
+    0.877,
+    0.871,
+    0.8584,
+    0.8189
+   ],
+   "target_label": "Onboarding and KYC (7 teams)",
+   "comparison_label": "8 comparison teams in the same department"
+  }
+ },
+ "method": {
+  "driver": "fatigue",
+  "unit": "point",
+  "true_per_point": 0.0016,
+  "estimated_per_point": 0.00161,
+  "ci90": [
+   0.00157,
+   0.00166
+  ],
+  "applied": true,
+  "reference_score": 50.0,
+  "rows": 12319,
+  "capacity_ratio_estimated": 0.8696,
+  "capacity_ratio_true": 0.8697
+ }
+}

@@ -313,7 +313,42 @@ _STORIES = {
 }
 
 
+_STRAIN_STORIES = {
+    "absence": ("Absence above the function average, highest on Mondays.", "Watch Monday absence"),
+    "presenteeism": ("At-work impairment well above the function average in the {month} pulse.",
+                     "Offer the wellbeing service to this team"),
+    "disruption": ("More outage time than the function average. Not a health loss.", "Check system incidents"),
+    "fatigue": ("Strain above the function average.", "Review overtime with the team lead"),
+}
+
+
+def _crew_story_strain(c: dict, site_avg: dict, month_label: str) -> tuple[str, str]:
+    """An office team: a long night run or backlog Saturdays first, because
+    the schedule is what a manager can change; then overtime; then the loss
+    furthest above the function average."""
+    free = c["night_free_run"]
+    if c["night"] and c["max_run"] > free:
+        return (f"{c['max_run']} nights in a row. Strain rises after night {free}.",
+                "Move to a rotating 4-night pattern")
+    if c["saturdays"] >= 2:
+        return (f"{c['saturdays']} backlog Saturdays in two weeks, about {c['ot_week_peak']:.0f} h overtime a person "
+                "in those weeks.", "Cap Saturday overtime and share the backlog")
+    if c["wave"] and (c["losses"].get("absence") or 0) > (site_avg.get("absence") or 0):
+        return (f"{c['wave_reason']} on {c['wave_unit'].lower()}: sick leave rising for 3 weeks.",
+                "Let mildly ill staff work from home")
+    if c["ot_week"] > 4:
+        return (f"About {c['ot_week']:.1f} h overtime a person a week.", "Review overtime with the team lead")
+    excess = {k: (c["losses"].get(k) or 0) - (site_avg.get(k) or 0) for k in _STRAIN_STORIES}
+    worst = max(excess, key=excess.get)
+    if excess[worst] > 0.005:
+        why, action = _STRAIN_STORIES[worst]
+        return why.format(month=month_label), action
+    return ("Steady schedule with little overtime.", "No action needed")
+
+
 def _crew_story(c: dict, site_avg: dict, month_label: str) -> tuple[str, str]:
+    if c.get("strain_tenant"):
+        return _crew_story_strain(c, site_avg, month_label)
     if c.get("heat_tenant"):
         if c.get("days_in_season", 999) <= 5:
             return ("In its first 5 days this season, so hot afternoons cost it the most.",
@@ -376,6 +411,14 @@ def groups(cap: pd.DataFrame, crews: pd.DataFrame, profile: S.TenantProfile, end
                 "short_notice": int(round(pat.short_notice_28d)),
                 "losses": {k: tot["losses"][k]["share"] for k in LOSSES},
                 "heat_tenant": profile.heat is not None,
+                "strain_tenant": profile.variant == "strain",
+                "night_free_run": profile.night_free_run,
+                "saturdays": int(gc["backlog_saturday"].sum()) if "backlog_saturday" in gc else 0,
+                "ot_week": float(gc["overtime_week_h"].mean()) if "overtime_week_h" in gc and len(gc) else 0.0,
+                "ot_week_peak": float(gc["overtime_week_h"].max()) if "overtime_week_h" in gc and len(gc) else 0.0,
+                "wave": bool(profile.wave and c.site == profile.wave["site"] and c.unit == profile.wave["unit"]),
+                "wave_unit": (profile.wave or {}).get("unit"),
+                "wave_reason": profile.wave_reason,
                 "days_in_season": int((end - pd.Timestamp(c.joined)).days + 1) if pd.notna(c.joined) else 999,
             }
             why, action = _crew_story(story, site_avg, month_label)
@@ -673,6 +716,104 @@ def duty_opportunities(cap: pd.DataFrame, crews: pd.DataFrame, profile: S.Tenant
     return found
 
 
+def strain_opportunities(cap: pd.DataFrame, crews: pd.DataFrame, profile: S.TenantProfile, rates: dict,
+                         params: CapacityParams, end: pd.Timestamp, month_label: str) -> list:
+    """Where an office tenant can recover capacity: the backlog function's
+    Saturday overtime and stress, long night runs, and colds on the floors."""
+    start = _next_monday(profile.as_of)
+    horizon = pd.date_range(start=start, periods=profile.action_horizon_days)
+    sites = {x.key: x for x in profile.sites}
+    rep = crews[crews["size"] >= THRESHOLD]
+    last28 = _period(cap, end, 28)
+    found = []
+
+    # Presenteeism: the function working the most backlog Saturdays. Its
+    # Saturdays stop and the backlog's hours are shared as weekday overtime
+    # across every team in its department, itself included, in the weeks that
+    # carry a backlog. Stress in the pulse is taken to fall by a fifth.
+    sats = last28[last28["backlog_saturday"].astype(bool)].groupby("site")["period_date"].nunique()
+    if len(sats) and sats.max() >= 2:
+        site_key = sats.idxmax()
+        dept = sites[site_key].department
+        ids = rep.loc[rep["site"] == site_key, "crew_id"].tolist()
+        dept_ids = rep.loc[rep["department"] == dept, "crew_id"].tolist()
+        weeks = pd.date_range(start=start, end=horizon[-1], freq="W-MON")
+        share = float(np.mean([S.backlog_week(profile, sites[site_key], w) for w in weeks])) if len(weeks) else 0.0
+        hours = (5 * S.BACKLOG_WEEKDAY_H + S.BACKLOG_SATURDAY_MIN / 60 * S.BACKLOG_SATURDAY_SHARE)
+        people = rep.set_index("crew_id")["size"]
+        spread = hours * people[ids].sum() / people[dept_ids].sum() * share
+        stress = {k: (last28.loc[last28["site"] == k, "presenteeism_minutes"].sum()
+                      / max(last28.loc[last28["site"] == k, "planned_minutes"].sum(), 1))
+                  * profile.pulse_causes.get(k, {}).get("Stress", 0) for k in sites}
+        most = "the most stress" if max(stress, key=stress.get) == site_key else "stress"
+        name = sites[site_key].name
+        found.append({
+            "key": "open-presenteeism-backlog", "driver": "presenteeism", "site": site_key,
+            "title": f"{name} teams report {most}, after {int(sats.max())} backlog weeks with Saturday overtime",
+            "action": f"Cap Saturday overtime and rotate backlog work across {dept.lower()} teams",
+            "crews": len(ids), "owner": f"{name} manager",
+            "scenario": {"no_backlog": ids,
+                         "overtime_shift": {c: round(spread, 2) for c in dept_ids},
+                         "impairment_scale": {c: 0.75 for c in ids}},
+        })
+
+    # Strain: night teams on runs past the free run, moved to rotating 4 nights.
+    long = rep[rep["pattern"] == "uk_nights7"]
+    if len(long):
+        site_key = long.groupby("site").size().idxmax()
+        long = long[long["site"] == site_key]
+        nights = rep[(rep["site"] == site_key) & rep["pattern"].map(lambda k: S.PATTERNS[k].night)]
+        word = sites[site_key].department.split()[0].lower()
+        found.append({
+            "key": "open-strain-nights", "driver": "fatigue", "site": site_key,
+            "title": f"{len(long)} of the {len(nights)} night {word} teams work more than "
+                     f"{profile.night_free_run} nights in a row",
+            "action": f"Move the {len(long)} night teams on long runs to a rotating 4-night pattern "
+                      f"from {start.day} {start:%B}",
+            "crews": int(len(long)), "owner": "Contact centre manager",
+            "group_label": sites[site_key].name.replace(" \u00b7 ", ", ") + " teams",
+            "scenario": {"pattern_swap": {cid: "nights4_rot" for cid in long["crew_id"]}},
+        })
+
+    # Absence: colds on an open-plan floor.
+    if profile.wave:
+        w = profile.wave
+        name = sites[w["site"]].name
+        hit = crews[(crews["site"] == w["site"]) & (crews["unit"] == w["unit"])]
+        g = cap[cap["crew_id"].isin(hit["crew_id"])]
+        recent = _period(g, end, 21)
+        before = g[(g["period_date"] < end - pd.Timedelta(days=20)) & (g["period_date"] >= end - pd.Timedelta(days=76))]
+        rise = ((recent["absence_minutes"].sum() / recent["planned_minutes"].sum())
+                - (before["absence_minutes"].sum() / before["planned_minutes"].sum())) * 100
+        found.append({
+            "key": "open-absence-floor", "driver": "absence", "site": w["site"],
+            "title": f"Sick leave among {name.replace(' \u00b7 ', ' ').lower()} teams on {w['unit'].lower()} is up "
+                     f"{rise:.1f} points over 3 weeks, with colds and flu high in the {month_label} pulse",
+            "action": "Let mildly ill staff work from home instead of coming in",
+            "crews": int((hit["size"] >= THRESHOLD).sum()), "owner": "Contact centre manager",
+            "crew_ids": hit.loc[hit["size"] >= THRESHOLD, "crew_id"].tolist(),
+            "scenario": {"wave_relief": 0.5},
+        })
+
+    base_acc, _ = _sum_effective(profile, crews, horizon, rates, params, S.Scenario(), ACTION_DRAWS, 101)
+    for o in found:
+        sc = S.Scenario(start=start, **o["scenario"])
+        acc, sim_after = _sum_effective(profile, crews, horizon, rates, params, sc, ACTION_DRAWS, 101)
+        sc_ = o["scenario"]
+        touched = sorted(set(sc_.get("pattern_swap", {})) | set(sc_.get("no_backlog", []))
+                         | set(sc_.get("overtime_shift", {})) | set(sc_.get("impairment_scale", {}))
+                         | set(o.get("crew_ids", [])))
+        mask = np.isin(crews["crew_id"].to_numpy(), touched)
+        o["recoverable_hours_month"], o["recoverable_range"] = recovered_range(base_acc, acc, mask)
+        o["start"] = start.isoformat()
+        o["site_name"] = sites[o["site"]].name
+        o["crew_ids"] = touched
+        if o["key"] == "open-strain-nights":
+            m = np.isin(crews["crew_id"].to_numpy(), sorted(sc_["pattern_swap"]))
+            o["after_fatigue_share"] = float(acc["fatigue"][:, m, :].sum() / acc["planned"][:, m, :].sum())
+    return found
+
+
 def recovered_hours(before: dict, after: dict, mask=None) -> int:
     """Capacity regained, in hours, on the planned hours before the change."""
     return recovered_range(before, after, mask)[0]
@@ -723,15 +864,37 @@ def _combined(found: list, as_of: date) -> S.Scenario:
         sc.early_start.update(s.get("early_start", {}))
         sc.heat_scale.update(s.get("heat_scale", {}))
         sc.acclimatization_staged += s.get("acclimatization_staged", [])
+        sc.fatigue_shift.update(s.get("fatigue_shift", {}))
+        sc.monday_absence_scale.update(s.get("monday_absence_scale", {}))
+        sc.no_backlog += s.get("no_backlog", [])
+        for c, h in s.get("overtime_shift", {}).items():
+            sc.overtime_shift[c] = sc.overtime_shift.get(c, 0.0) + h
     return sc
 
 
 def _driver_text(loss: str, site_key: str, day: pd.Timestamp, sim: dict, j: int, crews: pd.DataFrame,
                  profile: S.TenantProfile) -> tuple[str, str]:
+    why, response = _driver_text_any(loss, site_key, day, sim, j, crews, profile)
+    if profile.variant == "strain":
+        response = response.replace("Pre-book a relief crew", "Pre-book cover from another team")
+    return why, response
+
+
+def _driver_text_any(loss: str, site_key: str, day: pd.Timestamp, sim: dict, j: int, crews: pd.DataFrame,
+                     profile: S.TenantProfile) -> tuple[str, str]:
     if loss == "heat":
         idx = np.flatnonzero((crews["site"] == site_key).to_numpy())
         peak_f = float(np.nanmax(sim["wbgt_max"][idx, j])) * 1.8 + 32
         return f"WBGT peaks near {peak_f:.0f}\u00b0F", "Early start and hourly breaks"
+    if loss == "fatigue" and profile.variant == "strain":
+        idx = np.flatnonzero((crews["site"] == site_key).to_numpy())
+        if sim["backlog_saturday"][idx, j].any() or (sim["ot_week"][idx, j] > 6).any():
+            return "Backlog week overtime", "Share the backlog across teams"
+        runs = sim["run"][idx, j]
+        if runs.max() > profile.night_free_run:
+            return f"Night {int(runs.max())} in a row for {int((runs > profile.night_free_run).sum())} teams", \
+                "Bring the 4-night rotation forward"
+        return "Strain above the function's usual level", "Review overtime"
     if loss == "fatigue":
         idx = np.flatnonzero((crews["site"] == site_key).to_numpy())
         runs = sim["run"][idx, j]
@@ -858,6 +1021,8 @@ def build(tenant: str = "base") -> dict:
     cap = compute_capacity(df, params)
     cap["sick_absent"] = df["sick_absent"].to_numpy()
     cap["run_length"] = df["run_length"].to_numpy()
+    for col in ("overtime_planned_h", "overtime_week_h", "backlog_saturday"):
+        cap[col] = df[col].to_numpy()
 
     # The method check: the same history measured with the true slope.
     true_cap = compute_capacity(df, true_params)
@@ -876,6 +1041,8 @@ def build(tenant: str = "base") -> dict:
         found = heat_opportunities(cap, crews, profile, rates, params, end)
     elif profile.variant == "duty":
         found = duty_opportunities(cap, crews, profile, rates, params, end)
+    elif profile.variant == "strain":
+        found = strain_opportunities(cap, crews, profile, rates, params, end, month_label)
     else:
         found = opportunities(cap, crews, profile, rates, params, end, month_label)
     fc = forecast(crews, profile, rates, params, found)
@@ -891,11 +1058,13 @@ def build(tenant: str = "base") -> dict:
         drivers["heat"] = C.heat_section(cap, crews, profile, rates, params, found)
     elif profile.variant == "duty":
         drivers["fatigue"] = C.duty_section(cap, crews, profile, rates, params, end, found)
+    elif profile.variant == "strain":
+        drivers["fatigue"] = C.strain_section(cap, crews, profile, end, found)
     else:
         fatigue_opp = next((o for o in found if o["driver"] == "fatigue"), None)
         check = C.roster_check(cap, crews, end, fatigue_opp, fatigue_opp["after_fatigue_share"]) if fatigue_opp else None
         drivers["fatigue"] = C.fatigue_section(cap, crews, profile, end, found, check)
-    queue = C.action_queue(found, measured, crews)
+    queue = C.action_queue(found, measured, crews, C._groups_word(profile))
     for o in found:
         for k in ("scenario", "crew_ids", "after_fatigue_share", "after_fatigue_score", "group_label", "clinical"):
             o.pop(k, None)
@@ -907,6 +1076,8 @@ def build(tenant: str = "base") -> dict:
                          "languages": profile.pulse_languages},
     }
     notes["heat" if profile.heat is not None else "fatigue"] = profile.fatigue_note
+    if profile.absence_other_label:
+        notes["absence_other"] = profile.absence_other_label
     return {
         "tenant": tenant,
         "name": profile.name,

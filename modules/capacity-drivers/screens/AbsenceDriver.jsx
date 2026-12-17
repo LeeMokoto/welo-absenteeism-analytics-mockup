@@ -30,13 +30,17 @@ export default function AbsenceDriver({ feed, tenant, modules }) {
   const maxSite = Math.max(...a.by_site.flatMap((s) => s.values.filter((v) => v != null)), 0.01);
   const maxDay = Math.max(...a.weekday.filter((v) => v != null), 0.01);
   const group = tenant.groupLabel.toLowerCase();
+  const sites = (tenant.siteLabel || "Sites").toLowerCase();
+  const Site = (tenant.siteSingular || "site")[0].toUpperCase() + (tenant.siteSingular || "site").slice(1);
+  // Who holds the causes: occupational health, or an office's wellbeing service.
+  const holder = tenant.driverVariant === "strain" ? "the wellbeing service" : "occupational health";
 
   return (
     <>
       <div className="cap-head">
         <div>
           <h1 className="cap-title">Absence</h1>
-          <p className="cap-sub">How absence costs capacity · all sites · last 4 weeks</p>
+          <p className="cap-sub">How absence costs capacity · all {sites} · last 4 weeks</p>
         </div>
       </div>
 
@@ -49,7 +53,7 @@ export default function AbsenceDriver({ feed, tenant, modules }) {
         <div className="cap-tile">
           <div className="cap-tile-label">Sick leave</div>
           <div className="cap-tile-value">{pct(a.sick_share, 0)}</div>
-          <div className="cap-tile-foot">of unplanned absence; the rest is other unplanned leave</div>
+          <div className="cap-tile-foot">of unplanned absence; the rest is {feed.notes?.absence_other || "other unplanned leave"}</div>
         </div>
         <div className="cap-tile">
           <div className="cap-tile-label">Mondays</div>
@@ -66,13 +70,13 @@ export default function AbsenceDriver({ feed, tenant, modules }) {
       <div className="cap-two">
         <section aria-labelledby="ab-sites" className="cap-panel is-flush">
           <div className="cap-panel-head is-padded">
-            <h2 id="ab-sites">By site, last 13 weeks</h2>
+            <h2 id="ab-sites">By {Site.toLowerCase()}, last 13 weeks</h2>
             <span>Share of planned time lost to absence, weekly</span>
           </div>
           <table className="cap-table" style={{ minWidth: 0 }}>
             <thead>
               <tr>
-                <th scope="col">Site</th>
+                <th scope="col">{Site}</th>
                 <th scope="col">Trend</th>
                 <th scope="col" className="num">Latest week</th>
               </tr>
@@ -144,7 +148,7 @@ export default function AbsenceDriver({ feed, tenant, modules }) {
 
       <section className="cap-panel cap-note-panel">
         <div>
-          <strong>Causes of absence</strong> are held by occupational health, at ICD-10 chapter level, and shown
+          <strong>Causes of absence</strong> are held by {holder}, at ICD-10 chapter level, and shown
           only to the roles that may see them.
         </div>
         {modules?.sickLeave ? <Link href="/sick-leave" className="cap-link">Open sick leave →</Link> : null}

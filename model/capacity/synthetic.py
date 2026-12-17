@@ -36,6 +36,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.stats import binom
 
 from welo_pipeline import roster
 
@@ -70,6 +71,14 @@ HOUR_POINTS = 4.0                      # fatigue points per duty hour beyond the
 OSA_POINTS = 14.0                      # fatigue points for a wholly unscreened group (untreated sleep apnoea)
 EVENT_BASE = 0.8                       # telematics events per 1,000 km at the fatigue reference
 EVENT_PER_POINT = 0.035                # relative rise in events per fatigue point
+# Workload strain (office teams): points per hour of overtime a person works in
+# a week beyond the first, and a backlog week's extra hours.
+OT_POINTS = 2.5
+OT_FREE_H = 1.0
+BACKLOG_WEEKDAY_H = 1.0                # extra hours a person works each weekday of a backlog week
+BACKLOG_SATURDAY_MIN = 420             # a backlog Saturday: 7 hours
+BACKLOG_SATURDAY_SHARE = 0.7           # share of a team that comes in on a backlog Saturday
+MONTH_END_DAYS = 3                     # the last working weekdays of a month
 
 
 def events_per_1000km(fatigue):
@@ -129,6 +138,11 @@ PATTERNS = {
     "long_haul": Pattern("Long haul", [1, 1, 1, 1, 1, 0, 0], True, False, 3.0, 1.2, duty_hours=13.5,
                          late=0.35, monday_extra=1.35),
     "b2b_nights": Pattern("Back-to-back nights", [1, 1, 1, 1, 1, 1, 0], False, True, 9.0, 1.5, duty_hours=11.0),
+    # Office teams: a contact centre's day, evening and night shifts, and the back office.
+    "office_day": Pattern("Day shift", [1, 1, 1, 1, 1, 0, 0], True, False, 0.2, 0.3, 0.1),
+    "office_evening": Pattern("Evening shift", [1, 1, 1, 1, 1, 0, 0], True, False, 0.6, 0.5, 0.2, late=0.4),
+    "uk_nights7": Pattern("Night shift", [1] * 7 + [0] * 5, False, True, 2.6, 0.6, 0.1),
+    "nights4_rot": Pattern("Night shift", [1] * 4 + [0] * 3, False, True, 0.8, 0.4, 0.1),
 }
 
 
@@ -230,6 +244,10 @@ class Site:
     indoor: bool = False            # under a roof: heat from the outdoor reading, damped
     holidays: frozenset | None = None   # the site's own public holidays, where they differ from the tenant's
     unscreened: float = 0.0         # share of drivers without a sleep apnoea screen in 2 years
+    overtime_h_week: float = 0.0    # planned overtime per person per week (office teams)
+    month_end_h: float = 0.0        # extra hours a person works on each of the month's last weekdays
+    month_end_days: int = MONTH_END_DAYS   # how many of the month's last weekdays that is
+    backlog_rate: float = 0.0       # chance a week is a backlog week, with a Saturday worked
 
 
 @dataclass
@@ -258,6 +276,7 @@ class PastAction:
     absence_scale: float = 1.0
     impairment_scale: float = 1.0
     heat_scale: float = 1.0          # after: multiplier on heat loss (shade, water, rest)
+    month_end_h_before: float = 0.0  # before: extra month-end hours a person worked each of those days
 
     def crew_ids(self, crews: pd.DataFrame) -> list:
         m = crews["site"] == self.site
@@ -327,6 +346,18 @@ class TenantProfile:
     # Where the pulse is reported: by crew, or by site where groups are too
     # small to reach 5 answers each (route groups of a few drivers).
     pulse_level: str = "crew"
+    # Night runs: strain or fatigue starts to rise after this many nights in a
+    # row, by this many points a night.
+    night_free_run: int = 6
+    night_run_points: float = NIGHT_RUN_POINTS
+    # Backlog weeks known in advance, by site: ISO Mondays.
+    backlog_weeks: dict = field(default_factory=dict)
+    # Absence drawn by inversion from one uniform per crew-day, so a run with
+    # a change and one without use the same random numbers everywhere, even
+    # where the change adds or removes a shift (see simulate).
+    common_draws: bool = False
+    # What absence that is not sick leave is, where a tenant names it.
+    absence_other_label: str | None = None
 
 
 MINING_AND_POWER = TenantProfile(
@@ -517,7 +548,84 @@ FREIGHT_LINES = TenantProfile(
     seed=63,
 )
 
-PROFILES = {"base": MINING_AND_POWER, "agriculture": VALLEY_GROWERS, "transport": FREIGHT_LINES}
+SHARED_SERVICES = TenantProfile(
+    key="service",
+    name="Demo Shared Services",
+    cost_per_hour_rand=210.0,
+    cost_basis="per loaded hour",
+    target_ratio=0.86,
+    group_prefix="Team",
+    variant="strain",
+    output_label="Cases vs plan",
+    sites=[
+        Site("claims", "Claims processing", "Back office", 8, "cases closed in service level",
+             {"office_day": 1.0}, shift_minutes=510, size=(10, 14), disruption_rate=0.09, curtailment_days_per_month=0.8,
+             presenteeism=0.050, overtime_h_week=1.6, backlog_rate=0.12),
+        Site("inbound-night", "Inbound contact \u00b7 night", "Contact centre", 10, "calls handled",
+             {"uk_nights7": 0.6, "nights4_rot": 0.4}, shift_minutes=510, size=(11, 15), disruption_rate=0.09, curtailment_days_per_month=0.8,
+             presenteeism=0.042, overtime_h_week=2.0, units=("Floor 4",)),
+        Site("collections", "Collections", "Contact centre", 6, "calls handled",
+             {"office_day": 0.67, "office_evening": 0.33}, shift_minutes=510, size=(10, 14),
+             disruption_rate=0.09, curtailment_days_per_month=0.8, presenteeism=0.038, overtime_h_week=2.6, backlog_rate=0.10,
+             units=("Floor 2",)),
+        Site("inbound-day", "Inbound contact \u00b7 day", "Contact centre", 13, "calls handled",
+             {"office_day": 0.6, "office_evening": 0.4}, shift_minutes=510, size=(10, 15),
+             disruption_rate=0.09, curtailment_days_per_month=0.8, presenteeism=0.038, overtime_h_week=1.8, units=("Floor 3", "Floor 2")),
+        Site("onboarding", "Onboarding and KYC", "Back office", 7, "cases closed in service level",
+             {"office_day": 1.0}, shift_minutes=510, size=(10, 15), disruption_rate=0.08, curtailment_days_per_month=0.8,
+             presenteeism=0.034, overtime_h_week=1.2, backlog_rate=0.10),
+        Site("finance", "Finance operations", "Back office", 8, "cases closed in service level",
+             {"office_day": 1.0}, shift_minutes=510, size=(10, 14), disruption_rate=0.08, curtailment_days_per_month=0.8,
+             presenteeism=0.032, overtime_h_week=0.8, month_end_h=0.8, month_end_days=5),
+    ],
+    small_crews={"finance": 1},
+    department_rates={
+        "Contact centre": {"absence_rate": 0.062, "mean_fatigue": 58.0},
+        "Back office": {"absence_rate": 0.052, "mean_fatigue": 57.0},
+    },
+    # Colds on the open-plan floors: inbound day's third floor, rising for 3 weeks.
+    wave={"site": "inbound-day", "unit": "Floor 3", "weeks": 3, "peak": 1.7},
+    wave_reason="Colds and flu",
+    fatigue_note="Overtime, long night runs, backlog weeks",
+    disruption_note="System outages and load-shedding",
+    pulse_languages="English, isiZulu or Afrikaans",
+    pulse_response_rate=0.71,
+    pulse_causes={
+        "claims": {"Stress": 0.46, "Sleep": 0.20, "Back, neck": 0.20, "Colds, flu": 0.14},
+        "inbound-night": {"Stress": 0.34, "Sleep": 0.34, "Back, neck": 0.16, "Colds, flu": 0.16},
+        "collections": {"Stress": 0.44, "Sleep": 0.20, "Back, neck": 0.18, "Colds, flu": 0.18},
+        "inbound-day": {"Stress": 0.34, "Sleep": 0.16, "Back, neck": 0.18, "Colds, flu": 0.32},
+        "onboarding": {"Stress": 0.40, "Sleep": 0.18, "Back, neck": 0.26, "Colds, flu": 0.16},
+        "finance": {"Stress": 0.42, "Sleep": 0.20, "Back, neck": 0.22, "Colds, flu": 0.16},
+    },
+    worked_unwell={"claims": 0.46, "inbound-night": 0.40, "collections": 0.41, "inbound-day": 0.43,
+                   "onboarding": 0.35, "finance": 0.33},
+    past_actions=[
+        PastAction("flu-inbound-day", "Flu vaccination drive, inbound contact day floors", "absence", "inbound-day",
+                   "2026-04-13", change="Flu vaccination at work for every team before winter",
+                   owner="Employee wellness", absence_scale=0.70),
+        PastAction("month-end-finance", "Month-end close started earlier, finance operations", "fatigue",
+                   "finance", "2026-08-03", change="Close work starts a week earlier, so no month-end day runs "
+                   "more than an hour over", owner="Finance operations manager", month_end_h_before=2.5),
+        PastAction("desk-onboarding", "Desk and screen set-up checks, onboarding and KYC", "presenteeism",
+                   "onboarding", "2026-09-07", change="Every desk and screen set up with each person, then checked",
+                   owner="Employee wellness", impairment_scale=0.65),
+        PastAction("breaks-collections", "Protected breaks between call blocks, collections", "presenteeism",
+                   "collections", "2026-11-23", change="Two ten-minute breaks a shift, kept out of the call queue",
+                   owner="Contact centre manager", impairment_scale=0.94),
+    ],
+    seed=71,
+    as_of=date(2026, 12, 12),
+    # Backlog weeks: three in a row to date, and two already planned after the festive break.
+    backlog_weeks={"claims": ["2026-11-23", "2026-11-30", "2026-12-07", "2026-12-14", "2027-01-04"]},
+    night_free_run=5,
+    night_run_points=12.0,
+    common_draws=True,
+    absence_other_label="family responsibility and other",
+)
+
+PROFILES = {"base": MINING_AND_POWER, "agriculture": VALLEY_GROWERS, "transport": FREIGHT_LINES,
+            "service": SHARED_SERVICES}
 
 # How each pattern reads on a screen.
 PATTERN_NAMES = {
@@ -534,6 +642,10 @@ PATTERN_NAMES = {
     "night_route": "Night routes",
     "long_haul": "Long haul, over 13 h duty",
     "b2b_nights": "Back-to-back nights, under 10 h rest",
+    "office_day": "Day shift",
+    "office_evening": "Evening shift, to 21:00",
+    "uk_nights7": "Nights, up to 7 in a row",
+    "nights4_rot": "Rotating 4 nights",
 }
 
 # Crew letters, without I and O, which read as numbers.
@@ -636,6 +748,8 @@ class Scenario:
     monday_absence_scale: dict = field(default_factory=dict)  # crew_id -> multiplier on Monday absence
     heat_scale: dict = field(default_factory=dict)         # crew_id -> multiplier on heat loss (breaks, shade)
     acclimatization_staged: list = field(default_factory=list)  # crews whose first days are staged up
+    no_backlog: list = field(default_factory=list)         # crews whose backlog weeks are cancelled
+    overtime_shift: dict = field(default_factory=dict)     # crew_id -> weekly overtime hours added per person
 
     def active(self, days: pd.DatetimeIndex) -> np.ndarray:
         if self.start is None:
@@ -716,6 +830,90 @@ def _impairment(profile: TenantProfile, crews: pd.DataFrame, days: pd.DatetimeIn
     return out, response_rate
 
 
+def _month_end_days(days: pd.DatetimeIndex, holidays, n: int = MONTH_END_DAYS) -> set:
+    """The last n working weekdays of every month the days touch."""
+    out = set()
+    for m in pd.PeriodIndex(days, freq="M").unique():
+        month = pd.date_range(m.start_time, m.end_time.normalize())
+        work = [d for d in month if d.weekday() < 5 and not _is_holiday(d, holidays)]
+        out |= {d.strftime("%Y-%m-%d") for d in work[-n:]}
+    return out
+
+
+def _festive(week_start: pd.Timestamp) -> bool:
+    return any((week_start + pd.Timedelta(days=k)).strftime("%m-%d") in ("12-25", "01-01") for k in range(7))
+
+
+def backlog_week(profile, site, week_start: pd.Timestamp) -> bool:
+    """Whether a site works a backlog week starting on this Monday: planned
+    ahead (on the profile), or drawn from the week's own stream at the site's
+    rate. No backlog week is drawn over Christmas or New Year."""
+    if week_start.strftime("%Y-%m-%d") in set(profile.backlog_weeks.get(site.key, [])):
+        return True
+    return bool(site.backlog_rate > 0 and not _festive(week_start)
+                and np.random.default_rng([profile.seed, 13, week_start.toordinal(), sum(map(ord, site.key))]).random()
+                < site.backlog_rate)
+
+
+def _office_overtime(profile, crews, days, key_arr, on, hol_c, sc, active, month_end_extra):
+    """Planned overtime per person for office teams, crews x days.
+
+    Returns the hours a person works over their shift on each worked weekday,
+    the week's planned overtime per person (on every day of the week), and the
+    backlog Saturdays a team works. Every part is set by the calendar and the
+    team's own figures, so the history and a forecast agree on any week they
+    share. A tenant without office teams gets zeros and no Saturdays."""
+    n_c, n_d = len(crews), len(days)
+    ot_day = np.zeros((n_c, n_d))
+    ot_week = np.zeros((n_c, n_d))
+    sat = np.zeros((n_c, n_d), dtype=bool)
+    sites = {s.key: s for s in profile.sites}
+    office = [s for s in profile.sites if s.overtime_h_week or s.month_end_h or s.backlog_rate
+              or s.key in profile.backlog_weeks]
+    if not office and not month_end_extra.any():
+        return ot_day, ot_week, sat
+
+    weekday = np.asarray(days.weekday)
+    week_start = days - pd.to_timedelta(weekday, unit="D")
+    weeks = pd.DatetimeIndex(week_start.unique())
+    span = days.union(weeks).union(weeks + pd.Timedelta(days=6))
+    me_sets, me_arr, me_cnt = {}, {}, {}
+    for n in {s.month_end_days for s in profile.sites}:
+        me_sets[n] = _month_end_days(span, profile.holidays, n)
+        me_arr[n] = np.array([d.strftime("%Y-%m-%d") in me_sets[n] for d in days])
+        in_week = {w: sum((w + pd.Timedelta(days=k)).strftime("%Y-%m-%d") in me_sets[n] for k in range(5)) for w in weeks}
+        me_cnt[n] = np.array([in_week[w] for w in week_start])
+
+    backlog = {(s.key, w): backlog_week(profile, s, w) for s in profile.sites for w in weeks}
+
+    # each team's own level of overtime, from its own stream
+    team = np.random.default_rng([profile.seed, 17]).lognormal(0, 0.3, n_c)
+    ids = crews["crew_id"].to_numpy()
+    shift_h = np.zeros((n_c, n_d))
+    for crew_id, h in sc.overtime_shift.items():
+        shift_h[int(np.flatnonzero(ids == crew_id)[0]), active] += h
+    cancelled = np.zeros((n_c, n_d), dtype=bool)
+    for crew_id in sc.no_backlog:
+        cancelled[int(np.flatnonzero(ids == crew_id)[0]), active] = True
+
+    sat_h = BACKLOG_SATURDAY_MIN / 60.0 * BACKLOG_SATURDAY_SHARE
+    for i, c in enumerate(crews.itertuples()):
+        s = sites[c.site]
+        week_h = np.clip(s.overtime_h_week * team[i] + shift_h[i], 0, None)
+        share = np.array([sum(PATTERNS[k].cycle) / len(PATTERNS[k].cycle) for k in key_arr[i]])
+        bound = np.array([PATTERNS[k].weekday_bound and not PATTERNS[k].night for k in key_arr[i]])
+        in_backlog = np.array([backlog[(s.key, w)] for w in week_start]) & bound & ~cancelled[i]
+        me_h = s.month_end_h + month_end_extra[i]
+        me, me_count = me_arr[s.month_end_days], me_cnt[s.month_end_days]
+        workday = on[i] & (weekday < 5)
+        ot_day[i] = np.where(workday, week_h / (7 * share)
+                             + np.where(in_backlog, BACKLOG_WEEKDAY_H, 0.0)
+                             + np.where(me, me_h, 0.0), 0.0)
+        sat[i] = in_backlog & (weekday == 5) & ~hol_c[i]
+        ot_week[i] = (week_h + np.where(in_backlog, 5 * BACKLOG_WEEKDAY_H + sat_h, 0.0) + me_h * me_count)
+    return ot_day, ot_week, sat
+
+
 def simulate(
     profile: TenantProfile,
     crews: pd.DataFrame,
@@ -753,6 +951,7 @@ def simulate(
     absence_after = np.ones((n_c, n_d))
     impairment_after = np.ones((n_c, n_d))
     heat_after = np.ones((n_c, n_d))
+    month_end_extra = np.zeros((n_c, n_d))
     for a in profile.past_actions:
         rows = np.isin(ids, a.crew_ids(crews))
         after = np.zeros(n_d, dtype=bool) if a.key in exclude else np.asarray(days >= pd.Timestamp(a.start))
@@ -763,6 +962,7 @@ def simulate(
         absence_after[np.ix_(rows, after)] *= a.absence_scale
         impairment_after[np.ix_(rows, after)] *= a.impairment_scale
         heat_after[np.ix_(rows, after)] *= a.heat_scale
+        month_end_extra[np.ix_(rows, before)] += a.month_end_h_before
 
     # Holidays by crew: a site may keep its own (a US depot in a South
     # African tenant), and the return after one raises absence there only.
@@ -776,11 +976,13 @@ def simulate(
     duty_min = np.full((n_c, n_d), np.nan)
     duty_points = np.zeros((n_c, n_d))
     monday = np.ones((n_c, n_d))
+    key_arr = np.empty((n_c, n_d), dtype=object)
 
     for i, c in enumerate(crews.itertuples()):
         keys = base_keys[i].copy()
         if c.crew_id in sc.pattern_swap:
             keys[active] = sc.pattern_swap[c.crew_id]
+        key_arr[i] = keys
         for key in set(keys):
             mask = keys == key
             p = PATTERNS[key]
@@ -805,8 +1007,16 @@ def simulate(
     dept_fatigue = np.array([d["mean_fatigue"] for d in dept])[:, None]
     night = np.array([PATTERNS[p].night for p in crews["pattern"]])[:, None]
 
+    # Office overtime: planned extra hours, backlog Saturdays and the week's
+    # total, which is what workload strain is set by.
+    ot_day, ot_week, backlog_sat = _office_overtime(profile, crews, days, key_arr, on, hol_c, sc, active,
+                                                    month_end_extra)
+    on = on | backlog_sat
+    run = np.where(backlog_sat, 6, run)
+    ot_points = OT_POINTS * np.clip(ot_week - OT_FREE_H, 0, None)
+
     roster_points = roster.fatigue_contribution(short_rest, late, split, notice)
-    run_points = np.where(late > 0.5, np.clip(run - 6, 0, None) * NIGHT_RUN_POINTS,
+    run_points = np.where(late > 0.5, np.clip(run - profile.night_free_run, 0, None) * profile.night_run_points,
                           np.clip(run - 4, 0, None) * DAY_RUN_POINTS)
     # Day-to-day variation, from its own stream so it is the same in every
     # draw: it is part of the measured score, not of the uncertainty.
@@ -817,8 +1027,8 @@ def simulate(
     shift_pts = np.zeros((n_c, n_d))
     for crew_id, pts in sc.fatigue_shift.items():
         shift_pts[int(np.flatnonzero(ids == crew_id)[0]), active] += pts
-    fatigue = np.clip(dept_fatigue + roster_points + run_points + daily + fatigue_before + duty_points + osa + shift_pts,
-                      0, 100)
+    fatigue = np.clip(dept_fatigue + roster_points + run_points + daily + fatigue_before + duty_points + osa + shift_pts
+                      + ot_points, 0, 100)
 
     # A crew is rostered only from the day it joined the season.
     joined = pd.to_datetime(crews["joined"]) if "joined" in crews else pd.Series(pd.NaT, index=crews.index)
@@ -874,6 +1084,9 @@ def simulate(
     size = crews["size"].to_numpy()[:, None].astype(float)
     scheduled = np.where(on, size, 0.0)
     scheduled = np.where(on & hol_c & ~night, np.round(size * HOLIDAY_ROSTER), scheduled)
+    # a backlog Saturday: most of the team comes in for a shorter day
+    scheduled = np.where(backlog_sat, np.round(size * BACKLOG_SATURDAY_SHARE), scheduled)
+    shift = np.where(backlog_sat, float(BACKLOG_SATURDAY_MIN), shift)
 
     wave = _wave_factor(profile, crews, days, as_of)
     if sc.wave_relief:
@@ -900,10 +1113,20 @@ def simulate(
     rate = np.array([sites[s].output_per_minute for s in crews["site"]])[:, None]
 
     shape = (draws, n_c, n_d)
-    absent = rng.binomial(np.broadcast_to(scheduled.astype(int), shape), np.broadcast_to(p_abs, shape))
+    n_sched = np.broadcast_to(scheduled.astype(int), shape)
+    if profile.common_draws:
+        # numpy's binomial takes no random number where a crew is not rostered,
+        # so a change that adds a shift moves every later draw. One uniform
+        # per crew-day, inverted, keeps the draws paired.
+        u = rng.random(shape)
+        absent = np.clip(binom.ppf(u, n_sched, np.broadcast_to(p_abs, shape)), 0, n_sched).astype(int)
+    else:
+        absent = rng.binomial(n_sched, np.broadcast_to(p_abs, shape))
     present = scheduled[None] - absent
     # half of absent shifts are covered with overtime by the people present
     overtime = np.round(absent * shift[None] * 0.5)
+    # planned overtime, worked by the people present
+    overtime = overtime + present * (ot_day * 60.0)[None]
     stoppage = rng.random(shape) < dis_rate[None]
     # curtailment hits a whole site on the same day
     site_codes, site_keys = pd.factorize(crews["site"])
@@ -934,6 +1157,7 @@ def simulate(
         "pulse_response": pulse_response, "wave": wave,
         "heat_excess": heat_excess, "heat_sensitivity": heat_sens, "wbgt_max": wbgt_max,
         "weather": weather, "days_in_season": days_in,
+        "ot_day": ot_day, "ot_week": ot_week, "backlog_saturday": backlog_sat,
     }
 
 
@@ -969,5 +1193,8 @@ def crew_days(profile: TenantProfile, crews: pd.DataFrame, days: pd.DatetimeInde
         "source_dataset": f"synthetic_{profile.key}",
         "sick_absent": sick,
         "run_length": sim["run"][ci, di],
+        "overtime_planned_h": sim["ot_day"][ci, di].round(3),
+        "overtime_week_h": sim["ot_week"][ci, di].round(3),
+        "backlog_saturday": sim["backlog_saturday"][ci, di],
     })
     return df

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Money } from "@/components/platform/Currency";
-import { LOSS_META, dayLabel, dayMonth, hours, lossesFor, pct, points, temp, tempDelta } from "../format";
+import { LOSS_META, dayLabel, dayMonth, hours, lossLabel, lossesFor, pct, points, temp, tempDelta } from "../format";
 
 /*
   Productive capacity overview.
@@ -27,9 +27,9 @@ const SPAN = { week: "7 days", four_weeks: "4 weeks", quarter: "13 weeks" };
 const spanOf = (period, w) => (w.label === "Season" ? null : SPAN[period]);
 
 const LOSS_NOTES = {
-  absence: (w) =>
+  absence: (w, feed) =>
     w.absence_split?.sick != null
-      ? `Sick leave ${pct(w.absence_split.sick, 0)} · unplanned other ${pct(w.absence_split.other, 0)}`
+      ? `Sick leave ${pct(w.absence_split.sick, 0)} · ${feed.notes?.absence_other || "unplanned other"} ${pct(w.absence_split.other, 0)}`
       : null,
   fatigue: (w, feed) => feed.notes?.fatigue,
   heat: (w, feed) => feed.notes?.heat,
@@ -127,7 +127,7 @@ export default function CapacityOverview({ feed, tenant }) {
           role="img"
           aria-label={
             `Effective ${pct(w.capacity_ratio)}; ` +
-            losses.map((k) => `${LOSS_META[k].label.toLowerCase()} ${pct(w.losses[k].share)}`).join("; ")
+            losses.map((k) => `${lossLabel(k, tenant).toLowerCase()} ${pct(w.losses[k].share)}`).join("; ")
           }
         >
           <div className="cap-stack-effective" style={{ width: pct(w.capacity_ratio, 2) }}>
@@ -145,7 +145,7 @@ export default function CapacityOverview({ feed, tenant }) {
               <div key={k} className="cap-loss">
                 <div className="cap-loss-name">
                   <span className="cap-swatch" style={{ background: meta.color }} />
-                  {meta.label}
+                  {lossLabel(k, tenant)}
                   {meta.operational ? <span className="cap-tag">not health</span> : null}
                 </div>
                 <div className="cap-loss-value">
@@ -179,7 +179,7 @@ export default function CapacityOverview({ feed, tenant }) {
                 <th scope="col" className="num">{tenant.groupLabel}</th>
                 <th scope="col" className="num">Capacity</th>
                 {losses.filter((k) => k !== "disruption").map((k) => (
-                  <th key={k} scope="col" className="num">{LOSS_META[k].label}</th>
+                  <th key={k} scope="col" className="num">{lossLabel(k, tenant)}</th>
                 ))}
                 <th scope="col" className="num">{feed.output_label || "Output vs plan"}</th>
                 <th scope="col" className="num">Trend</th>
@@ -218,7 +218,9 @@ export default function CapacityOverview({ feed, tenant }) {
         <div className="cap-cards">
           {feed.opportunities.map((o) => (
             <div key={o.driver} className="cap-card">
-              <span className={`cap-chip is-${o.driver}`}>{DRIVER_TAG[o.driver] || o.driver}</span>
+              <span className={`cap-chip is-${o.driver}`}>
+                {o.driver === "fatigue" ? lossLabel("fatigue", tenant) : DRIVER_TAG[o.driver] || o.driver}
+              </span>
               <div className="cap-card-title">{o.title}</div>
               <div className="cap-card-action">{o.action}</div>
               <div className="cap-card-foot">
@@ -234,12 +236,14 @@ export default function CapacityOverview({ feed, tenant }) {
         </p>
       </section>
 
-      {feed.synthetic && !quiet && feed.method ? <MethodNote method={feed.method} units={tenant.units} /> : null}
+      {feed.synthetic && !quiet && feed.method ? (
+        <MethodNote method={feed.method} units={tenant.units} strain={tenant.driverVariant === "strain"} />
+      ) : null}
     </>
   );
 }
 
-function MethodNote({ method, units }) {
+function MethodNote({ method, units, strain = false }) {
   const asPct = (v) => (v * 100).toFixed(3) + "%";
   if (method.driver === "heat") {
     // Per degree in the tenant's units: a slope per degree C is 1.8 times one per degree F.
@@ -256,7 +260,9 @@ function MethodNote({ method, units }) {
   }
   return (
     <p className="cap-method">
-      How fatigue is costed: its effect is estimated from output, within each crew, at {asPct(method.estimated_per_point)} of working time per point of fatigue score above{" "}
+      How {strain ? "strain" : "fatigue"} is costed: its effect is estimated from output, within each{" "}
+      {strain ? "team" : "crew"}, at {asPct(method.estimated_per_point)} of working time per point of{" "}
+      {strain ? "strain score (overtime, backlog weeks and night runs)" : "fatigue score"} above{" "}
       {method.reference_score} (90% interval {asPct(method.ci90[0])} to {asPct(method.ci90[1])}).
       {" "}This data is synthetic, so the true value is known: {asPct(method.true_per_point)}.
       {method.applied ? "" : " The interval includes no effect, so none is applied."}

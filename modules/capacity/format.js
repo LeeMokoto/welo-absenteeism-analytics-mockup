@@ -108,6 +108,16 @@ export const LOSS_META = {
   disruption: { label: "Disruption", color: "#B9B2A8", operational: true },
 };
 
+/*
+  A loss's name for a tenant. The fatigue-type loss is named for the tenant's
+  driver where it is not fatigue: an office's workload strain.
+*/
+const LOSS_LABEL_BY_VARIANT = { strain: { fatigue: "Workload strain" } };
+
+export function lossLabel(key, tenant) {
+  return LOSS_LABEL_BY_VARIANT[tenant?.driverVariant]?.[key] || LOSS_META[key]?.label || key;
+}
+
 /* The losses a tenant actually measures, in display order. */
 export function lossesFor(feed) {
   const measured = new Set(feed?.drivers_measured || []);

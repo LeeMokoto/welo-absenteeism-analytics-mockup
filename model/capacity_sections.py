@@ -29,6 +29,8 @@ FATIGUE_THRESHOLD = 0.025      # a crew losing more than this share to fatigue i
 MEASURE_DAYS = 90              # the window either side of an action's start
 MIN_POST_DAYS = 28             # an action needs this long before its first read
 N_BOOT = 300
+# The owners whose actions sit with a clinical service, and that service.
+CLINICAL_OWNERS = {"Occupational health": "occupational health", "Employee wellness": "the wellbeing service"}
 
 
 def _h(minutes) -> float:
@@ -42,6 +44,11 @@ def _share(part, whole):
 def _window(cap: pd.DataFrame, end: pd.Timestamp, days: int) -> pd.DataFrame:
     start = end - pd.Timedelta(days=days - 1)
     return cap[(cap["period_date"] >= start) & (cap["period_date"] <= end)]
+
+
+def _groups_word(profile) -> str:
+    """What the tenant's groups are called, in a sentence: crews, route groups, teams."""
+    return getattr(profile, "group_prefix", "Crew").lower() + "s"
 
 
 def _reportable(crews: pd.DataFrame) -> pd.DataFrame:
@@ -82,7 +89,7 @@ def absence_section(cap: pd.DataFrame, crews: pd.DataFrame, profile, end: pd.Tim
     # Groups whose absence rose most: site by unit where a site has units,
     # otherwise site by roster pattern. Reportable crews only.
     rep = _reportable(crews).copy()
-    rep["group"] = np.where(rep["unit"].notna(), rep["site_name"] + " · " + rep["unit"].fillna("") + " crews",
+    rep["group"] = np.where(rep["unit"].notna(), rep["site_name"] + " · " + rep["unit"].fillna("") + " " + _groups_word(profile),
                             rep["site_name"] + " · " + rep["pattern"].map(S.PATTERN_NAMES).str.lower())
     keyed = cap.merge(rep[["crew_id", "group"]], on="crew_id")
     recent = _window(keyed, end, 21)
@@ -361,8 +368,8 @@ def measure_actions(cap: pd.DataFrame, crews: pd.DataFrame, profile, end: pd.Tim
                       "start_month": start.strftime("%b"),
                       "target": _monthly(cap, target, list(months)),
                       "comparison": _monthly(cap, comparison, list(months)),
-                      "target_label": f"{site} ({len(target)} crews)",
-                      "comparison_label": f"{len(comparison)} comparison crews in the same department"}
+                      "target_label": f"{site} ({len(target)} {_groups_word(profile)})",
+                      "comparison_label": f"{len(comparison)} comparison {_groups_word(profile)} in the same department"}
     confirmed = [r for r in out if r["result"] == "Confirmed"]
     recovered = sum(r["recovered_hours"] for r in confirmed)
     measuring = [r for r in out if r["result"] == "Measuring"]
@@ -383,7 +390,7 @@ def measure_actions(cap: pd.DataFrame, crews: pd.DataFrame, profile, end: pd.Tim
     }
 
 
-def action_queue(found: list, measured: dict, crews: pd.DataFrame) -> list:
+def action_queue(found: list, measured: dict, crews: pd.DataFrame, groups: str = "crews") -> list:
     """The control centre's list: open proposals first, then past actions."""
     rep = set(_reportable(crews)["crew_id"])
     size = crews.set_index("crew_id")["size"]
@@ -395,8 +402,8 @@ def action_queue(found: list, measured: dict, crews: pd.DataFrame) -> list:
             "title": o["action"], "why": o["title"], "change": o["action"],
             "crews": o["crews"], "owner": o["owner"],
             "expected_hours_month": o["recoverable_hours_month"], "expected_range": o["recoverable_range"],
-            "measured_by": "Capacity of these crews against comparison crews in the same department, "
-                           "with crews fixed at the start; first read 30 days after the change.",
+            "measured_by": f"Capacity of these {groups} against comparison {groups} in the same department, "
+                           f"with {groups} fixed at the start; first read 30 days after the change.",
             "checks": {"crews_only": True,
                        "min_group": bool(ids) and all(c in rep and size[c] >= THRESHOLD for c in ids),
                        "clinical": o.get("clinical", "none")},
@@ -410,10 +417,10 @@ def action_queue(found: list, measured: dict, crews: pd.DataFrame) -> list:
             "expected_range": a["expected_range"],
             "measured_hours_month": a.get("measured_hours_month"), "measured_range": a.get("measured_range"),
             "first_read": a.get("first_read"),
-            "measured_by": f"Capacity of these crews against {a['comparison_crews']} comparison crews in the same "
-                           "department, with crews fixed at the start.",
+            "measured_by": f"Capacity of these {groups} against {a['comparison_crews']} comparison {groups} in the same "
+                           f"department, with {groups} fixed at the start.",
             "checks": {"crews_only": True, "min_group": True,
-                       "clinical": "occupational health" if a["owner"] == "Occupational health" else "none"},
+                       "clinical": CLINICAL_OWNERS.get(a["owner"], "none")},
         })
     return queue
 
@@ -596,3 +603,102 @@ def duty_section(cap: pd.DataFrame, crews: pd.DataFrame, profile, rates: dict, p
 
 def _run(key: str) -> int:
     return _runs(key)
+
+
+# --- Workload strain (office teams) ----------------------------------------------
+
+STRAIN_BINS = [(0, 1.5, "Under 1.5 h"), (1.5, 2.5, "1.5 to 2.5 h"), (2.5, 4, "2.5 to 4 h"), (4, 6, "4 to 6 h"),
+               (6, 99, "Over 6 h")]
+
+
+def strain_section(cap: pd.DataFrame, crews: pd.DataFrame, profile, end: pd.Timestamp, found: list) -> dict:
+    """The workload strain page: overtime, backlog Saturdays and long night
+    runs, by function, from schedules and overtime records only. Teams, never
+    people, and no keystroke, screen, email or calendar data."""
+    last28 = _window(cap, end, 28)
+    rep = _reportable(crews)
+    lr = last28[last28["crew_id"].isin(rep["crew_id"])].merge(rep[["crew_id", "pattern", "size"]], on="crew_id")
+    planned = last28["planned_minutes"].sum()
+    night = lambda k: S.PATTERNS[k].night  # noqa: E731
+
+    # Each team's weekly overtime per person, averaged over its worked days.
+    team = lr.groupby("crew_id").agg(ot=("overtime_week_h", "mean"), strain=("fatigue_minutes", "sum"),
+                                     planned=("planned_minutes", "sum"), run=("run_length", "max"))
+    team = team.join(rep.set_index("crew_id")[["site", "size", "pattern"]])
+
+    def weighted_ot(t: pd.DataFrame) -> float | None:
+        return round(float((t["ot"] * t["size"]).sum() / t["size"].sum()), 1) if len(t) else None
+
+    # The curve reads day teams only, so a night run's strain is not counted
+    # as overtime's; night runs have their own check below.
+    day_teams = team[~team["pattern"].map(night)]
+    curve = []
+    for lo, hi, label in STRAIN_BINS:
+        t = day_teams[(day_teams["ot"] >= lo) & (day_teams["ot"] < hi)]
+        curve.append({"label": label, "teams": int(len(t)),
+                      "share": _share(t["strain"].sum(), t["planned"].sum()) if len(t) else None})
+
+    sats = lr[lr["backlog_saturday"].astype(bool)].groupby("site")["period_date"].nunique()
+    by_function = []
+    for x in profile.sites:
+        t = team[team["site"] == x.key]
+        g = lr[lr["site"] == x.key]
+        is_night = bool(len(t)) and bool(t["pattern"].map(night).all())
+        by_function.append({
+            "function": x.name,
+            "teams": int(len(t)),
+            "people": int(t["size"].sum()),
+            "overtime_week_h": weighted_ot(t),
+            "saturdays": int(sats.get(x.key, 0)),
+            "longest_run": int(t["run"].max()) if len(t) else None,
+            "run_unit": "nights" if is_night else "days",
+            "strain_loss": _share(g["fatigue_minutes"].sum(), g["planned_minutes"].sum()),
+        })
+    by_function.sort(key=lambda r: -(r["strain_loss"] or 0))
+
+    nights = team[team["pattern"].map(night)]
+    over = nights[nights["run"] > profile.night_free_run]
+    top_sats = (next(s.name for s in profile.sites if s.key == sats.idxmax()), int(sats.max())) if len(sats) else None
+
+    check = None
+    opp = next((o for o in found if o.get("key") == "open-strain-nights"), None)
+    if opp:
+        swap = opp["scenario"]["pattern_swap"]
+        ids = sorted(swap)
+        t = rep[rep["crew_id"].isin(ids)]
+        g = lr[lr["crew_id"].isin(ids)]
+        new = next(iter(swap.values()))
+        on = lambda k: sum(S.PATTERNS[k].cycle) / len(S.PATTERNS[k].cycle)  # noqa: E731
+        extra = len(t) * (float(np.mean([on(k) for k in t["pattern"]])) / on(new) - 1)
+        site_teams = team[team["site"] == opp["site"]]
+        dept = next(s.department for s in profile.sites if s.key == opp["site"])
+        # cross-trained from the day function in the same department with the most teams
+        day_sites = [s for s in profile.sites if s.department == dept and s.key != opp["site"]]
+        source = max(day_sites, key=lambda s: s.crews).name if day_sites else None
+        check = {
+            "group": opp["group_label"],
+            "crews": int(len(site_teams)),
+            "now": {"pattern": S.PATTERN_NAMES[t["pattern"].iloc[0]],
+                    "over_free_run": int((site_teams["run"] > profile.night_free_run).sum()),
+                    "strain_loss": _share(lr.loc[lr["site"] == opp["site"], "fatigue_minutes"].sum(),
+                                          lr.loc[lr["site"] == opp["site"], "planned_minutes"].sum()),
+                    "moved_strain_loss": _share(g["fatigue_minutes"].sum(), g["planned_minutes"].sum())},
+            "proposed": {"pattern": S.PATTERN_NAMES[new], "over_free_run": 0,
+                         "moved_strain_loss": round(opp["after_fatigue_share"], 4)},
+            "relief_teams": int(math.ceil(extra - 1e-9)) if extra > 0 else 0,
+            "relief_from": source,
+            "recoverable_hours_month": opp["recoverable_hours_month"],
+        }
+
+    return {
+        "variant": "strain",
+        "hours": round(_h(last28["fatigue_minutes"].sum())),
+        "share": _share(last28["fatigue_minutes"].sum(), planned),
+        "planned_hours": round(_h(planned)),
+        "overtime_week_h": weighted_ot(team),
+        "backlog_saturdays": {"function": top_sats[0], "count": top_sats[1]} if top_sats else None,
+        "night_teams": {"over": int(len(over)), "total": int(len(nights)), "free_run": profile.night_free_run},
+        "curve": curve,
+        "by_function": by_function,
+        "pattern_check": check,
+    }

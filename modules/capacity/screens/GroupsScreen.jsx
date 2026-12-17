@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { BANDS, LOSS_META, band, dayLabel, dayMonth, pct } from "../format";
+import { BANDS, LOSS_META, band, dayLabel, dayMonth, lossLabel, pct } from "../format";
 
 /*
   Productive capacity by group and day: crews, field blocks, depots or teams,
@@ -153,7 +153,7 @@ export default function GroupsScreen({ feed, tenant, initialSite = null }) {
               {measured.map((k) => (
                 <div key={k}>
                   <div className="cap-detail-loss">
-                    <span>{LOSS_META[k].label}{LOSS_META[k].operational ? " (not health)" : ""}</span>
+                    <span>{lossLabel(k, tenant)}{LOSS_META[k].operational ? " (not health)" : ""}</span>
                     <strong>{pct(sel.losses[k])}</strong>
                   </div>
                   <div className="cap-meter">

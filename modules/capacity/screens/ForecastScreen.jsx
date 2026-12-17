@@ -48,7 +48,7 @@ export default function ForecastScreen({ feed, tenant }) {
           <h1 className="cap-title">Capacity forecast</h1>
           <p className="cap-sub">
             Next 14 days, {dayMonth(fc.start)} to {dayMonth(fc.end)} · from rosters, absence trends and the{" "}
-            {feed.drivers?.heat ? "heat outlook" : "fatigue model"}
+            {feed.drivers?.heat ? "heat outlook" : tenant?.driverVariant === "strain" ? "strain model" : "fatigue model"}
           </p>
         </div>
         <div className="cap-toggle" role="group" aria-label="Scenario">
@@ -57,10 +57,10 @@ export default function ForecastScreen({ feed, tenant }) {
         </div>
       </div>
 
-      <div className="cap-chips" role="group" aria-label="Site">
+      <div className="cap-chips" role="group" aria-label={tenant.siteSingular || "site"}>
         {siteKeys.map((k) => (
           <button key={k} type="button" aria-pressed={siteKey === k} onClick={() => setSiteKey(k)}>
-            {fc.sites[k].name}
+            {k === "all" ? `All ${(tenant.siteLabel || "Sites").toLowerCase()}` : fc.sites[k].name}
           </button>
         ))}
       </div>
@@ -90,7 +90,9 @@ export default function ForecastScreen({ feed, tenant }) {
 
       <section aria-labelledby="cap-chart" className="cap-panel">
         <div className="cap-panel-head">
-          <h2 id="cap-chart">{site.name} · daily forecast capacity</h2>
+          <h2 id="cap-chart">
+            {siteKey === "all" ? `All ${(tenant.siteLabel || "Sites").toLowerCase()}` : site.name} · daily forecast capacity
+          </h2>
           <span>Dot is the forecast, line is the likely range</span>
         </div>
         <div className="cap-chart">
@@ -142,7 +144,7 @@ export default function ForecastScreen({ feed, tenant }) {
             <thead>
               <tr>
                 <th scope="col">Day</th>
-                <th scope="col">Site</th>
+                <th scope="col">{(tenant.siteSingular || "site")[0].toUpperCase() + (tenant.siteSingular || "site").slice(1)}</th>
                 <th scope="col" className="num">Forecast</th>
                 <th scope="col" className="num">Short by</th>
                 <th scope="col">Main driver</th>
