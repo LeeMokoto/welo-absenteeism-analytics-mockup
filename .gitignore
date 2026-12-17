@@ -37,3 +37,4 @@ modules/absence/data/portfolio.js
 # Generated control centre monthly series (built from the pipeline by
 # scripts/build-control-centre-data.mjs before each build).
 modules/control-centre/data/series.js
+modules/capacity/data/feeds.js

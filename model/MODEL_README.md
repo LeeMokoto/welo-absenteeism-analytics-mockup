@@ -116,6 +116,50 @@ The UCI subset is small (about 200 rows). It is enough to demonstrate the pipeli
 
 Only two things. The `welo_pipeline/adapters/glencore.py` stub gets a real `load` implementation that reads whatever shape Glencore ships and renames the columns to the canonical Welo schema (the documented rename map in that file is the starting point). A new config file at `configs/glencore.yaml` points the pipeline at the Glencore adapter instead of the UCI plus synthetic mining combination. Everything else, from feature engineering through model training to the dashboard JSON shape, is untouched.
 
+## Productive capacity (prototype)
+
+The `capacity` package measures productive capacity per crew per day: the share of planned crew minutes that became effective work once absence, fatigue, heat, presenteeism and operational disruption are taken out. It sits beside the absence pipeline rather than inside it, because the grain is different (crew-day, not employee-month) and nothing in it is keyed by person.
+
+```bash
+python -m capacity --config configs/capacity_garment.yaml
+```
+
+The prototype runs on the public UCI garment productivity dataset (`data/public/garment/`, CC BY 4.0, see `SOURCE.md`). It is the only public data with crew targets, actual output and lost time in one place. It has no health data, so it tests the method, not a health claim. Headcount below a crew's usual level stands in for absence, and overtime above 2 hours per worker a day stands in for fatigue. Heat and presenteeism are wired in but unmeasured in this source, and every row says which drivers it actually had.
+
+What it found (`reports/capacity_validation.garment.json`, 1,197 crew-days, 24 crews, January to March 2015):
+
+- **Fatigue, finishing:** each hour of overtime per worker above 2 hours a day cut per-worker efficiency by about 2.2% (90% interval 0.7% to 3.2%). That is the one fatigue slope the data supports, and calibration applies it to finishing only.
+- **Fatigue, sewing:** no clear overtime effect (interval from a 2.9% loss to a 1.3% gain), so the slope stays at zero.
+- **Short staffing, sewing:** a crew 10% below its usual headcount lost about 3.9% of per-worker efficiency on top of the missing people (interval 1.4% to 8.5%). Finishing shows the same direction without a clear interval.
+- **Changeovers:** the largest single driver. Each style change cut sewing efficiency by about 11%. It is operational, not health, and is kept out of the health loss.
+- **Out of sample:** on the last 12 working days, adding the health drivers to a crew-level baseline cut forecast error by 2.2%; adding all drivers cut it by 3.8%.
+- **Loss shares:** absence 1.9% of planned minutes, fatigue 0.4%, disruption 0.1%. Mean capacity 96.6%.
+
+The effects are small and the data covers ten weeks at one factory, so these are proofs of method, not effect sizes to quote. A tenant adapter that supplies rosters, output per crew and, where available, WBGT and an aggregated presenteeism score replaces the garment adapter; `compute` and `validate` stay as they are.
+
+### Demo tenant feeds
+
+```bash
+python build_capacity_feeds.py        # every tenant with a profile: base, agriculture, transport, service
+```
+
+`capacity/synthetic.py` generates 26 weeks of crew-day history for a demo tenant, and `build_capacity_feeds.py` turns it into `data/outputs/capacity_feed.<tenant>.json`, which the app's build carries into the capacity screens (`scripts/build-capacity-module-data.mjs`).
+
+- **Tied to the absence model.** Absence rates and mean fatigue by department come from `dashboard_feed.json`, and roster fatigue uses `welo_pipeline.roster.fatigue_contribution`, so the capacity and absence screens describe the same workforce.
+- **Crews only.** A crew is a group on one roster. Nothing is generated per person, and a crew under 5 people reaches the feed with its name and pattern only.
+- **Known effects, checked.** The generator's fatigue cost is written down. The builder estimates it back from output, within each crew, and reports both: 0.161% of working time per point of fatigue score above 50 (90% interval 0.154% to 0.169%) against a true 0.160%. The slope is applied only if its whole interval shows a loss.
+- **Forecast and actions.** The next 14 days are 300 simulated runs, as planned and with the open actions. Each action's recoverable hours come from running the same model with and without it, measured as capacity regained on the hours already planned, so a roster change is not credited with the shifts it moves.
+
+Every number in these feeds is modelled on synthetic data, and the feed says so (`synthetic: true`).
+
+`tests/test_capacity_suppression.py` audits every tenant's feed as it is built: no person-level keys, no pulse free text, every headcount attached to a group at 5 or more, suppressed groups carrying a name and pattern only, no site total sharing the groups' 14-day window (so a suppressed group cannot be worked out by difference), and every action and measurement on groups of 5 or more. The app's build (`scripts/build-capacity-module-data.mjs`) refuses a feed that fails the person-level or free-text checks.
+
+**Agriculture (`capacity_feed.agriculture.json`).** Demo Valley Growers: 48 picking and packhouse crews on five field blocks, through the 2026 harvest to 16 August. Heat is its fatigue-type driver. Each crew-day's heat is the mean WBGT excess above 80 F across its own shift window (`wbgt_shift_c`), scaled up for crews in their first days of the season (`heat_sensitivity`), and its cost per degree is estimated from output the same way as fatigue's: 4.00% of shift time per degree C against a true 4.0%. Weather is modelled (a seasonal maximum, a regional anomaly and the heat events the demo shows); a file at `data/public/weather/agriculture_wbgt.csv` (date, hour, ranch, wbgt_c) replaces it where it has values, and the feed's `weather_source` says which. Past actions that do not target heat are measured with modelled heat loss added back, so a comparison block's different weather is not read as the action's effect.
+
+**Transport (`capacity_feed.transport.json`).** Demo Freight Lines: 64 route groups of drivers out of five depots, three in South Africa and two in the US, each depot keeping its own public holidays. Fatigue is hours of service: a duty's length sets the shift and adds fatigue past its tenth hour, rests under 10 hours and night duty add through the roster features, and a depot's unscreened share for sleep apnoea adds fatigue across its groups. Telematics events per 1,000 km are modelled from the same fatigue score, per route group. Route groups are too small for 5 pulse answers each, so the pulse is reported by depot (`pulse_level`). Transport's actions are priced on the groups they change.
+
+**Service operations (`capacity_feed.service.json`).** Demo Shared Services: 52 contact centre and back office teams in six functions, to 12 December. Its fatigue-type driver is workload strain, scored from schedules and overtime records only: a team's planned overtime per person in the week (hours beyond the first), the weekday overtime and Saturday a backlog week brings, month-end hours in finance, and runs of night shifts past the fifth. No keystroke, screen, email or calendar data is used, and nothing in the generator models any. Backlog weeks are planned ahead on the profile or drawn from each week's own stream, so the history and a forecast agree on the weeks they share. Its cost per strain point is estimated from cases handled the same way as fatigue's: 0.161% of working time per point against a true 0.160%. Absence is drawn by inversion from one random number per team-day (`common_draws`), because a change that adds or removes a shift (a backlog Saturday, a night rotation) would otherwise move every later draw, and an action's priced range would carry that noise. The pulse is reported by team, and the absence that is not sick leave is named family responsibility and other.
+
 ## Repository layout at a glance
 
 ```text
