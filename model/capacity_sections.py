@@ -242,6 +242,7 @@ def pulse_section(cap: pd.DataFrame, crews: pd.DataFrame, profile, end: pd.Times
     g = cap[pd.PeriodIndex(cap["period_date"], freq="M") == latest]
     by_site = []
     causes = None
+    mix_minutes, planned_all = {}, 0.0
     for s in profile.sites:
         gs = g[(g["site"] == s.key) & g["crew_id"].isin(rep["crew_id"])]
         total = _share(gs["presenteeism_minutes"].sum(), gs["planned_minutes"].sum()) or 0
@@ -249,6 +250,9 @@ def pulse_section(cap: pd.DataFrame, crews: pd.DataFrame, profile, end: pd.Times
         causes = causes or list(mix)
         by_site.append({"site": s.name, "total": round(total, 4),
                         "causes": {c: round(total * mix.get(c, 0), 4) for c in causes}})
+        planned_all += float(gs["planned_minutes"].sum())
+        for c in causes:
+            mix_minutes[c] = mix_minutes.get(c, 0.0) + float(gs["presenteeism_minutes"].sum()) * mix.get(c, 0)
     by_site.sort(key=lambda r: -r["total"])
     weights = {s.key: int(rep.loc[rep["site"] == s.key, "size"].sum()) for s in profile.sites}
     unwell = sum(profile.worked_unwell.get(k, 0) * w for k, w in weights.items()) / max(sum(weights.values()), 1)
@@ -271,6 +275,9 @@ def pulse_section(cap: pd.DataFrame, crews: pd.DataFrame, profile, end: pd.Times
         "trend": trend,
         "causes": causes or [],
         "by_site": by_site,
+        # The whole tenant's mix: each cause's share of planned hours, largest first.
+        "mix": sorted(({"cause": c, "share": _share(m, planned_all)} for c, m in mix_minutes.items()),
+                      key=lambda r: -(r["share"] or 0)),
         "worked_unwell": round(unwell, 3),
     }
 

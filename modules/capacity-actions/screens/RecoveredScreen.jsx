@@ -111,7 +111,7 @@ export default function RecoveredScreen({ feed, tenant }) {
           <Chart s={s} />
           <p className="cap-foot">
             {tenant.groupLabel} are fixed at the start, so the same groups are compared before and after. The comparison
-            removes season and anything that moved every site.
+            removes season and anything that moved every {tenant.siteSingular}.
           </p>
         </section>
       ) : null}

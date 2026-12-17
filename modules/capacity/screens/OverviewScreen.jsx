@@ -163,6 +163,9 @@ export default function CapacityOverview({ feed, tenant }) {
 
       {feed.drivers?.heat ? <HeatOutlook heat={feed.drivers.heat} units={tenant.units} /> : null}
       {feed.drivers?.fatigue?.variant === "duty-hours" ? <DutyPatterns duty={feed.drivers.fatigue} /> : null}
+      {tenant.collar === "white" && feed.drivers?.pulse?.mix?.length ? (
+        <PresenteeismMix pulse={feed.drivers.pulse} group={tenant.groupLabel.toLowerCase()} />
+      ) : null}
 
       <section aria-labelledby="cap-sites" className="cap-panel is-flush">
         <div className="cap-panel-head is-padded">
@@ -267,6 +270,46 @@ function MethodNote({ method, units, strain = false }) {
       {" "}This data is synthetic, so the true value is known: {asPct(method.true_per_point)}.
       {method.applied ? "" : " The interval includes no effect, so none is applied."}
     </p>
+  );
+}
+
+// The pulse's causes in the words a manager would use.
+const CAUSE_LABELS = {
+  Stress: "Stress and mental strain",
+  Sleep: "Poor sleep",
+  "Back, neck": "Back and neck pain",
+  "Colds, flu": "Colds and flu worked through",
+  Heat: "Heat",
+};
+
+/*
+  What presenteeism is made of. For office work it is the largest health loss
+  after absence, so the overview breaks it down by the cause people name in the
+  pulse. Reported groups only; nobody's answers reach their manager.
+*/
+function PresenteeismMix({ pulse, group }) {
+  const max = Math.max(...pulse.mix.map((m) => m.share || 0), 0.001);
+  return (
+    <section aria-labelledby="cap-mix" className="cap-panel">
+      <div className="cap-panel-head">
+        <h2 id="cap-mix">What presenteeism is made of</h2>
+        <span>Share of planned hours, from the anonymous pulse</span>
+      </div>
+      <div className="cap-duty">
+        {pulse.mix.map((m) => (
+          <div key={m.cause} className="cap-duty-row">
+            <span>{CAUSE_LABELS[m.cause] || m.cause}</span>
+            <span className="cap-meter"><span style={{ width: `${Math.round(((m.share || 0) / max) * 100)}%` }} /></span>
+            <strong>{pct(m.share)}</strong>
+            <span className="cap-duty-events" />
+          </div>
+        ))}
+      </div>
+      <p className="cap-foot">
+        From the {pulse.month} pulse, reported for {group} of 5 or more. Nobody&apos;s answers are shown to their manager.{" "}
+        <Link href="/drivers/pulse" className="cap-link">Presenteeism pulse →</Link>
+      </p>
+    </section>
   );
 }
 

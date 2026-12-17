@@ -3464,6 +3464,24 @@
      }
     }
    ],
+   "mix": [
+    {
+     "cause": "Heat",
+     "share": 0.005
+    },
+    {
+     "cause": "Back, neck",
+     "share": 0.0048
+    },
+    {
+     "cause": "Sleep",
+     "share": 0.0025
+    },
+    {
+     "cause": "Colds, flu",
+     "share": 0.0025
+    }
+   ],
    "worked_unwell": 0.402
   },
   "heat": {

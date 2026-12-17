@@ -3864,6 +3864,24 @@
      }
     }
    ],
+   "mix": [
+    {
+     "cause": "Stress",
+     "share": 0.0143
+    },
+    {
+     "cause": "Sleep",
+     "share": 0.0076
+    },
+    {
+     "cause": "Colds, flu",
+     "share": 0.0074
+    },
+    {
+     "cause": "Back, neck",
+     "share": 0.007
+    }
+   ],
    "worked_unwell": 0.403
   },
   "fatigue": {

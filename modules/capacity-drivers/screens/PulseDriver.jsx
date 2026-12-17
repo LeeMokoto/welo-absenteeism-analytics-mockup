@@ -110,14 +110,14 @@ export default function PulseDriver({ feed, tenant }) {
 
       <section aria-labelledby="pu-cause" className="cap-panel is-flush">
         <div className="cap-panel-head is-padded">
-          <h2 id="pu-cause">By site and cause</h2>
+          <h2 id="pu-cause">By {tenant.siteSingular} and cause</h2>
           <span>Share of planned time lost at work, {p.month}</span>
         </div>
         <div className="cap-scroll">
           <table className="cap-table">
             <thead>
               <tr>
-                <th scope="col">Site</th>
+                <th scope="col">{tenant.siteSingular[0].toUpperCase() + tenant.siteSingular.slice(1)}</th>
                 {p.causes.map((c) => <th key={c} scope="col" className="num">{c}</th>)}
                 <th scope="col" className="num">Total</th>
               </tr>

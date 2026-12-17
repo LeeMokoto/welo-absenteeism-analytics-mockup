@@ -68,6 +68,12 @@ test("the build refuses a feed that describes a person", { skip }, () => {
   assert.ok(check("base", bad).some((p) => p.includes("employee_id")));
 });
 
+test("the build refuses pulse free text", { skip }, () => {
+  const bad = structuredClone(feed);
+  bad.drivers.pulse.comments = ["too tired to concentrate"];
+  assert.ok(check("base", bad).some((p) => p.includes("free text")));
+});
+
 test("the build refuses figures for a suppressed crew", { skip }, () => {
   const bad = structuredClone(feed);
   const site = bad.groups.sites.find((s) => s.crews.some((c) => c.suppressed));

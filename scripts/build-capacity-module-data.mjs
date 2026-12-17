@@ -30,21 +30,27 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DEST = process.env.WELO_CAPACITY_DATA_OUT || join(ROOT, "modules", "capacity", "data", "feeds.js");
 const feedPath = (key) => join(ROOT, "model", "data", "outputs", `capacity_feed.${key}.json`);
 
-const PERSON_KEYS = /^(employee|person|individual|row_id)/i;
+const PERSON_KEYS = /^(employee|person|individual|row_id|staff_id|driver_id|worker)/i;
+// Pulse free text may only ever show for groups of 10 or more, and the demo
+// carries none, so a feed holding any is refused outright.
+const FREE_TEXT_KEYS = /(comment|free_text|verbatim|answer_text|remarks)/i;
 
-function personKeys(value, at = []) {
-  if (Array.isArray(value)) return value.flatMap((v, i) => personKeys(v, [...at, i]));
+function matchingKeys(value, pattern, at = []) {
+  if (Array.isArray(value)) return value.flatMap((v, i) => matchingKeys(v, pattern, [...at, i]));
   if (value && typeof value === "object") {
     return Object.entries(value).flatMap(([k, v]) => [
-      ...(PERSON_KEYS.test(k) ? [[...at, k].join(".")] : []),
-      ...personKeys(v, [...at, k]),
+      ...(pattern.test(k) ? [[...at, k].join(".")] : []),
+      ...matchingKeys(v, pattern, [...at, k]),
     ]);
   }
   return [];
 }
 
 export function check(key, feed) {
-  const problems = personKeys(feed).map((p) => `${key}: per-person field ${p}`);
+  const problems = [
+    ...matchingKeys(feed, PERSON_KEYS).map((p) => `${key}: per-person field ${p}`),
+    ...matchingKeys(feed, FREE_TEXT_KEYS).map((p) => `${key}: pulse free text ${p}`),
+  ];
   const threshold = feed.suppression_threshold ?? 5;
   for (const site of feed.groups?.sites || []) {
     for (const crew of site.crews || []) {
