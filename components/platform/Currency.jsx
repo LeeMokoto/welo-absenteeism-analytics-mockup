@@ -14,6 +14,7 @@ import {
   moneyCompact as fmtMoneyCompact,
   normaliseCurrency,
 } from "@/lib/platform/currency";
+import { scopedStorageKey } from "@/lib/platform/tenants";
 
 /*
   The currency toggle, and the leaf that renders an amount.
@@ -30,9 +31,9 @@ import {
   **The first paint has to match the server.** The chosen currency lives in
   browser storage, which the server cannot see, so rendering the stored
   currency on the first client pass would be a hydration mismatch. Every leaf
-  renders Rand first, exactly as the server did, and switches after mount. A
-  reader who has chosen dollars sees Rand for one frame, which is the honest
-  cost of not reloading the page.
+  renders the tenant's default first, exactly as the server did, and switches
+  after mount. A reader whose choice differs from that default sees the
+  default for one frame, which is the honest cost of not reloading the page.
 
   Rand is the stored unit everywhere. Nothing here writes a converted figure
   back into anything.
@@ -42,30 +43,40 @@ const CurrencyContext = createContext(null);
 
 const STORAGE_KEY = "welo.currency.v1";
 
-export function CurrencyProvider({ rate = DEFAULT_RATE, children }) {
-  // Starts at the default so the first client render matches the server's.
-  const [code, setCode] = useState(DEFAULT_CURRENCY);
+/*
+  `initial` is the tenant's own display currency (a US grower starts in
+  dollars, a South African mine in Rand), and `scope` keeps the visitor's
+  choice per tenant, so switching tenant does not carry one tenant's choice
+  into another that starts somewhere else. The base tenant keeps the key it
+  always had.
+*/
+export function CurrencyProvider({ rate = DEFAULT_RATE, initial = DEFAULT_CURRENCY, scope = null, children }) {
+  const start = normaliseCurrency(initial);
+  const storageKey = scopedStorageKey(STORAGE_KEY, scope);
+  // Starts at the tenant's default so the first client render matches the server's.
+  const [code, setCode] = useState(start);
 
   useEffect(() => {
     // Guarded: storage throws in a private window and returns nothing when the
     // visitor has cleared it, and an empty result is a normal outcome.
+    let stored = null;
     try {
-      const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (stored) setCode(normaliseCurrency(stored));
+      stored = window.localStorage.getItem(storageKey);
     } catch {
       /* the default stands */
     }
-  }, []);
+    setCode(stored ? normaliseCurrency(stored) : start);
+  }, [storageKey, start]);
 
   const choose = useCallback((next) => {
     const c = normaliseCurrency(next);
     setCode(c);
     try {
-      window.localStorage.setItem(STORAGE_KEY, c);
+      window.localStorage.setItem(storageKey, c);
     } catch {
       /* the choice holds for this page either way */
     }
-  }, []);
+  }, [storageKey]);
 
   const value = useMemo(
     () => ({

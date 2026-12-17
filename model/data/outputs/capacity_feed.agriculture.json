@@ -1,0 +1,4005 @@
+{
+ "tenant": "agriculture",
+ "name": "Demo Valley Growers",
+ "synthetic": true,
+ "as_of": "2026-08-16",
+ "suppression_threshold": 5,
+ "cost_per_hour_rand": 786.25,
+ "cost_basis": "of piece-rate output per crew-hour",
+ "output_label": "Output vs plan",
+ "target_ratio": 0.88,
+ "sites": 5,
+ "crews": 48,
+ "crews_reportable": 47,
+ "drivers_measured": [
+  "absence",
+  "heat",
+  "presenteeism",
+  "disruption"
+ ],
+ "weather_source": "modelled",
+ "notes": {
+  "disruption": "Bin and tractor waits",
+  "presenteeism": {
+   "pulse_month": "August",
+   "response_rate": 0.568,
+   "languages": "English or Spanish"
+  },
+  "heat": "Afternoons above 85\u00b0F WBGT"
+ },
+ "windows": {
+  "week": {
+   "label": "This week",
+   "start": "2026-08-10",
+   "end": "2026-08-16",
+   "planned_hours": 35198,
+   "effective_hours": 32410,
+   "capacity_ratio": 0.9208,
+   "losses": {
+    "absence": {
+     "hours": 1377,
+     "share": 0.0391
+    },
+    "fatigue": {
+     "hours": 0,
+     "share": 0.0
+    },
+    "heat": {
+     "hours": 477,
+     "share": 0.0135
+    },
+    "presenteeism": {
+     "hours": 525,
+     "share": 0.0149
+    },
+    "disruption": {
+     "hours": 409,
+     "share": 0.0116
+    }
+   },
+   "health_loss_hours": 2379,
+   "previous_capacity_ratio": 0.9091,
+   "trend_points": 1.2,
+   "cost_rand": 1870489,
+   "absence_split": {
+    "sick": 0.7593,
+    "other": 0.2407
+   },
+   "sites": [
+    {
+     "key": "ranch-c-2",
+     "name": "Ranch C \u00b7 Block 2 \u00b7 Citrus",
+     "crews": 8,
+     "capacity_ratio": 0.9086,
+     "absence": 0.0497,
+     "fatigue": 0.0,
+     "presenteeism": 0.0138,
+     "heat": 0.0108,
+     "disruption": 0.017,
+     "output_vs_plan": 0.997,
+     "output_unit": "bins",
+     "trend_points": -1.6
+    },
+    {
+     "key": "ranch-a-7",
+     "name": "Ranch A \u00b7 Block 7 \u00b7 Table grapes",
+     "crews": 11,
+     "capacity_ratio": 0.9195,
+     "absence": 0.0428,
+     "fatigue": 0.0,
+     "presenteeism": 0.0139,
+     "heat": 0.0093,
+     "disruption": 0.0145,
+     "output_vs_plan": 1.0111,
+     "output_unit": "bins",
+     "trend_points": 0.4
+    },
+    {
+     "key": "ranch-b-3",
+     "name": "Ranch B \u00b7 Block 3 \u00b7 Peaches",
+     "crews": 9,
+     "capacity_ratio": 0.9228,
+     "absence": 0.0269,
+     "fatigue": 0.0,
+     "presenteeism": 0.0148,
+     "heat": 0.0217,
+     "disruption": 0.0138,
+     "output_vs_plan": 1.0019,
+     "output_unit": "bins",
+     "trend_points": 2.9
+    },
+    {
+     "key": "ranch-a-12",
+     "name": "Ranch A \u00b7 Block 12 \u00b7 Table grapes",
+     "crews": 14,
+     "capacity_ratio": 0.9236,
+     "absence": 0.0388,
+     "fatigue": 0.0,
+     "presenteeism": 0.0174,
+     "heat": 0.0173,
+     "disruption": 0.003,
+     "output_vs_plan": 1.0142,
+     "output_unit": "bins",
+     "trend_points": 2.4
+    },
+    {
+     "key": "packhouse",
+     "name": "Packhouse \u00b7 indoor",
+     "crews": 6,
+     "capacity_ratio": 0.9387,
+     "absence": 0.0311,
+     "fatigue": 0.0,
+     "presenteeism": 0.0122,
+     "heat": 0.0012,
+     "disruption": 0.0168,
+     "output_vs_plan": 1.0343,
+     "output_unit": "cartons",
+     "trend_points": 1.6
+    }
+   ]
+  },
+  "four_weeks": {
+   "label": "4 weeks",
+   "start": "2026-07-20",
+   "end": "2026-08-16",
+   "planned_hours": 139906,
+   "effective_hours": 126380,
+   "capacity_ratio": 0.9033,
+   "losses": {
+    "absence": {
+     "hours": 5772,
+     "share": 0.0413
+    },
+    "fatigue": {
+     "hours": 0,
+     "share": 0.0
+    },
+    "heat": {
+     "hours": 3732,
+     "share": 0.0267
+    },
+    "presenteeism": {
+     "hours": 2066,
+     "share": 0.0148
+    },
+    "disruption": {
+     "hours": 1956,
+     "share": 0.014
+    }
+   },
+   "health_loss_hours": 11569,
+   "previous_capacity_ratio": 0.9144,
+   "trend_points": -1.1,
+   "cost_rand": 9096126,
+   "absence_split": {
+    "sick": 0.6892,
+    "other": 0.3108
+   },
+   "sites": [
+    {
+     "key": "ranch-b-3",
+     "name": "Ranch B \u00b7 Block 3 \u00b7 Peaches",
+     "crews": 9,
+     "capacity_ratio": 0.8897,
+     "absence": 0.0379,
+     "fatigue": 0.0,
+     "presenteeism": 0.0154,
+     "heat": 0.0406,
+     "disruption": 0.0165,
+     "output_vs_plan": 0.9725,
+     "output_unit": "bins",
+     "trend_points": -0.1
+    },
+    {
+     "key": "ranch-a-12",
+     "name": "Ranch A \u00b7 Block 12 \u00b7 Table grapes",
+     "crews": 14,
+     "capacity_ratio": 0.8939,
+     "absence": 0.0412,
+     "fatigue": 0.0,
+     "presenteeism": 0.0168,
+     "heat": 0.0329,
+     "disruption": 0.0151,
+     "output_vs_plan": 0.9818,
+     "output_unit": "bins",
+     "trend_points": -1.2
+    },
+    {
+     "key": "ranch-c-2",
+     "name": "Ranch C \u00b7 Block 2 \u00b7 Citrus",
+     "crews": 8,
+     "capacity_ratio": 0.9049,
+     "absence": 0.0444,
+     "fatigue": 0.0,
+     "presenteeism": 0.0132,
+     "heat": 0.0241,
+     "disruption": 0.0134,
+     "output_vs_plan": 0.9957,
+     "output_unit": "bins",
+     "trend_points": -2.6
+    },
+    {
+     "key": "ranch-a-7",
+     "name": "Ranch A \u00b7 Block 7 \u00b7 Table grapes",
+     "crews": 11,
+     "capacity_ratio": 0.9146,
+     "absence": 0.0421,
+     "fatigue": 0.0,
+     "presenteeism": 0.0139,
+     "heat": 0.0181,
+     "disruption": 0.0113,
+     "output_vs_plan": 1.0054,
+     "output_unit": "bins",
+     "trend_points": -0.4
+    },
+    {
+     "key": "packhouse",
+     "name": "Packhouse \u00b7 indoor",
+     "crews": 6,
+     "capacity_ratio": 0.929,
+     "absence": 0.0387,
+     "fatigue": 0.0,
+     "presenteeism": 0.0126,
+     "heat": 0.0059,
+     "disruption": 0.0138,
+     "output_vs_plan": 1.0211,
+     "output_unit": "cartons",
+     "trend_points": -1.4
+    }
+   ]
+  },
+  "quarter": {
+   "label": "Season",
+   "start": "2026-06-01",
+   "end": "2026-08-16",
+   "planned_hours": 336243,
+   "effective_hours": 305546,
+   "capacity_ratio": 0.9087,
+   "losses": {
+    "absence": {
+     "hours": 14297,
+     "share": 0.0425
+    },
+    "fatigue": {
+     "hours": 0,
+     "share": 0.0
+    },
+    "heat": {
+     "hours": 7267,
+     "share": 0.0216
+    },
+    "presenteeism": {
+     "hours": 5111,
+     "share": 0.0152
+    },
+    "disruption": {
+     "hours": 4022,
+     "share": 0.012
+    }
+   },
+   "health_loss_hours": 26675,
+   "previous_capacity_ratio": null,
+   "trend_points": null,
+   "cost_rand": 20973219,
+   "absence_split": {
+    "sick": 0.6992,
+    "other": 0.3008
+   },
+   "sites": [
+    {
+     "key": "ranch-b-3",
+     "name": "Ranch B \u00b7 Block 3 \u00b7 Peaches",
+     "crews": 9,
+     "capacity_ratio": 0.8922,
+     "absence": 0.0409,
+     "fatigue": 0.0,
+     "presenteeism": 0.0165,
+     "heat": 0.0332,
+     "disruption": 0.0171,
+     "output_vs_plan": 0.9776,
+     "output_unit": "bins",
+     "trend_points": null
+    },
+    {
+     "key": "ranch-a-12",
+     "name": "Ranch A \u00b7 Block 12 \u00b7 Table grapes",
+     "crews": 14,
+     "capacity_ratio": 0.9006,
+     "absence": 0.0446,
+     "fatigue": 0.0,
+     "presenteeism": 0.017,
+     "heat": 0.0266,
+     "disruption": 0.0113,
+     "output_vs_plan": 0.9908,
+     "output_unit": "bins",
+     "trend_points": null
+    },
+    {
+     "key": "ranch-a-7",
+     "name": "Ranch A \u00b7 Block 7 \u00b7 Table grapes",
+     "crews": 11,
+     "capacity_ratio": 0.9143,
+     "absence": 0.0432,
+     "fatigue": 0.0,
+     "presenteeism": 0.0141,
+     "heat": 0.0173,
+     "disruption": 0.0111,
+     "output_vs_plan": 1.0046,
+     "output_unit": "bins",
+     "trend_points": null
+    },
+    {
+     "key": "ranch-c-2",
+     "name": "Ranch C \u00b7 Block 2 \u00b7 Citrus",
+     "crews": 8,
+     "capacity_ratio": 0.9176,
+     "absence": 0.0409,
+     "fatigue": 0.0,
+     "presenteeism": 0.0137,
+     "heat": 0.0169,
+     "disruption": 0.0109,
+     "output_vs_plan": 1.0086,
+     "output_unit": "bins",
+     "trend_points": null
+    },
+    {
+     "key": "packhouse",
+     "name": "Packhouse \u00b7 indoor",
+     "crews": 6,
+     "capacity_ratio": 0.9339,
+     "absence": 0.0407,
+     "fatigue": 0.0,
+     "presenteeism": 0.0129,
+     "heat": 0.0038,
+     "disruption": 0.0086,
+     "output_vs_plan": 1.029,
+     "output_unit": "cartons",
+     "trend_points": null
+    }
+   ]
+  }
+ },
+ "groups": {
+  "days": [
+   "2026-08-03",
+   "2026-08-04",
+   "2026-08-05",
+   "2026-08-06",
+   "2026-08-07",
+   "2026-08-08",
+   "2026-08-09",
+   "2026-08-10",
+   "2026-08-11",
+   "2026-08-12",
+   "2026-08-13",
+   "2026-08-14",
+   "2026-08-15",
+   "2026-08-16"
+  ],
+  "sites": [
+   {
+    "key": "ranch-b-3",
+    "name": "Ranch B \u00b7 Block 3 \u00b7 Peaches",
+    "capacity_ratio": 0.9083,
+    "crews": [
+     {
+      "name": "Crew A",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 15,
+      "unit": null,
+      "cells": [
+       0.9424,
+       0.8766,
+       0.6107,
+       0.9635,
+       0.9155,
+       0.912,
+       null,
+       0.8778,
+       0.8891,
+       0.9659,
+       0.9131,
+       0.9656,
+       0.9092,
+       null
+      ],
+      "capacity_ratio": 0.8952,
+      "losses": {
+       "absence": 0.0381,
+       "fatigue": 0.0,
+       "heat": 0.024,
+       "presenteeism": 0.0155,
+       "disruption": 0.0271
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew B",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 13,
+      "unit": null,
+      "cells": [
+       0.6772,
+       0.9361,
+       0.9412,
+       0.825,
+       0.9776,
+       0.9738,
+       null,
+       0.8679,
+       0.9495,
+       0.9649,
+       0.975,
+       0.9646,
+       0.9709,
+       null
+      ],
+      "capacity_ratio": 0.9171,
+      "losses": {
+       "absence": 0.0253,
+       "fatigue": 0.0,
+       "heat": 0.0242,
+       "presenteeism": 0.0167,
+       "disruption": 0.0166
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew C",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 15,
+      "unit": null,
+      "cells": [
+       0.8226,
+       0.8179,
+       0.9398,
+       0.9611,
+       0.9761,
+       0.7559,
+       null,
+       0.8756,
+       0.8869,
+       0.9635,
+       0.9736,
+       0.9011,
+       0.9695,
+       null
+      ],
+      "capacity_ratio": 0.9026,
+      "losses": {
+       "absence": 0.0381,
+       "fatigue": 0.0,
+       "heat": 0.0237,
+       "presenteeism": 0.0179,
+       "disruption": 0.0177
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew D",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 18,
+      "unit": null,
+      "cells": [
+       0.8955,
+       0.9412,
+       0.9464,
+       0.9678,
+       0.9829,
+       0.9263,
+       null,
+       0.9425,
+       0.9547,
+       0.9702,
+       0.9274,
+       0.9699,
+       0.9235,
+       null
+      ],
+      "capacity_ratio": 0.9454,
+      "losses": {
+       "absence": 0.0183,
+       "fatigue": 0.0,
+       "heat": 0.0245,
+       "presenteeism": 0.0117,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew E",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 14,
+      "unit": null,
+      "cells": [
+       0.8797,
+       0.9394,
+       0.9446,
+       0.9659,
+       0.5985,
+       0.9773,
+       null,
+       0.8758,
+       0.9529,
+       0.9684,
+       0.9785,
+       0.6875,
+       0.9744,
+       null
+      ],
+      "capacity_ratio": 0.8936,
+      "losses": {
+       "absence": 0.0235,
+       "fatigue": 0.0,
+       "heat": 0.0243,
+       "presenteeism": 0.0134,
+       "disruption": 0.0451
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew F",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 15,
+      "unit": null,
+      "cells": [
+       0.8749,
+       0.8699,
+       0.765,
+       0.9561,
+       0.9085,
+       0.905,
+       null,
+       0.9312,
+       0.8824,
+       0.9586,
+       0.9686,
+       0.672,
+       0.9645,
+       null
+      ],
+      "capacity_ratio": 0.8871,
+      "losses": {
+       "absence": 0.0435,
+       "fatigue": 0.0,
+       "heat": 0.0237,
+       "presenteeism": 0.0225,
+       "disruption": 0.0233
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew G",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 13,
+      "unit": null,
+      "cells": [
+       0.8348,
+       0.8823,
+       0.9581,
+       0.9071,
+       0.9951,
+       0.9179,
+       null,
+       0.9541,
+       0.9665,
+       0.8419,
+       0.9925,
+       0.9092,
+       0.9883,
+       null
+      ],
+      "capacity_ratio": 0.9281,
+      "losses": {
+       "absence": 0.0377,
+       "fatigue": 0.0,
+       "heat": 0.0241,
+       "presenteeism": 0.0,
+       "disruption": 0.0101
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew H",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 16,
+      "unit": null,
+      "cells": [
+       0.767,
+       0.8785,
+       0.8834,
+       0.8485,
+       0.9767,
+       0.973,
+       null,
+       0.8797,
+       0.7706,
+       0.9056,
+       0.9151,
+       0.9638,
+       0.9113,
+       null
+      ],
+      "capacity_ratio": 0.889,
+      "losses": {
+       "absence": 0.0458,
+       "fatigue": 0.0,
+       "heat": 0.0237,
+       "presenteeism": 0.0172,
+       "disruption": 0.0243
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew J",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 20,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0.9605,
+       null
+      ],
+      "capacity_ratio": 0.9605,
+      "losses": {
+       "absence": 0.0,
+       "fatigue": 0.0,
+       "heat": 0.021,
+       "presenteeism": 0.0185,
+       "disruption": 0.0
+      },
+      "why": "In its first 5 days this season, so hot afternoons cost it the most.",
+      "action": "Stage its hours up and pair it with a seasoned crew"
+     }
+    ]
+   },
+   {
+    "key": "ranch-a-12",
+    "name": "Ranch A \u00b7 Block 12 \u00b7 Table grapes",
+    "capacity_ratio": 0.9116,
+    "crews": [
+     {
+      "name": "Crew A",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 20,
+      "unit": null,
+      "cells": [
+       0.654,
+       0.9438,
+       0.8978,
+       0.9615,
+       0.8392,
+       0.9266,
+       null,
+       0.949,
+       0.9582,
+       0.9724,
+       0.9749,
+       0.9657,
+       0.8722,
+       null
+      ],
+      "capacity_ratio": 0.9085,
+      "losses": {
+       "absence": 0.0328,
+       "fatigue": 0.0,
+       "heat": 0.0206,
+       "presenteeism": 0.0176,
+       "disruption": 0.0205
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew B",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 18,
+      "unit": null,
+      "cells": [
+       0.8917,
+       0.8915,
+       0.9425,
+       0.9082,
+       0.9739,
+       0.9726,
+       null,
+       0.8479,
+       0.9051,
+       0.971,
+       0.9735,
+       0.9643,
+       0.9105,
+       null
+      ],
+      "capacity_ratio": 0.9287,
+      "losses": {
+       "absence": 0.0319,
+       "fatigue": 0.0,
+       "heat": 0.0205,
+       "presenteeism": 0.0189,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew C",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 18,
+      "unit": null,
+      "cells": [
+       0.8937,
+       0.8935,
+       0.8935,
+       0.9623,
+       0.9233,
+       0.8722,
+       null,
+       0.9498,
+       0.9071,
+       0.9206,
+       0.9757,
+       0.9665,
+       0.9647,
+       null
+      ],
+      "capacity_ratio": 0.9264,
+      "losses": {
+       "absence": 0.0364,
+       "fatigue": 0.0,
+       "heat": 0.0205,
+       "presenteeism": 0.0168,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew D",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 18,
+      "unit": null,
+      "cells": [
+       0.9431,
+       0.9428,
+       0.8919,
+       0.9605,
+       0.9216,
+       0.973,
+       null,
+       0.8968,
+       0.9054,
+       0.9189,
+       0.9212,
+       0.9647,
+       0.963,
+       null
+      ],
+      "capacity_ratio": 0.9332,
+      "losses": {
+       "absence": 0.0274,
+       "fatigue": 0.0,
+       "heat": 0.0207,
+       "presenteeism": 0.0187,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew E",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 12,
+      "unit": null,
+      "cells": [
+       0.8692,
+       0.7992,
+       0.7992,
+       0.9622,
+       0.976,
+       0.8968,
+       null,
+       0.9497,
+       0.8114,
+       0.9732,
+       0.9756,
+       0.9665,
+       0.9647,
+       null
+      ],
+      "capacity_ratio": 0.9096,
+      "losses": {
+       "absence": 0.0541,
+       "fatigue": 0.0,
+       "heat": 0.0199,
+       "presenteeism": 0.0165,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew F",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 13,
+      "unit": null,
+      "cells": [
+       0.869,
+       0.9383,
+       0.545,
+       0.885,
+       0.8977,
+       0.9683,
+       null,
+       0.8735,
+       0.9526,
+       0.8286,
+       0.8974,
+       0.96,
+       0.9583,
+       null
+      ],
+      "capacity_ratio": 0.8798,
+      "losses": {
+       "absence": 0.05,
+       "fatigue": 0.0,
+       "heat": 0.0202,
+       "presenteeism": 0.0226,
+       "disruption": 0.0273
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew G",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 15,
+      "unit": null,
+      "cells": [
+       0.9381,
+       0.8774,
+       0.9379,
+       0.9555,
+       0.848,
+       0.6437,
+       null,
+       0.6433,
+       0.8908,
+       0.7389,
+       0.9688,
+       0.8978,
+       0.8961,
+       null
+      ],
+      "capacity_ratio": 0.8516,
+      "losses": {
+       "absence": 0.0593,
+       "fatigue": 0.0,
+       "heat": 0.0202,
+       "presenteeism": 0.0228,
+       "disruption": 0.0462
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew H",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 19,
+      "unit": null,
+      "cells": [
+       0.8995,
+       0.9479,
+       0.8993,
+       0.9656,
+       0.8815,
+       0.9782,
+       null,
+       0.9531,
+       0.9623,
+       0.9766,
+       0.979,
+       0.9201,
+       0.9681,
+       null
+      ],
+      "capacity_ratio": 0.9437,
+      "losses": {
+       "absence": 0.0217,
+       "fatigue": 0.0,
+       "heat": 0.0208,
+       "presenteeism": 0.0138,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew J",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 20,
+      "unit": null,
+      "cells": [
+       0.9458,
+       0.9455,
+       0.8994,
+       0.9632,
+       0.884,
+       0.9758,
+       null,
+       0.8602,
+       0.9599,
+       0.8814,
+       0.929,
+       0.9675,
+       0.9657,
+       null
+      ],
+      "capacity_ratio": 0.9307,
+      "losses": {
+       "absence": 0.0328,
+       "fatigue": 0.0,
+       "heat": 0.0206,
+       "presenteeism": 0.0159,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew K",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 15,
+      "unit": null,
+      "cells": [
+       0.8786,
+       0.8216,
+       0.9389,
+       0.9565,
+       0.9076,
+       0.8479,
+       null,
+       0.8832,
+       0.9532,
+       0.9674,
+       0.7935,
+       0.8988,
+       0.8971,
+       null
+      ],
+      "capacity_ratio": 0.8939,
+      "losses": {
+       "absence": 0.0645,
+       "fatigue": 0.0,
+       "heat": 0.02,
+       "presenteeism": 0.0216,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew L",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 15,
+      "unit": null,
+      "cells": [
+       0.8926,
+       0.8924,
+       0.9539,
+       0.7816,
+       0.9857,
+       0.772,
+       null,
+       0.9592,
+       0.906,
+       0.9828,
+       0.9218,
+       0.9761,
+       0.8525,
+       null
+      ],
+      "capacity_ratio": 0.9053,
+      "losses": {
+       "absence": 0.0435,
+       "fatigue": 0.0,
+       "heat": 0.0204,
+       "presenteeism": 0.0075,
+       "disruption": 0.0233
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew M",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 16,
+      "unit": null,
+      "cells": [
+       0.888,
+       0.741,
+       0.7839,
+       0.9628,
+       0.9766,
+       0.9754,
+       null,
+       0.8927,
+       0.9013,
+       0.9737,
+       0.8088,
+       0.9084,
+       0.9653,
+       null
+      ],
+      "capacity_ratio": 0.8971,
+      "losses": {
+       "absence": 0.0408,
+       "fatigue": 0.0,
+       "heat": 0.0204,
+       "presenteeism": 0.0162,
+       "disruption": 0.0255
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew N",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 20,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0.9487,
+       null
+      ],
+      "capacity_ratio": 0.9487,
+      "losses": {
+       "absence": 0.0,
+       "fatigue": 0.0,
+       "heat": 0.032,
+       "presenteeism": 0.0192,
+       "disruption": 0.0
+      },
+      "why": "In its first 5 days this season, so hot afternoons cost it the most.",
+      "action": "Stage its hours up and pair it with a seasoned crew"
+     },
+     {
+      "name": "Crew P",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 13,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": null,
+      "losses": {
+       "absence": null,
+       "fatigue": null,
+       "heat": null,
+       "presenteeism": null,
+       "disruption": null
+      },
+      "why": "In its first 5 days this season, so hot afternoons cost it the most.",
+      "action": "Stage its hours up and pair it with a seasoned crew"
+     }
+    ]
+   },
+   {
+    "key": "ranch-a-7",
+    "name": "Ranch A \u00b7 Block 7 \u00b7 Table grapes",
+    "capacity_ratio": 0.9173,
+    "crews": [
+     {
+      "name": "Crew A",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 17,
+      "unit": null,
+      "cells": [
+       0.7408,
+       0.9789,
+       0.923,
+       0.6085,
+       0.9396,
+       0.939,
+       null,
+       0.9257,
+       0.9306,
+       0.995,
+       0.9394,
+       0.9346,
+       0.9902,
+       null
+      ],
+      "capacity_ratio": 0.9021,
+      "losses": {
+       "absence": 0.0525,
+       "fatigue": 0.0,
+       "heat": 0.0111,
+       "presenteeism": 0.0,
+       "disruption": 0.0344
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew B",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 13,
+      "unit": null,
+      "cells": [
+       0.9686,
+       0.5419,
+       0.9685,
+       0.9783,
+       0.9859,
+       0.9123,
+       null,
+       0.9713,
+       0.9041,
+       0.9843,
+       0.8125,
+       0.908,
+       0.8397,
+       null
+      ],
+      "capacity_ratio": 0.8952,
+      "losses": {
+       "absence": 0.05,
+       "fatigue": 0.0,
+       "heat": 0.0111,
+       "presenteeism": 0.01,
+       "disruption": 0.0337
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew C",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 14,
+      "unit": null,
+      "cells": [
+       0.9607,
+       0.8943,
+       0.8325,
+       0.9703,
+       0.9779,
+       0.9772,
+       null,
+       0.897,
+       0.9685,
+       0.909,
+       0.9776,
+       0.9055,
+       0.9716,
+       null
+      ],
+      "capacity_ratio": 0.9358,
+      "losses": {
+       "absence": 0.0351,
+       "fatigue": 0.0,
+       "heat": 0.0112,
+       "presenteeism": 0.0179,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew D",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 17,
+      "unit": null,
+      "cells": [
+       0.9055,
+       0.8535,
+       0.9602,
+       0.97,
+       0.9775,
+       0.8683,
+       null,
+       0.9631,
+       0.9681,
+       0.976,
+       0.6367,
+       0.9723,
+       0.9158,
+       null
+      ],
+      "capacity_ratio": 0.9127,
+      "losses": {
+       "absence": 0.0337,
+       "fatigue": 0.0,
+       "heat": 0.0113,
+       "presenteeism": 0.0182,
+       "disruption": 0.024
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew E",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 17,
+      "unit": null,
+      "cells": [
+       0.8026,
+       0.9579,
+       0.9579,
+       0.9676,
+       0.9194,
+       0.9745,
+       null,
+       0.8539,
+       0.9657,
+       0.9736,
+       0.9192,
+       0.9145,
+       0.8118,
+       null
+      ],
+      "capacity_ratio": 0.9163,
+      "losses": {
+       "absence": 0.0525,
+       "fatigue": 0.0,
+       "heat": 0.011,
+       "presenteeism": 0.0201,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew F",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 18,
+      "unit": null,
+      "cells": [
+       0.916,
+       0.9158,
+       0.9158,
+       0.978,
+       0.9323,
+       0.9849,
+       null,
+       0.9185,
+       0.9234,
+       0.8805,
+       0.8817,
+       0.9273,
+       0.655,
+       null
+      ],
+      "capacity_ratio": 0.902,
+      "losses": {
+       "absence": 0.0541,
+       "fatigue": 0.0,
+       "heat": 0.0111,
+       "presenteeism": 0.0103,
+       "disruption": 0.0226
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew G",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 17,
+      "unit": null,
+      "cells": [
+       0.969,
+       0.9688,
+       0.9688,
+       0.9227,
+       0.9863,
+       0.8761,
+       null,
+       0.9717,
+       0.8683,
+       0.9847,
+       0.9861,
+       0.981,
+       0.98,
+       null
+      ],
+      "capacity_ratio": 0.9544,
+      "losses": {
+       "absence": 0.0242,
+       "fatigue": 0.0,
+       "heat": 0.0114,
+       "presenteeism": 0.0099,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew H",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 13,
+      "unit": null,
+      "cells": [
+       0.9655,
+       0.8939,
+       0.7582,
+       0.9752,
+       0.8424,
+       0.9821,
+       null,
+       0.9682,
+       0.9012,
+       0.9812,
+       0.8422,
+       0.8595,
+       0.9765,
+       null
+      ],
+      "capacity_ratio": 0.9112,
+      "losses": {
+       "absence": 0.0377,
+       "fatigue": 0.0,
+       "heat": 0.0113,
+       "presenteeism": 0.0132,
+       "disruption": 0.0266
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew J",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 20,
+      "unit": null,
+      "cells": [
+       0.9633,
+       0.9632,
+       0.8288,
+       0.9729,
+       0.9805,
+       0.9321,
+       null,
+       0.9189,
+       0.9237,
+       0.979,
+       0.9325,
+       0.9753,
+       0.9743,
+       null
+      ],
+      "capacity_ratio": 0.9445,
+      "losses": {
+       "absence": 0.0287,
+       "fatigue": 0.0,
+       "heat": 0.0113,
+       "presenteeism": 0.0154,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew K",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 14,
+      "unit": null,
+      "cells": [
+       0.8257,
+       0.9526,
+       0.8869,
+       0.8959,
+       0.9029,
+       0.8399,
+       null,
+       0.828,
+       0.8657,
+       0.9014,
+       0.9027,
+       0.898,
+       0.9636,
+       null
+      ],
+      "capacity_ratio": 0.8878,
+      "losses": {
+       "absence": 0.069,
+       "fatigue": 0.0,
+       "heat": 0.0109,
+       "presenteeism": 0.0247,
+       "disruption": 0.0076
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew L",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 17,
+      "unit": null,
+      "cells": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "capacity_ratio": null,
+      "losses": {
+       "absence": null,
+       "fatigue": null,
+       "heat": null,
+       "presenteeism": null,
+       "disruption": null
+      },
+      "why": "In its first 5 days this season, so hot afternoons cost it the most.",
+      "action": "Stage its hours up and pair it with a seasoned crew"
+     }
+    ]
+   },
+   {
+    "key": "ranch-c-2",
+    "name": "Ranch C \u00b7 Block 2 \u00b7 Citrus",
+    "capacity_ratio": 0.9164,
+    "crews": [
+     {
+      "name": "Crew A",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 17,
+      "unit": null,
+      "cells": [
+       0.9515,
+       0.8455,
+       0.9517,
+       0.863,
+       0.981,
+       0.9809,
+       null,
+       0.8004,
+       0.9103,
+       0.8685,
+       0.9827,
+       0.9214,
+       0.9768,
+       null
+      ],
+      "capacity_ratio": 0.9178,
+      "losses": {
+       "absence": 0.0525,
+       "fatigue": 0.0,
+       "heat": 0.0145,
+       "presenteeism": 0.0153,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew B",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 17,
+      "unit": null,
+      "cells": [
+       0.8994,
+       0.8991,
+       0.8996,
+       0.9733,
+       0.9835,
+       0.9272,
+       null,
+       0.9029,
+       0.9679,
+       0.8808,
+       0.7516,
+       0.9237,
+       0.8704,
+       null
+      ],
+      "capacity_ratio": 0.9065,
+      "losses": {
+       "absence": 0.0385,
+       "fatigue": 0.0,
+       "heat": 0.0148,
+       "presenteeism": 0.0132,
+       "disruption": 0.0272
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew C",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 17,
+      "unit": null,
+      "cells": [
+       0.6545,
+       0.9516,
+       0.8977,
+       0.9158,
+       0.8223,
+       0.9813,
+       null,
+       0.9557,
+       0.9107,
+       0.9216,
+       0.927,
+       0.9218,
+       0.8686,
+       null
+      ],
+      "capacity_ratio": 0.8932,
+      "losses": {
+       "absence": 0.0571,
+       "fatigue": 0.0,
+       "heat": 0.0147,
+       "presenteeism": 0.0148,
+       "disruption": 0.0203
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew D",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 12,
+      "unit": null,
+      "cells": [
+       0.9503,
+       0.95,
+       0.8745,
+       0.8921,
+       0.9014,
+       0.9797,
+       null,
+       0.6971,
+       0.9642,
+       0.8978,
+       0.8305,
+       0.976,
+       0.9755,
+       null
+      ],
+      "capacity_ratio": 0.9067,
+      "losses": {
+       "absence": 0.0408,
+       "fatigue": 0.0,
+       "heat": 0.0149,
+       "presenteeism": 0.0166,
+       "disruption": 0.021
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew E",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 17,
+      "unit": null,
+      "cells": [
+       0.9027,
+       0.957,
+       0.9029,
+       0.7948,
+       0.987,
+       0.987,
+       null,
+       0.8544,
+       0.9714,
+       0.9831,
+       0.9323,
+       0.7906,
+       0.9266,
+       null
+      ],
+      "capacity_ratio": 0.9152,
+      "losses": {
+       "absence": 0.0337,
+       "fatigue": 0.0,
+       "heat": 0.0148,
+       "presenteeism": 0.0098,
+       "disruption": 0.0264
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew F",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 19,
+      "unit": null,
+      "cells": [
+       0.9488,
+       0.8998,
+       0.9003,
+       0.9184,
+       0.9781,
+       0.9781,
+       null,
+       0.9036,
+       0.8664,
+       0.9742,
+       0.9799,
+       0.9245,
+       0.9739,
+       null
+      ],
+      "capacity_ratio": 0.9366,
+      "losses": {
+       "absence": 0.0302,
+       "fatigue": 0.0,
+       "heat": 0.0149,
+       "presenteeism": 0.0184,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew G",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 18,
+      "unit": null,
+      "cells": [
+       0.9523,
+       0.8055,
+       0.9525,
+       0.9191,
+       0.9818,
+       0.9817,
+       null,
+       0.809,
+       0.9663,
+       0.9779,
+       0.9304,
+       0.9252,
+       0.9247,
+       null
+      ],
+      "capacity_ratio": 0.9255,
+      "losses": {
+       "absence": 0.0452,
+       "fatigue": 0.0,
+       "heat": 0.0146,
+       "presenteeism": 0.0146,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew H",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 17,
+      "unit": null,
+      "cells": [
+       0.9041,
+       0.9585,
+       0.959,
+       0.9783,
+       0.9321,
+       0.9885,
+       null,
+       0.9626,
+       0.9729,
+       0.9846,
+       0.7177,
+       0.8251,
+       0.928,
+       null
+      ],
+      "capacity_ratio": 0.9242,
+      "losses": {
+       "absence": 0.0385,
+       "fatigue": 0.0,
+       "heat": 0.015,
+       "presenteeism": 0.0083,
+       "disruption": 0.0141
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     }
+    ]
+   },
+   {
+    "key": "packhouse",
+    "name": "Packhouse \u00b7 indoor",
+    "capacity_ratio": 0.9282,
+    "crews": [
+     {
+      "name": "Crew A",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 8,
+      "unit": null,
+      "cells": [
+       0.9799,
+       0.9798,
+       0.9798,
+       0.8691,
+       0.9861,
+       0.9861,
+       null,
+       0.866,
+       0.7228,
+       0.9861,
+       0.9861,
+       0.9858,
+       0.9855,
+       null
+      ],
+      "capacity_ratio": 0.942,
+      "losses": {
+       "absence": 0.0206,
+       "fatigue": 0.0,
+       "heat": 0.0023,
+       "presenteeism": 0.0136,
+       "disruption": 0.0216
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew B",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 13,
+      "unit": null,
+      "cells": [
+       0.9787,
+       0.9786,
+       0.9786,
+       0.7674,
+       0.912,
+       0.9849,
+       null,
+       0.7775,
+       0.9831,
+       0.8442,
+       0.9849,
+       0.9846,
+       0.9114,
+       null
+      ],
+      "capacity_ratio": 0.9209,
+      "losses": {
+       "absence": 0.0561,
+       "fatigue": 0.0,
+       "heat": 0.0022,
+       "presenteeism": 0.0142,
+       "disruption": 0.0066
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Crew C",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 12,
+      "unit": null,
+      "cells": [
+       0.8955,
+       0.6492,
+       0.9733,
+       0.6945,
+       0.9796,
+       0.9796,
+       null,
+       0.897,
+       0.9777,
+       0.9796,
+       0.9796,
+       0.9009,
+       0.979,
+       null
+      ],
+      "capacity_ratio": 0.9049,
+      "losses": {
+       "absence": 0.0408,
+       "fatigue": 0.0,
+       "heat": 0.0022,
+       "presenteeism": 0.0195,
+       "disruption": 0.0326
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew D",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 12,
+      "unit": null,
+      "cells": [
+       0.9789,
+       0.8282,
+       0.9005,
+       0.984,
+       0.9063,
+       0.9851,
+       null,
+       0.9805,
+       0.9832,
+       0.9851,
+       0.9063,
+       0.9848,
+       0.9845,
+       null
+      ],
+      "capacity_ratio": 0.9493,
+      "losses": {
+       "absence": 0.0341,
+       "fatigue": 0.0,
+       "heat": 0.0022,
+       "presenteeism": 0.0144,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Crew E",
+      "pattern": "Day shift",
+      "suppressed": false,
+      "events_per_1000km": null,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.9937,
+       0.9936,
+       0.9936,
+       0.9989,
+       1.0,
+       0.7295,
+       null,
+       0.668,
+       0.9981,
+       1.0,
+       0.9001,
+       0.9997,
+       0.8942,
+       null
+      ],
+      "capacity_ratio": 0.9297,
+      "losses": {
+       "absence": 0.0183,
+       "fatigue": 0.0,
+       "heat": 0.0023,
+       "presenteeism": 0.0,
+       "disruption": 0.0497
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Crew F",
+      "pattern": "Day shift",
+      "suppressed": true
+     }
+    ]
+   }
+  ]
+ },
+ "opportunities": [
+  {
+   "driver": "heat",
+   "site": "ranch-b-3",
+   "title": "Wednesday to Friday peak at 87\u00b0F WBGT or more on Ranches A, B and C",
+   "action": "Start picking at 5:00 and finish by 13:00 on those days",
+   "key": "open-heat-early-start",
+   "crews": 42,
+   "owner": "Ranch manager",
+   "recoverable_hours_month": 450,
+   "recoverable_range": [
+    430,
+    460
+   ],
+   "start": "2026-08-17",
+   "site_name": "Ranch B \u00b7 Block 3 \u00b7 Peaches"
+  },
+  {
+   "driver": "heat",
+   "site": "ranch-b-3",
+   "title": "Hot afternoons cost every field block; Ranch B \u00b7 Block 3 \u00b7 Peaches loses the most",
+   "action": "Hourly rest, shade and water breaks on every block when WBGT passes 85\u00b0F",
+   "key": "open-heat-breaks",
+   "crews": 42,
+   "owner": "Ranch manager",
+   "recoverable_hours_month": 370,
+   "recoverable_range": [
+    360,
+    380
+   ],
+   "start": "2026-08-17",
+   "site_name": "Ranch B \u00b7 Block 3 \u00b7 Peaches"
+  },
+  {
+   "driver": "acclimatization",
+   "site": "ranch-b-3",
+   "title": "4 crews joined this week and are in their first 5 days",
+   "action": "Stage their hours up over the week and pair them with seasoned crews",
+   "key": "open-acclimatization",
+   "crews": 4,
+   "owner": "Crew leads",
+   "recoverable_hours_month": 30,
+   "recoverable_range": [
+    30,
+    40
+   ],
+   "start": "2026-08-17",
+   "site_name": "Ranch B \u00b7 Block 3 \u00b7 Peaches"
+  }
+ ],
+ "recoverable_hours_month": 850,
+ "action_horizon": "this week",
+ "forecast": {
+  "start": "2026-08-17",
+  "end": "2026-08-30",
+  "target": 0.88,
+  "days": [
+   {
+    "date": "2026-08-17",
+    "holiday": false
+   },
+   {
+    "date": "2026-08-18",
+    "holiday": false
+   },
+   {
+    "date": "2026-08-19",
+    "holiday": false
+   },
+   {
+    "date": "2026-08-20",
+    "holiday": false
+   },
+   {
+    "date": "2026-08-21",
+    "holiday": false
+   },
+   {
+    "date": "2026-08-22",
+    "holiday": false
+   },
+   {
+    "date": "2026-08-23",
+    "holiday": false
+   },
+   {
+    "date": "2026-08-24",
+    "holiday": false
+   },
+   {
+    "date": "2026-08-25",
+    "holiday": false
+   },
+   {
+    "date": "2026-08-26",
+    "holiday": false
+   },
+   {
+    "date": "2026-08-27",
+    "holiday": false
+   },
+   {
+    "date": "2026-08-28",
+    "holiday": false
+   },
+   {
+    "date": "2026-08-29",
+    "holiday": false
+   },
+   {
+    "date": "2026-08-30",
+    "holiday": false
+   }
+  ],
+  "sites": {
+   "all": {
+    "name": "All sites",
+    "planned": [
+     {
+      "ratio": 0.9104,
+      "low": 0.8962,
+      "high": 0.9232,
+      "planned_hours": 6448
+     },
+     {
+      "ratio": 0.914,
+      "low": 0.9023,
+      "high": 0.925,
+      "planned_hours": 6416
+     },
+     {
+      "ratio": 0.891,
+      "low": 0.8766,
+      "high": 0.903,
+      "planned_hours": 6412
+     },
+     {
+      "ratio": 0.8781,
+      "low": 0.8636,
+      "high": 0.8905,
+      "planned_hours": 6417
+     },
+     {
+      "ratio": 0.88,
+      "low": 0.8668,
+      "high": 0.8932,
+      "planned_hours": 6428
+     },
+     {
+      "ratio": 0.9183,
+      "low": 0.904,
+      "high": 0.9312,
+      "planned_hours": 6413
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.9135,
+      "low": 0.8985,
+      "high": 0.9274,
+      "planned_hours": 6443
+     },
+     {
+      "ratio": 0.9049,
+      "low": 0.8931,
+      "high": 0.9174,
+      "planned_hours": 6416
+     },
+     {
+      "ratio": 0.8873,
+      "low": 0.8745,
+      "high": 0.8985,
+      "planned_hours": 6414
+     },
+     {
+      "ratio": 0.899,
+      "low": 0.8861,
+      "high": 0.9116,
+      "planned_hours": 6412
+     },
+     {
+      "ratio": 0.9058,
+      "low": 0.8921,
+      "high": 0.9188,
+      "planned_hours": 6425
+     },
+     {
+      "ratio": 0.9327,
+      "low": 0.9197,
+      "high": 0.946,
+      "planned_hours": 6413
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.9146,
+      "low": 0.9012,
+      "high": 0.9273,
+      "planned_hours": 6448
+     },
+     {
+      "ratio": 0.9206,
+      "low": 0.9086,
+      "high": 0.9316,
+      "planned_hours": 6415
+     },
+     {
+      "ratio": 0.9197,
+      "low": 0.9049,
+      "high": 0.9321,
+      "planned_hours": 6061
+     },
+     {
+      "ratio": 0.912,
+      "low": 0.8973,
+      "high": 0.9246,
+      "planned_hours": 6065
+     },
+     {
+      "ratio": 0.911,
+      "low": 0.8979,
+      "high": 0.924,
+      "planned_hours": 6076
+     },
+     {
+      "ratio": 0.923,
+      "low": 0.9085,
+      "high": 0.9358,
+      "planned_hours": 6413
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.9168,
+      "low": 0.9017,
+      "high": 0.9307,
+      "planned_hours": 6443
+     },
+     {
+      "ratio": 0.9136,
+      "low": 0.9018,
+      "high": 0.926,
+      "planned_hours": 6415
+     },
+     {
+      "ratio": 0.9013,
+      "low": 0.8888,
+      "high": 0.9126,
+      "planned_hours": 6412
+     },
+     {
+      "ratio": 0.9095,
+      "low": 0.8965,
+      "high": 0.9222,
+      "planned_hours": 6411
+     },
+     {
+      "ratio": 0.9132,
+      "low": 0.8995,
+      "high": 0.926,
+      "planned_hours": 6424
+     },
+     {
+      "ratio": 0.9329,
+      "low": 0.92,
+      "high": 0.9463,
+      "planned_hours": 6413
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ]
+   },
+   "ranch-b-3": {
+    "name": "Ranch B \u00b7 Block 3 \u00b7 Peaches",
+    "planned": [
+     {
+      "ratio": 0.9129,
+      "low": 0.8806,
+      "high": 0.9404,
+      "planned_hours": 1211
+     },
+     {
+      "ratio": 0.9124,
+      "low": 0.8842,
+      "high": 0.9394,
+      "planned_hours": 1206
+     },
+     {
+      "ratio": 0.8925,
+      "low": 0.8591,
+      "high": 0.9229,
+      "planned_hours": 1205
+     },
+     {
+      "ratio": 0.8771,
+      "low": 0.8417,
+      "high": 0.9056,
+      "planned_hours": 1205
+     },
+     {
+      "ratio": 0.8733,
+      "low": 0.839,
+      "high": 0.9016,
+      "planned_hours": 1208
+     },
+     {
+      "ratio": 0.9088,
+      "low": 0.8762,
+      "high": 0.9343,
+      "planned_hours": 1206
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.908,
+      "low": 0.8738,
+      "high": 0.9403,
+      "planned_hours": 1210
+     },
+     {
+      "ratio": 0.8969,
+      "low": 0.8635,
+      "high": 0.9273,
+      "planned_hours": 1205
+     },
+     {
+      "ratio": 0.8831,
+      "low": 0.8537,
+      "high": 0.9069,
+      "planned_hours": 1204
+     },
+     {
+      "ratio": 0.8946,
+      "low": 0.8634,
+      "high": 0.9171,
+      "planned_hours": 1204
+     },
+     {
+      "ratio": 0.8993,
+      "low": 0.8695,
+      "high": 0.9266,
+      "planned_hours": 1207
+     },
+     {
+      "ratio": 0.9317,
+      "low": 0.8985,
+      "high": 0.9611,
+      "planned_hours": 1204
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.9162,
+      "low": 0.8837,
+      "high": 0.9436,
+      "planned_hours": 1211
+     },
+     {
+      "ratio": 0.9183,
+      "low": 0.8899,
+      "high": 0.9453,
+      "planned_hours": 1206
+     },
+     {
+      "ratio": 0.9213,
+      "low": 0.8871,
+      "high": 0.951,
+      "planned_hours": 1133
+     },
+     {
+      "ratio": 0.9131,
+      "low": 0.8766,
+      "high": 0.9411,
+      "planned_hours": 1133
+     },
+     {
+      "ratio": 0.9083,
+      "low": 0.8757,
+      "high": 0.9356,
+      "planned_hours": 1136
+     },
+     {
+      "ratio": 0.9154,
+      "low": 0.8825,
+      "high": 0.9408,
+      "planned_hours": 1206
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.9129,
+      "low": 0.8792,
+      "high": 0.9451,
+      "planned_hours": 1210
+     },
+     {
+      "ratio": 0.9077,
+      "low": 0.8744,
+      "high": 0.938,
+      "planned_hours": 1205
+     },
+     {
+      "ratio": 0.8984,
+      "low": 0.8687,
+      "high": 0.9257,
+      "planned_hours": 1204
+     },
+     {
+      "ratio": 0.9066,
+      "low": 0.875,
+      "high": 0.9306,
+      "planned_hours": 1204
+     },
+     {
+      "ratio": 0.9084,
+      "low": 0.8783,
+      "high": 0.9355,
+      "planned_hours": 1207
+     },
+     {
+      "ratio": 0.9323,
+      "low": 0.899,
+      "high": 0.9617,
+      "planned_hours": 1204
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ]
+   },
+   "ranch-a-12": {
+    "name": "Ranch A \u00b7 Block 12 \u00b7 Table grapes",
+    "planned": [
+     {
+      "ratio": 0.8985,
+      "low": 0.8711,
+      "high": 0.9209,
+      "planned_hours": 2022
+     },
+     {
+      "ratio": 0.8988,
+      "low": 0.8743,
+      "high": 0.9215,
+      "planned_hours": 2012
+     },
+     {
+      "ratio": 0.8655,
+      "low": 0.8423,
+      "high": 0.8887,
+      "planned_hours": 2011
+     },
+     {
+      "ratio": 0.851,
+      "low": 0.8241,
+      "high": 0.8756,
+      "planned_hours": 2012
+     },
+     {
+      "ratio": 0.8577,
+      "low": 0.8329,
+      "high": 0.8818,
+      "planned_hours": 2017
+     },
+     {
+      "ratio": 0.9121,
+      "low": 0.8855,
+      "high": 0.935,
+      "planned_hours": 2011
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.9085,
+      "low": 0.8834,
+      "high": 0.9319,
+      "planned_hours": 2021
+     },
+     {
+      "ratio": 0.8884,
+      "low": 0.8626,
+      "high": 0.913,
+      "planned_hours": 2013
+     },
+     {
+      "ratio": 0.8641,
+      "low": 0.8418,
+      "high": 0.8862,
+      "planned_hours": 2012
+     },
+     {
+      "ratio": 0.8796,
+      "low": 0.8565,
+      "high": 0.9027,
+      "planned_hours": 2011
+     },
+     {
+      "ratio": 0.8935,
+      "low": 0.8682,
+      "high": 0.915,
+      "planned_hours": 2014
+     },
+     {
+      "ratio": 0.9288,
+      "low": 0.9044,
+      "high": 0.9515,
+      "planned_hours": 2012
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.9055,
+      "low": 0.8777,
+      "high": 0.9282,
+      "planned_hours": 2022
+     },
+     {
+      "ratio": 0.91,
+      "low": 0.8856,
+      "high": 0.9324,
+      "planned_hours": 2011
+     },
+     {
+      "ratio": 0.9087,
+      "low": 0.8855,
+      "high": 0.9308,
+      "planned_hours": 1891
+     },
+     {
+      "ratio": 0.8993,
+      "low": 0.8719,
+      "high": 0.923,
+      "planned_hours": 1892
+     },
+     {
+      "ratio": 0.9,
+      "low": 0.8753,
+      "high": 0.923,
+      "planned_hours": 1897
+     },
+     {
+      "ratio": 0.9175,
+      "low": 0.8907,
+      "high": 0.9403,
+      "planned_hours": 2010
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.9125,
+      "low": 0.8871,
+      "high": 0.9357,
+      "planned_hours": 2020
+     },
+     {
+      "ratio": 0.9004,
+      "low": 0.8757,
+      "high": 0.9249,
+      "planned_hours": 2013
+     },
+     {
+      "ratio": 0.8846,
+      "low": 0.8621,
+      "high": 0.9061,
+      "planned_hours": 2011
+     },
+     {
+      "ratio": 0.8949,
+      "low": 0.8716,
+      "high": 0.9177,
+      "planned_hours": 2011
+     },
+     {
+      "ratio": 0.9039,
+      "low": 0.8782,
+      "high": 0.925,
+      "planned_hours": 2013
+     },
+     {
+      "ratio": 0.9292,
+      "low": 0.9047,
+      "high": 0.9518,
+      "planned_hours": 2012
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ]
+   },
+   "ranch-a-7": {
+    "name": "Ranch A \u00b7 Block 7 \u00b7 Table grapes",
+    "planned": [
+     {
+      "ratio": 0.9128,
+      "low": 0.8847,
+      "high": 0.9378,
+      "planned_hours": 1543
+     },
+     {
+      "ratio": 0.9178,
+      "low": 0.8919,
+      "high": 0.941,
+      "planned_hours": 1535
+     },
+     {
+      "ratio": 0.8989,
+      "low": 0.8696,
+      "high": 0.9234,
+      "planned_hours": 1535
+     },
+     {
+      "ratio": 0.8914,
+      "low": 0.866,
+      "high": 0.9145,
+      "planned_hours": 1536
+     },
+     {
+      "ratio": 0.8964,
+      "low": 0.8713,
+      "high": 0.921,
+      "planned_hours": 1536
+     },
+     {
+      "ratio": 0.9249,
+      "low": 0.8985,
+      "high": 0.9479,
+      "planned_hours": 1534
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.9191,
+      "low": 0.887,
+      "high": 0.9453,
+      "planned_hours": 1540
+     },
+     {
+      "ratio": 0.9129,
+      "low": 0.8828,
+      "high": 0.936,
+      "planned_hours": 1535
+     },
+     {
+      "ratio": 0.898,
+      "low": 0.8712,
+      "high": 0.9264,
+      "planned_hours": 1535
+     },
+     {
+      "ratio": 0.9093,
+      "low": 0.8849,
+      "high": 0.9303,
+      "planned_hours": 1534
+     },
+     {
+      "ratio": 0.9142,
+      "low": 0.8854,
+      "high": 0.9391,
+      "planned_hours": 1537
+     },
+     {
+      "ratio": 0.9344,
+      "low": 0.9074,
+      "high": 0.9623,
+      "planned_hours": 1534
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.9163,
+      "low": 0.888,
+      "high": 0.9413,
+      "planned_hours": 1543
+     },
+     {
+      "ratio": 0.9234,
+      "low": 0.8975,
+      "high": 0.9465,
+      "planned_hours": 1535
+     },
+     {
+      "ratio": 0.9216,
+      "low": 0.891,
+      "high": 0.9468,
+      "planned_hours": 1444
+     },
+     {
+      "ratio": 0.9187,
+      "low": 0.8925,
+      "high": 0.9413,
+      "planned_hours": 1444
+     },
+     {
+      "ratio": 0.9194,
+      "low": 0.8936,
+      "high": 0.9435,
+      "planned_hours": 1445
+     },
+     {
+      "ratio": 0.928,
+      "low": 0.9013,
+      "high": 0.9508,
+      "planned_hours": 1534
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.9213,
+      "low": 0.889,
+      "high": 0.9474,
+      "planned_hours": 1540
+     },
+     {
+      "ratio": 0.9195,
+      "low": 0.8892,
+      "high": 0.9425,
+      "planned_hours": 1535
+     },
+     {
+      "ratio": 0.9092,
+      "low": 0.8819,
+      "high": 0.9373,
+      "planned_hours": 1534
+     },
+     {
+      "ratio": 0.9176,
+      "low": 0.8937,
+      "high": 0.9387,
+      "planned_hours": 1534
+     },
+     {
+      "ratio": 0.9199,
+      "low": 0.8923,
+      "high": 0.9446,
+      "planned_hours": 1536
+     },
+     {
+      "ratio": 0.9346,
+      "low": 0.9076,
+      "high": 0.9625,
+      "planned_hours": 1534
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ]
+   },
+   "ranch-c-2": {
+    "name": "Ranch C \u00b7 Block 2 \u00b7 Citrus",
+    "planned": [
+     {
+      "ratio": 0.917,
+      "low": 0.8881,
+      "high": 0.946,
+      "planned_hours": 1167
+     },
+     {
+      "ratio": 0.9254,
+      "low": 0.8936,
+      "high": 0.9534,
+      "planned_hours": 1162
+     },
+     {
+      "ratio": 0.9082,
+      "low": 0.8793,
+      "high": 0.9316,
+      "planned_hours": 1159
+     },
+     {
+      "ratio": 0.8903,
+      "low": 0.8608,
+      "high": 0.9132,
+      "planned_hours": 1162
+     },
+     {
+      "ratio": 0.8861,
+      "low": 0.8553,
+      "high": 0.9103,
+      "planned_hours": 1164
+     },
+     {
+      "ratio": 0.9198,
+      "low": 0.8903,
+      "high": 0.9452,
+      "planned_hours": 1161
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.913,
+      "low": 0.8802,
+      "high": 0.9434,
+      "planned_hours": 1167
+     },
+     {
+      "ratio": 0.9164,
+      "low": 0.8834,
+      "high": 0.9402,
+      "planned_hours": 1160
+     },
+     {
+      "ratio": 0.8997,
+      "low": 0.8667,
+      "high": 0.9281,
+      "planned_hours": 1162
+     },
+     {
+      "ratio": 0.9094,
+      "low": 0.8763,
+      "high": 0.9371,
+      "planned_hours": 1161
+     },
+     {
+      "ratio": 0.9113,
+      "low": 0.8825,
+      "high": 0.9369,
+      "planned_hours": 1164
+     },
+     {
+      "ratio": 0.9348,
+      "low": 0.9011,
+      "high": 0.9635,
+      "planned_hours": 1161
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.9201,
+      "low": 0.8911,
+      "high": 0.9491,
+      "planned_hours": 1167
+     },
+     {
+      "ratio": 0.9286,
+      "low": 0.8966,
+      "high": 0.9564,
+      "planned_hours": 1162
+     },
+     {
+      "ratio": 0.9318,
+      "low": 0.9023,
+      "high": 0.9616,
+      "planned_hours": 1091
+     },
+     {
+      "ratio": 0.92,
+      "low": 0.8895,
+      "high": 0.9492,
+      "planned_hours": 1094
+     },
+     {
+      "ratio": 0.9173,
+      "low": 0.8853,
+      "high": 0.9409,
+      "planned_hours": 1095
+     },
+     {
+      "ratio": 0.9253,
+      "low": 0.8956,
+      "high": 0.9507,
+      "planned_hours": 1161
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.9169,
+      "low": 0.8839,
+      "high": 0.9473,
+      "planned_hours": 1167
+     },
+     {
+      "ratio": 0.9235,
+      "low": 0.8912,
+      "high": 0.9472,
+      "planned_hours": 1160
+     },
+     {
+      "ratio": 0.9106,
+      "low": 0.8777,
+      "high": 0.9388,
+      "planned_hours": 1162
+     },
+     {
+      "ratio": 0.9175,
+      "low": 0.884,
+      "high": 0.945,
+      "planned_hours": 1161
+     },
+     {
+      "ratio": 0.9173,
+      "low": 0.888,
+      "high": 0.9427,
+      "planned_hours": 1164
+     },
+     {
+      "ratio": 0.9348,
+      "low": 0.9011,
+      "high": 0.9635,
+      "planned_hours": 1161
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ]
+   },
+   "packhouse": {
+    "name": "Packhouse \u00b7 indoor",
+    "planned": [
+     {
+      "ratio": 0.9292,
+      "low": 0.8858,
+      "high": 0.9698,
+      "planned_hours": 505
+     },
+     {
+      "ratio": 0.9409,
+      "low": 0.9004,
+      "high": 0.984,
+      "planned_hours": 502
+     },
+     {
+      "ratio": 0.9257,
+      "low": 0.8829,
+      "high": 0.9564,
+      "planned_hours": 502
+     },
+     {
+      "ratio": 0.9203,
+      "low": 0.8717,
+      "high": 0.9669,
+      "planned_hours": 502
+     },
+     {
+      "ratio": 0.9204,
+      "low": 0.8757,
+      "high": 0.9535,
+      "planned_hours": 503
+     },
+     {
+      "ratio": 0.9427,
+      "low": 0.8966,
+      "high": 0.9868,
+      "planned_hours": 502
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.93,
+      "low": 0.8902,
+      "high": 0.9705,
+      "planned_hours": 505
+     },
+     {
+      "ratio": 0.9396,
+      "low": 0.8995,
+      "high": 0.9804,
+      "planned_hours": 502
+     },
+     {
+      "ratio": 0.9292,
+      "low": 0.8916,
+      "high": 0.9537,
+      "planned_hours": 501
+     },
+     {
+      "ratio": 0.9317,
+      "low": 0.8892,
+      "high": 0.9767,
+      "planned_hours": 502
+     },
+     {
+      "ratio": 0.932,
+      "low": 0.8917,
+      "high": 0.9657,
+      "planned_hours": 503
+     },
+     {
+      "ratio": 0.9398,
+      "low": 0.8927,
+      "high": 0.9706,
+      "planned_hours": 502
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.9292,
+      "low": 0.8858,
+      "high": 0.9698,
+      "planned_hours": 505
+     },
+     {
+      "ratio": 0.9409,
+      "low": 0.9004,
+      "high": 0.984,
+      "planned_hours": 502
+     },
+     {
+      "ratio": 0.9257,
+      "low": 0.8829,
+      "high": 0.9564,
+      "planned_hours": 502
+     },
+     {
+      "ratio": 0.9203,
+      "low": 0.8717,
+      "high": 0.9669,
+      "planned_hours": 502
+     },
+     {
+      "ratio": 0.9204,
+      "low": 0.8757,
+      "high": 0.9535,
+      "planned_hours": 503
+     },
+     {
+      "ratio": 0.9427,
+      "low": 0.8966,
+      "high": 0.9868,
+      "planned_hours": 502
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.93,
+      "low": 0.8902,
+      "high": 0.9705,
+      "planned_hours": 505
+     },
+     {
+      "ratio": 0.9396,
+      "low": 0.8995,
+      "high": 0.9804,
+      "planned_hours": 502
+     },
+     {
+      "ratio": 0.9292,
+      "low": 0.8916,
+      "high": 0.9537,
+      "planned_hours": 501
+     },
+     {
+      "ratio": 0.9317,
+      "low": 0.8892,
+      "high": 0.9767,
+      "planned_hours": 502
+     },
+     {
+      "ratio": 0.932,
+      "low": 0.8917,
+      "high": 0.9657,
+      "planned_hours": 503
+     },
+     {
+      "ratio": 0.9398,
+      "low": 0.8927,
+      "high": 0.9706,
+      "planned_hours": 502
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     }
+    ]
+   }
+  },
+  "pressure_points": [
+   {
+    "date": "2026-08-20",
+    "site": "Ranch A \u00b7 Block 12 \u00b7 Table grapes",
+    "ratio": 0.851,
+    "short_hours": 58,
+    "driver": "WBGT peaks near 90\u00b0F",
+    "response": "Early start and hourly breaks"
+   },
+   {
+    "date": "2026-08-21",
+    "site": "Ranch A \u00b7 Block 12 \u00b7 Table grapes",
+    "ratio": 0.8577,
+    "short_hours": 45,
+    "driver": "WBGT peaks near 89\u00b0F",
+    "response": "Early start and hourly breaks"
+   },
+   {
+    "date": "2026-08-26",
+    "site": "Ranch A \u00b7 Block 12 \u00b7 Table grapes",
+    "ratio": 0.8641,
+    "short_hours": 32,
+    "driver": "WBGT peaks near 89\u00b0F",
+    "response": "Early start and hourly breaks"
+   },
+   {
+    "date": "2026-08-19",
+    "site": "Ranch A \u00b7 Block 12 \u00b7 Table grapes",
+    "ratio": 0.8655,
+    "short_hours": 29,
+    "driver": "WBGT peaks near 89\u00b0F",
+    "response": "Early start and hourly breaks"
+   },
+   {
+    "date": "2026-08-21",
+    "site": "Ranch B \u00b7 Block 3 \u00b7 Peaches",
+    "ratio": 0.8733,
+    "short_hours": 8,
+    "driver": "WBGT peaks near 89\u00b0F",
+    "response": "Early start and hourly breaks"
+   },
+   {
+    "date": "2026-08-20",
+    "site": "Ranch B \u00b7 Block 3 \u00b7 Peaches",
+    "ratio": 0.8771,
+    "short_hours": 3,
+    "driver": "WBGT peaks near 89\u00b0F",
+    "response": "Early start and hourly breaks"
+   }
+  ],
+  "actions_from": "2026-08-17",
+  "draws": 300,
+  "range_percentiles": [
+   10,
+   90
+  ]
+ },
+ "drivers": {
+  "absence": {
+   "hours": 5772,
+   "share": 0.0413,
+   "sick_share": 0.6892,
+   "monday_uplift": 0.376,
+   "return_uplift": 0.533,
+   "weeks": [
+    "2026-05-24",
+    "2026-05-31",
+    "2026-06-07",
+    "2026-06-14",
+    "2026-06-21",
+    "2026-06-28",
+    "2026-07-05",
+    "2026-07-12",
+    "2026-07-19",
+    "2026-07-26",
+    "2026-08-02",
+    "2026-08-09",
+    "2026-08-16"
+   ],
+   "by_site": [
+    {
+     "site": "Ranch B \u00b7 Block 3 \u00b7 Peaches",
+     "values": [
+      null,
+      null,
+      0.0163,
+      0.0412,
+      0.0476,
+      0.0385,
+      0.0379,
+      0.0465,
+      0.0532,
+      0.0398,
+      0.0452,
+      0.0398,
+      0.0269
+     ]
+    },
+    {
+     "site": "Ranch A \u00b7 Block 12 \u00b7 Table grapes",
+     "values": [
+      null,
+      null,
+      0.0484,
+      0.043,
+      0.0461,
+      0.0402,
+      0.05,
+      0.0546,
+      0.0466,
+      0.037,
+      0.049,
+      0.0402,
+      0.0388
+     ]
+    },
+    {
+     "site": "Ranch A \u00b7 Block 7 \u00b7 Table grapes",
+     "values": [
+      null,
+      null,
+      0.0562,
+      0.0442,
+      0.0428,
+      0.0458,
+      0.0452,
+      0.0418,
+      0.0418,
+      0.0438,
+      0.0378,
+      0.0438,
+      0.0428
+     ]
+    },
+    {
+     "site": "Ranch C \u00b7 Block 2 \u00b7 Citrus",
+     "values": [
+      null,
+      null,
+      0.0517,
+      0.0341,
+      0.0395,
+      0.0354,
+      0.0381,
+      0.0306,
+      0.0485,
+      0.0485,
+      0.045,
+      0.0342,
+      0.0497
+     ]
+    },
+    {
+     "site": "Packhouse \u00b7 indoor",
+     "values": [
+      null,
+      null,
+      0.0264,
+      0.059,
+      0.0602,
+      0.0367,
+      0.0239,
+      0.0504,
+      0.0311,
+      0.0339,
+      0.0504,
+      0.0394,
+      0.0311
+     ]
+    }
+   ],
+   "weekday": [
+    0.0544,
+    0.0418,
+    0.0376,
+    0.0376,
+    0.0411,
+    0.0427,
+    null
+   ],
+   "rising": [
+    {
+     "group": "Ranch C \u00b7 Block 2 \u00b7 Citrus \u00b7 day, 6 on 1 off",
+     "crews": 8,
+     "now": 0.043,
+     "before": 0.04,
+     "rise_points": 0.3
+    }
+   ]
+  },
+  "pulse": {
+   "level": "crew",
+   "sites_reported": null,
+   "sites": 5,
+   "month": "August",
+   "answered": 418,
+   "people": 736,
+   "response_rate": 0.568,
+   "crews_reported": 44,
+   "crews_reportable": 47,
+   "share": 0.0148,
+   "trend": [
+    {
+     "month": "Apr",
+     "share": null
+    },
+    {
+     "month": "May",
+     "share": null
+    },
+    {
+     "month": "Jun",
+     "share": 0.0158
+    },
+    {
+     "month": "Jul",
+     "share": 0.015
+    },
+    {
+     "month": "Aug",
+     "share": 0.0148
+    }
+   ],
+   "causes": [
+    "Heat",
+    "Back, neck",
+    "Sleep",
+    "Colds, flu"
+   ],
+   "by_site": [
+    {
+     "site": "Ranch A \u00b7 Block 12 \u00b7 Table grapes",
+     "total": 0.0173,
+     "causes": {
+      "Heat": 0.0062,
+      "Back, neck": 0.0055,
+      "Sleep": 0.0028,
+      "Colds, flu": 0.0028
+     }
+    },
+    {
+     "site": "Ranch B \u00b7 Block 3 \u00b7 Peaches",
+     "total": 0.0146,
+     "causes": {
+      "Heat": 0.0058,
+      "Back, neck": 0.0044,
+      "Sleep": 0.0022,
+      "Colds, flu": 0.0022
+     }
+    },
+    {
+     "site": "Ranch A \u00b7 Block 7 \u00b7 Table grapes",
+     "total": 0.0138,
+     "causes": {
+      "Heat": 0.0047,
+      "Back, neck": 0.0044,
+      "Sleep": 0.0023,
+      "Colds, flu": 0.0023
+     }
+    },
+    {
+     "site": "Ranch C \u00b7 Block 2 \u00b7 Citrus",
+     "total": 0.0138,
+     "causes": {
+      "Heat": 0.0044,
+      "Back, neck": 0.0046,
+      "Sleep": 0.0023,
+      "Colds, flu": 0.0025
+     }
+    },
+    {
+     "site": "Packhouse \u00b7 indoor",
+     "total": 0.013,
+     "causes": {
+      "Heat": 0.0016,
+      "Back, neck": 0.0052,
+      "Sleep": 0.0031,
+      "Colds, flu": 0.0031
+     }
+    }
+   ],
+   "worked_unwell": 0.402
+  },
+  "heat": {
+   "focus_ranch": "Ranch A",
+   "threshold_c": 26.67,
+   "outlook": [
+    {
+     "ranch": "Ranch A",
+     "days": [
+      {
+       "date": "2026-08-17",
+       "max_c": 29.1,
+       "loss": 0.0165
+      },
+      {
+       "date": "2026-08-18",
+       "max_c": 29.83,
+       "loss": 0.026
+      },
+      {
+       "date": "2026-08-19",
+       "max_c": 31.47,
+       "loss": 0.0535
+      },
+      {
+       "date": "2026-08-20",
+       "max_c": 32.15,
+       "loss": 0.0652
+      },
+      {
+       "date": "2026-08-21",
+       "max_c": 31.81,
+       "loss": 0.0563
+      },
+      {
+       "date": "2026-08-22",
+       "max_c": 29.05,
+       "loss": 0.0148
+      },
+      {
+       "date": "2026-08-23",
+       "max_c": 29.04,
+       "loss": null
+      }
+     ]
+    },
+    {
+     "ranch": "Ranch B",
+     "days": [
+      {
+       "date": "2026-08-17",
+       "max_c": 28.39,
+       "loss": 0.0095
+      },
+      {
+       "date": "2026-08-18",
+       "max_c": 29.1,
+       "loss": 0.0176
+      },
+      {
+       "date": "2026-08-19",
+       "max_c": 30.67,
+       "loss": 0.0416
+      },
+      {
+       "date": "2026-08-20",
+       "max_c": 31.81,
+       "loss": 0.0596
+      },
+      {
+       "date": "2026-08-21",
+       "max_c": 31.68,
+       "loss": 0.0571
+      },
+      {
+       "date": "2026-08-22",
+       "max_c": 29.62,
+       "loss": 0.023
+      },
+      {
+       "date": "2026-08-23",
+       "max_c": 29.54,
+       "loss": null
+      }
+     ]
+    },
+    {
+     "ranch": "Ranch C",
+     "days": [
+      {
+       "date": "2026-08-17",
+       "max_c": 28.47,
+       "loss": 0.0109
+      },
+      {
+       "date": "2026-08-18",
+       "max_c": 28.44,
+       "loss": 0.0105
+      },
+      {
+       "date": "2026-08-19",
+       "max_c": 30.07,
+       "loss": 0.0332
+      },
+      {
+       "date": "2026-08-20",
+       "max_c": 30.73,
+       "loss": 0.0451
+      },
+      {
+       "date": "2026-08-21",
+       "max_c": 30.89,
+       "loss": 0.0482
+      },
+      {
+       "date": "2026-08-22",
+       "max_c": 29.14,
+       "loss": 0.019
+      },
+      {
+       "date": "2026-08-23",
+       "max_c": 29.06,
+       "loss": null
+      }
+     ]
+    }
+   ],
+   "focus_days": [
+    {
+     "date": "2026-08-17",
+     "max_c": 29.1,
+     "loss": 0.0165
+    },
+    {
+     "date": "2026-08-18",
+     "max_c": 29.83,
+     "loss": 0.026
+    },
+    {
+     "date": "2026-08-19",
+     "max_c": 31.47,
+     "loss": 0.0535
+    },
+    {
+     "date": "2026-08-20",
+     "max_c": 32.15,
+     "loss": 0.0652
+    },
+    {
+     "date": "2026-08-21",
+     "max_c": 31.81,
+     "loss": 0.0563
+    },
+    {
+     "date": "2026-08-22",
+     "max_c": 29.05,
+     "loss": 0.0148
+    },
+    {
+     "date": "2026-08-23",
+     "max_c": 29.04,
+     "loss": null
+    }
+   ],
+   "hottest": {
+    "date": "2026-08-20",
+    "max_c": 32.15,
+    "loss_standard": 0.0652,
+    "loss_early": 0.0459,
+    "hours_above_85": 3.0,
+    "above_from": "11:30",
+    "above_to": "14:30",
+    "crews_acclimatizing": 2,
+    "hourly": [
+     {
+      "hour": 4,
+      "c": 23.26
+     },
+     {
+      "hour": 5,
+      "c": 23.15
+     },
+     {
+      "hour": 6,
+      "c": 23.37
+     },
+     {
+      "hour": 7,
+      "c": 24.01
+     },
+     {
+      "hour": 8,
+      "c": 25.01
+     },
+     {
+      "hour": 9,
+      "c": 26.26
+     },
+     {
+      "hour": 10,
+      "c": 27.65
+     },
+     {
+      "hour": 11,
+      "c": 29.04
+     },
+     {
+      "hour": 12,
+      "c": 30.3
+     },
+     {
+      "hour": 13,
+      "c": 31.29
+     },
+     {
+      "hour": 14,
+      "c": 31.93
+     },
+     {
+      "hour": 15,
+      "c": 32.15
+     },
+     {
+      "hour": 16,
+      "c": 32.04
+     },
+     {
+      "hour": 17,
+      "c": 31.71
+     }
+    ]
+   },
+   "windows": {
+    "standard": "06:00 to 14:30",
+    "early": "05:00 to 13:00",
+    "standard_start": 6.0,
+    "standard_hours": 8.5,
+    "early_start": 5.0,
+    "early_hours": 8.0
+   },
+   "acclimatization": [
+    {
+     "group": "Joined this week",
+     "days": "1 to 5",
+     "crews": 4,
+     "plan": "Start at 20% of a full shift, adding 20% a day",
+     "breaks": "Rest, shade and water every hour"
+    },
+    {
+     "group": "Weeks 2 and 3",
+     "days": "6 to 20",
+     "crews": 0,
+     "plan": "Full shifts on the early start",
+     "breaks": "Rest, shade and water every hour"
+    },
+    {
+     "group": "Seasoned",
+     "days": "Over 20",
+     "crews": 43,
+     "plan": "Full shifts on the early start",
+     "breaks": "Rest, shade and water every hour"
+    }
+   ]
+  }
+ },
+ "actions": [
+  {
+   "key": "open-heat-early-start",
+   "status": "Waiting for approval",
+   "driver": "heat",
+   "site": "Ranch B \u00b7 Block 3 \u00b7 Peaches",
+   "title": "Start picking at 5:00 and finish by 13:00 on those days",
+   "why": "Wednesday to Friday peak at 87\u00b0F WBGT or more on Ranches A, B and C",
+   "change": "Start picking at 5:00 and finish by 13:00 on those days",
+   "crews": 42,
+   "owner": "Ranch manager",
+   "expected_hours_month": 450,
+   "expected_range": [
+    430,
+    460
+   ],
+   "measured_by": "Capacity of these crews against comparison crews in the same department, with crews fixed at the start; first read 30 days after the change.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "none"
+   }
+  },
+  {
+   "key": "open-heat-breaks",
+   "status": "Waiting for approval",
+   "driver": "heat",
+   "site": "Ranch B \u00b7 Block 3 \u00b7 Peaches",
+   "title": "Hourly rest, shade and water breaks on every block when WBGT passes 85\u00b0F",
+   "why": "Hot afternoons cost every field block; Ranch B \u00b7 Block 3 \u00b7 Peaches loses the most",
+   "change": "Hourly rest, shade and water breaks on every block when WBGT passes 85\u00b0F",
+   "crews": 42,
+   "owner": "Ranch manager",
+   "expected_hours_month": 370,
+   "expected_range": [
+    360,
+    380
+   ],
+   "measured_by": "Capacity of these crews against comparison crews in the same department, with crews fixed at the start; first read 30 days after the change.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "none"
+   }
+  },
+  {
+   "key": "open-acclimatization",
+   "status": "Waiting for approval",
+   "driver": "acclimatization",
+   "site": "Ranch B \u00b7 Block 3 \u00b7 Peaches",
+   "title": "Stage their hours up over the week and pair them with seasoned crews",
+   "why": "4 crews joined this week and are in their first 5 days",
+   "change": "Stage their hours up over the week and pair them with seasoned crews",
+   "crews": 4,
+   "owner": "Crew leads",
+   "expected_hours_month": 30,
+   "expected_range": [
+    30,
+    40
+   ],
+   "measured_by": "Capacity of these crews against comparison crews in the same department, with crews fixed at the start; first read 30 days after the change.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "none"
+   }
+  },
+  {
+   "key": "shade-a7",
+   "status": "Measured",
+   "result": "Confirmed",
+   "driver": "heat",
+   "site": "Ranch A \u00b7 Block 7 \u00b7 Table grapes",
+   "title": "Shade tents and water stations, Ranch A Block 7",
+   "why": null,
+   "change": "Shade tents at the block ends and water within a short walk of every row",
+   "crews": 11,
+   "owner": "Ranch manager",
+   "start": "2026-06-29",
+   "expected_hours_month": 420,
+   "expected_range": [
+    410,
+    440
+   ],
+   "measured_hours_month": 560,
+   "measured_range": [
+    200,
+    920
+   ],
+   "first_read": null,
+   "measured_by": "Capacity of these crews against 14 comparison crews in the same department, with crews fixed at the start.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "none"
+   }
+  },
+  {
+   "key": "back-c2",
+   "status": "Measured",
+   "result": "Inconclusive",
+   "driver": "presenteeism",
+   "site": "Ranch C \u00b7 Block 2 \u00b7 Citrus",
+   "title": "Bilingual back-care briefing, Ranch C citrus",
+   "why": null,
+   "change": "A ten-minute lifting and stretching briefing at the start of the week",
+   "crews": 8,
+   "owner": "Crew leads",
+   "start": "2026-07-13",
+   "expected_hours_month": 30,
+   "expected_range": [
+    30,
+    30
+   ],
+   "measured_hours_month": -290,
+   "measured_range": [
+    -640,
+    40
+   ],
+   "first_read": null,
+   "measured_by": "Capacity of these crews against 14 comparison crews in the same department, with crews fixed at the start.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "none"
+   }
+  },
+  {
+   "key": "early-b3",
+   "status": "Measuring",
+   "result": "Measuring",
+   "driver": "heat",
+   "site": "Ranch B \u00b7 Block 3 \u00b7 Peaches",
+   "title": "Early start on heat-advisory days, Ranch B peaches",
+   "why": null,
+   "change": "Picking starts at 05:00 on days with a heat advisory",
+   "crews": 9,
+   "owner": "Ranch manager",
+   "start": "2026-08-03",
+   "expected_hours_month": 140,
+   "expected_range": [
+    130,
+    150
+   ],
+   "measured_hours_month": null,
+   "measured_range": null,
+   "first_read": "2026-09-02",
+   "measured_by": "Capacity of these crews against 14 comparison crews in the same department, with crews fixed at the start.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "none"
+   }
+  }
+ ],
+ "recovered": {
+  "since": "2026-06-29",
+  "hours_recovered": 920,
+  "value_rand": 723350,
+  "measured": 2,
+  "confirmed": 1,
+  "inconclusive": 1,
+  "worse": 0,
+  "measuring": 1,
+  "first_read": "2026-09-02",
+  "actions": [
+   {
+    "key": "shade-a7",
+    "title": "Shade tents and water stations, Ranch A Block 7",
+    "driver": "heat",
+    "site": "Ranch A \u00b7 Block 7 \u00b7 Table grapes",
+    "start": "2026-06-29",
+    "crews": 11,
+    "comparison_crews": 14,
+    "change": "Shade tents at the block ends and water within a short walk of every row",
+    "owner": "Ranch manager",
+    "expected_hours_month": 420,
+    "expected_range": [
+     410,
+     440
+    ],
+    "result": "Confirmed",
+    "difference_points": 1.61,
+    "measured_hours_month": 560,
+    "measured_range": [
+     200,
+     920
+    ],
+    "recovered_hours": 920,
+    "post_days": 49
+   },
+   {
+    "key": "back-c2",
+    "title": "Bilingual back-care briefing, Ranch C citrus",
+    "driver": "presenteeism",
+    "site": "Ranch C \u00b7 Block 2 \u00b7 Citrus",
+    "start": "2026-07-13",
+    "crews": 8,
+    "comparison_crews": 14,
+    "change": "A ten-minute lifting and stretching briefing at the start of the week",
+    "owner": "Crew leads",
+    "expected_hours_month": 30,
+    "expected_range": [
+     30,
+     30
+    ],
+    "result": "Inconclusive",
+    "difference_points": -0.96,
+    "measured_hours_month": -290,
+    "measured_range": [
+     -640,
+     40
+    ],
+    "recovered_hours": 0,
+    "post_days": 35
+   },
+   {
+    "key": "early-b3",
+    "title": "Early start on heat-advisory days, Ranch B peaches",
+    "driver": "heat",
+    "site": "Ranch B \u00b7 Block 3 \u00b7 Peaches",
+    "start": "2026-08-03",
+    "crews": 9,
+    "comparison_crews": 14,
+    "change": "Picking starts at 05:00 on days with a heat advisory",
+    "owner": "Ranch manager",
+    "expected_hours_month": 140,
+    "expected_range": [
+     130,
+     150
+    ],
+    "result": "Measuring",
+    "first_read": "2026-09-02"
+   }
+  ],
+  "series": {
+   "key": "shade-a7",
+   "title": "Shade tents and water stations, Ranch A Block 7",
+   "months": [
+    "Jun",
+    "Jul",
+    "Aug"
+   ],
+   "start_month": "Jun",
+   "target": [
+    0.9093,
+    0.9162,
+    0.9177
+   ],
+   "comparison": [
+    0.9041,
+    0.8935,
+    0.9097
+   ],
+   "target_label": "Ranch A \u00b7 Block 7 \u00b7 Table grapes (11 crews)",
+   "comparison_label": "14 comparison crews in the same department"
+  }
+ },
+ "method": {
+  "driver": "heat",
+  "unit": "degree_c",
+  "true_per_point": 0.04,
+  "estimated_per_point": 0.04,
+  "ci90": [
+   0.03751,
+   0.04219
+  ],
+  "applied": true,
+  "reference_score": 26.67,
+  "rows": 2545,
+  "capacity_ratio_estimated": 0.9033,
+  "capacity_ratio_true": 0.9033
+ }
+}

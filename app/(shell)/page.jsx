@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { aggregates as sickLeave, meta as sickLeaveMeta } from "@/modules/sick-leave/data/sampleData";
 import { num, pct } from "@/modules/sick-leave/format";
 import { CurrencyNote, Money } from "@/components/platform/Currency";
@@ -7,7 +8,7 @@ import { PERMISSIONS } from "@/lib/platform/roles";
 import { getTenantManifest } from "@/lib/platform/tenantContext";
 
 export const metadata = {
-  title: "Overview | Welo Workforce Health Platform",
+  title: "Overview | Welo Workforce Capacity Platform",
 };
 
 // The platform's landing screen: what this tenant runs and where the weight
@@ -18,6 +19,8 @@ export default async function Overview() {
 
   const manifest = await getTenantManifest();
   const m = manifest.modules;
+  // A tenant with productive capacity lands on it; this overview is for one without.
+  if (m.capacity) redirect("/capacity");
   const sl = sickLeave.headline;
 
   return (

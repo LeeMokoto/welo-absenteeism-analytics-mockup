@@ -1,0 +1,4556 @@
+{
+ "tenant": "transport",
+ "name": "Demo Freight Lines",
+ "synthetic": true,
+ "as_of": "2026-12-16",
+ "suppression_threshold": 5,
+ "cost_per_hour_rand": 629.0,
+ "cost_basis": "per loaded driver hour",
+ "output_label": "On time vs plan",
+ "target_ratio": 0.88,
+ "sites": 5,
+ "crews": 64,
+ "crews_reportable": 63,
+ "drivers_measured": [
+  "absence",
+  "fatigue",
+  "presenteeism",
+  "disruption"
+ ],
+ "weather_source": null,
+ "notes": {
+  "disruption": "Loading delays and breakdowns",
+  "presenteeism": {
+   "pulse_month": "December",
+   "response_rate": 0.619,
+   "languages": "English, isiZulu, Afrikaans or Spanish"
+  },
+  "fatigue": "Night runs and short rest between duties"
+ },
+ "windows": {
+  "week": {
+   "label": "This week",
+   "start": "2026-12-10",
+   "end": "2026-12-16",
+   "planned_hours": 22427,
+   "effective_hours": 20148,
+   "capacity_ratio": 0.8984,
+   "losses": {
+    "absence": {
+     "hours": 1052,
+     "share": 0.0469
+    },
+    "fatigue": {
+     "hours": 587,
+     "share": 0.0262
+    },
+    "heat": {
+     "hours": 0,
+     "share": 0.0
+    },
+    "presenteeism": {
+     "hours": 294,
+     "share": 0.0131
+    },
+    "disruption": {
+     "hours": 346,
+     "share": 0.0154
+    }
+   },
+   "health_loss_hours": 1933,
+   "previous_capacity_ratio": 0.8961,
+   "trend_points": 0.2,
+   "cost_rand": 1215857,
+   "absence_split": {
+    "sick": 0.7766,
+    "other": 0.2234
+   },
+   "sites": [
+    {
+     "key": "jhb",
+     "name": "Johannesburg \u00b7 long haul",
+     "crews": 18,
+     "capacity_ratio": 0.8683,
+     "absence": 0.0646,
+     "fatigue": 0.04,
+     "presenteeism": 0.0134,
+     "heat": 0.0,
+     "disruption": 0.0137,
+     "output_vs_plan": 0.9668,
+     "output_unit": "on-time loads",
+     "trend_points": -0.2
+    },
+    {
+     "key": "dbn",
+     "name": "Durban \u00b7 port runs",
+     "crews": 12,
+     "capacity_ratio": 0.9052,
+     "absence": 0.0419,
+     "fatigue": 0.0322,
+     "presenteeism": 0.0128,
+     "heat": 0.0,
+     "disruption": 0.008,
+     "output_vs_plan": 0.9839,
+     "output_unit": "on-time loads",
+     "trend_points": -0.9
+    },
+    {
+     "key": "atl",
+     "name": "Atlanta \u00b7 regional",
+     "crews": 12,
+     "capacity_ratio": 0.908,
+     "absence": 0.0461,
+     "fatigue": 0.0151,
+     "presenteeism": 0.0138,
+     "heat": 0.0,
+     "disruption": 0.0169,
+     "output_vs_plan": 1.009,
+     "output_unit": "on-time loads",
+     "trend_points": 0.6
+    },
+    {
+     "key": "dal",
+     "name": "Dallas \u00b7 regional",
+     "crews": 14,
+     "capacity_ratio": 0.9152,
+     "absence": 0.024,
+     "fatigue": 0.0215,
+     "presenteeism": 0.0127,
+     "heat": 0.0,
+     "disruption": 0.0267,
+     "output_vs_plan": 0.9969,
+     "output_unit": "on-time loads",
+     "trend_points": 1.0
+    },
+    {
+     "key": "cpt",
+     "name": "Cape Town \u00b7 city",
+     "crews": 8,
+     "capacity_ratio": 0.9186,
+     "absence": 0.0619,
+     "fatigue": 0.0073,
+     "presenteeism": 0.0122,
+     "heat": 0.0,
+     "disruption": 0.0,
+     "output_vs_plan": 1.0158,
+     "output_unit": "on-time loads",
+     "trend_points": -0.6
+    }
+   ]
+  },
+  "four_weeks": {
+   "label": "4 weeks",
+   "start": "2026-11-19",
+   "end": "2026-12-16",
+   "planned_hours": 95641,
+   "effective_hours": 85251,
+   "capacity_ratio": 0.8914,
+   "losses": {
+    "absence": {
+     "hours": 5242,
+     "share": 0.0548
+    },
+    "fatigue": {
+     "hours": 2509,
+     "share": 0.0262
+    },
+    "heat": {
+     "hours": 0,
+     "share": 0.0
+    },
+    "presenteeism": {
+     "hours": 1268,
+     "share": 0.0133
+    },
+    "disruption": {
+     "hours": 1371,
+     "share": 0.0143
+    }
+   },
+   "health_loss_hours": 9019,
+   "previous_capacity_ratio": 0.8924,
+   "trend_points": -0.1,
+   "cost_rand": 5672951,
+   "absence_split": {
+    "sick": 0.6851,
+    "other": 0.3149
+   },
+   "sites": [
+    {
+     "key": "jhb",
+     "name": "Johannesburg \u00b7 long haul",
+     "crews": 18,
+     "capacity_ratio": 0.8623,
+     "absence": 0.0727,
+     "fatigue": 0.039,
+     "presenteeism": 0.0131,
+     "heat": 0.0,
+     "disruption": 0.013,
+     "output_vs_plan": 0.964,
+     "output_unit": "on-time loads",
+     "trend_points": -1.4
+    },
+    {
+     "key": "dbn",
+     "name": "Durban \u00b7 port runs",
+     "crews": 12,
+     "capacity_ratio": 0.9006,
+     "absence": 0.0357,
+     "fatigue": 0.0313,
+     "presenteeism": 0.0136,
+     "heat": 0.0,
+     "disruption": 0.0188,
+     "output_vs_plan": 0.9827,
+     "output_unit": "on-time loads",
+     "trend_points": 0.4
+    },
+    {
+     "key": "dal",
+     "name": "Dallas \u00b7 regional",
+     "crews": 14,
+     "capacity_ratio": 0.9028,
+     "absence": 0.0466,
+     "fatigue": 0.0214,
+     "presenteeism": 0.0129,
+     "heat": 0.0,
+     "disruption": 0.0165,
+     "output_vs_plan": 0.9922,
+     "output_unit": "on-time loads",
+     "trend_points": 1.5
+    },
+    {
+     "key": "atl",
+     "name": "Atlanta \u00b7 regional",
+     "crews": 12,
+     "capacity_ratio": 0.9086,
+     "absence": 0.0521,
+     "fatigue": 0.0145,
+     "presenteeism": 0.0138,
+     "heat": 0.0,
+     "disruption": 0.0111,
+     "output_vs_plan": 1.0036,
+     "output_unit": "on-time loads",
+     "trend_points": 0.5
+    },
+    {
+     "key": "cpt",
+     "name": "Cape Town \u00b7 city",
+     "crews": 8,
+     "capacity_ratio": 0.918,
+     "absence": 0.0496,
+     "fatigue": 0.0065,
+     "presenteeism": 0.0133,
+     "heat": 0.0,
+     "disruption": 0.0125,
+     "output_vs_plan": 1.0099,
+     "output_unit": "on-time loads",
+     "trend_points": -1.2
+    }
+   ]
+  },
+  "quarter": {
+   "label": "Quarter",
+   "start": "2026-09-17",
+   "end": "2026-12-16",
+   "planned_hours": 318396,
+   "effective_hours": 284253,
+   "capacity_ratio": 0.8928,
+   "losses": {
+    "absence": {
+     "hours": 17128,
+     "share": 0.0538
+    },
+    "fatigue": {
+     "hours": 8338,
+     "share": 0.0262
+    },
+    "heat": {
+     "hours": 0,
+     "share": 0.0
+    },
+    "presenteeism": {
+     "hours": 4180,
+     "share": 0.0131
+    },
+    "disruption": {
+     "hours": 4497,
+     "share": 0.0141
+    }
+   },
+   "health_loss_hours": 29646,
+   "previous_capacity_ratio": 0.888,
+   "trend_points": 0.5,
+   "cost_rand": 18647334,
+   "absence_split": {
+    "sick": 0.6963,
+    "other": 0.3037
+   },
+   "sites": [
+    {
+     "key": "jhb",
+     "name": "Johannesburg \u00b7 long haul",
+     "crews": 18,
+     "capacity_ratio": 0.8718,
+     "absence": 0.0635,
+     "fatigue": 0.0395,
+     "presenteeism": 0.0126,
+     "heat": 0.0,
+     "disruption": 0.0126,
+     "output_vs_plan": 0.9688,
+     "output_unit": "on-time loads",
+     "trend_points": 1.7
+    },
+    {
+     "key": "dbn",
+     "name": "Durban \u00b7 port runs",
+     "crews": 12,
+     "capacity_ratio": 0.8953,
+     "absence": 0.0387,
+     "fatigue": 0.0312,
+     "presenteeism": 0.014,
+     "heat": 0.0,
+     "disruption": 0.0208,
+     "output_vs_plan": 0.9794,
+     "output_unit": "on-time loads",
+     "trend_points": 0.0
+    },
+    {
+     "key": "dal",
+     "name": "Dallas \u00b7 regional",
+     "crews": 14,
+     "capacity_ratio": 0.8961,
+     "absence": 0.0542,
+     "fatigue": 0.0209,
+     "presenteeism": 0.013,
+     "heat": 0.0,
+     "disruption": 0.0157,
+     "output_vs_plan": 0.9906,
+     "output_unit": "on-time loads",
+     "trend_points": -0.4
+    },
+    {
+     "key": "atl",
+     "name": "Atlanta \u00b7 regional",
+     "crews": 12,
+     "capacity_ratio": 0.9077,
+     "absence": 0.0531,
+     "fatigue": 0.0145,
+     "presenteeism": 0.0134,
+     "heat": 0.0,
+     "disruption": 0.0112,
+     "output_vs_plan": 1.0037,
+     "output_unit": "on-time loads",
+     "trend_points": -0.3
+    },
+    {
+     "key": "cpt",
+     "name": "Cape Town \u00b7 city",
+     "crews": 8,
+     "capacity_ratio": 0.9244,
+     "absence": 0.046,
+     "fatigue": 0.0064,
+     "presenteeism": 0.0133,
+     "heat": 0.0,
+     "disruption": 0.0099,
+     "output_vs_plan": 1.018,
+     "output_unit": "on-time loads",
+     "trend_points": 0.3
+    }
+   ]
+  }
+ },
+ "groups": {
+  "days": [
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-05",
+   "2026-12-06",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-13",
+   "2026-12-14",
+   "2026-12-15",
+   "2026-12-16"
+  ],
+  "sites": [
+   {
+    "key": "dbn",
+    "name": "Durban \u00b7 port runs",
+    "capacity_ratio": 0.9098,
+    "crews": [
+     {
+      "name": "Route group A",
+      "pattern": "Back-to-back nights",
+      "suppressed": false,
+      "events_per_1000km": 2.32,
+      "size": 6,
+      "unit": null,
+      "cells": [
+       0.9374,
+       0.9439,
+       0.9367,
+       0.7907,
+       0.941,
+       null,
+       0.9402,
+       0.9394,
+       0.9438,
+       0.9353,
+       0.8132,
+       0.9406,
+       null,
+       0.7967
+      ],
+      "capacity_ratio": 0.9034,
+      "losses": {
+       "absence": 0.0274,
+       "fatigue": 0.0465,
+       "heat": 0.0,
+       "presenteeism": 0.0128,
+       "disruption": 0.0098
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Route group B",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 0.98,
+      "size": 5,
+      "unit": null,
+      "cells": [
+       0.9762,
+       0.7919,
+       null,
+       null,
+       0.801,
+       0.9796,
+       0.9757,
+       0.9726,
+       0.9804,
+       null,
+       null,
+       0.9797,
+       0.9844,
+       null
+      ],
+      "capacity_ratio": 0.9349,
+      "losses": {
+       "absence": 0.0435,
+       "fatigue": 0.0085,
+       "heat": 0.0,
+       "presenteeism": 0.0131,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Route group C",
+      "pattern": "Back-to-back nights",
+      "suppressed": false,
+      "events_per_1000km": 2.36,
+      "size": 6,
+      "unit": null,
+      "cells": [
+       0.9402,
+       0.7996,
+       0.7176,
+       0.9438,
+       0.9297,
+       null,
+       0.6887,
+       0.8004,
+       0.667,
+       0.9304,
+       0.9402,
+       0.94,
+       null,
+       0.9335
+      ],
+      "capacity_ratio": 0.8494,
+      "losses": {
+       "absence": 0.0541,
+       "fatigue": 0.046,
+       "heat": 0.0,
+       "presenteeism": 0.0125,
+       "disruption": 0.0381
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Route group D",
+      "pattern": "Back-to-back nights",
+      "suppressed": false,
+      "events_per_1000km": 2.34,
+      "size": 5,
+      "unit": null,
+      "cells": [
+       0.9413,
+       0.6068,
+       0.9442,
+       0.7681,
+       null,
+       0.9392,
+       0.93,
+       0.7626,
+       0.9477,
+       0.9385,
+       0.7007,
+       null,
+       0.9383,
+       0.6245
+      ],
+      "capacity_ratio": 0.8322,
+      "losses": {
+       "absence": 0.0645,
+       "fatigue": 0.045,
+       "heat": 0.0,
+       "presenteeism": 0.0123,
+       "disruption": 0.0459
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Route group E",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 1.0,
+      "size": 7,
+      "unit": null,
+      "cells": [
+       0.9769,
+       0.846,
+       null,
+       null,
+       0.9824,
+       0.9777,
+       0.9729,
+       0.9718,
+       0.8517,
+       null,
+       null,
+       0.9679,
+       0.9816,
+       null
+      ],
+      "capacity_ratio": 0.9461,
+      "losses": {
+       "absence": 0.0312,
+       "fatigue": 0.0093,
+       "heat": 0.0,
+       "presenteeism": 0.0133,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group F",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 0.94,
+      "size": 5,
+      "unit": null,
+      "cells": [
+       0.9861,
+       0.9796,
+       null,
+       null,
+       0.9826,
+       0.9743,
+       0.9861,
+       0.973,
+       0.9771,
+       null,
+       null,
+       0.9774,
+       0.9726,
+       null
+      ],
+      "capacity_ratio": 0.9788,
+      "losses": {
+       "absence": 0.0,
+       "fatigue": 0.0075,
+       "heat": 0.0,
+       "presenteeism": 0.0138,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group G",
+      "pattern": "Night routes",
+      "suppressed": false,
+      "events_per_1000km": 1.54,
+      "size": 6,
+      "unit": null,
+      "cells": [
+       0.9553,
+       0.9519,
+       null,
+       null,
+       0.9497,
+       0.9595,
+       0.9589,
+       0.9576,
+       0.962,
+       null,
+       null,
+       0.9606,
+       0.9603,
+       null
+      ],
+      "capacity_ratio": 0.9573,
+      "losses": {
+       "absence": 0.0,
+       "fatigue": 0.0292,
+       "heat": 0.0,
+       "presenteeism": 0.0135,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group H",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 0.94,
+      "size": 8,
+      "unit": null,
+      "cells": [
+       0.9729,
+       0.8727,
+       null,
+       null,
+       0.9794,
+       0.9835,
+       0.9812,
+       0.9762,
+       0.9799,
+       null,
+       null,
+       0.9755,
+       0.8642,
+       null
+      ],
+      "capacity_ratio": 0.9533,
+      "losses": {
+       "absence": 0.0138,
+       "fatigue": 0.007,
+       "heat": 0.0,
+       "presenteeism": 0.0136,
+       "disruption": 0.0123
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group J",
+      "pattern": "Night routes",
+      "suppressed": false,
+      "events_per_1000km": 1.64,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.9632,
+       0.9542,
+       null,
+       null,
+       0.9517,
+       0.9463,
+       0.9528,
+       0.9562,
+       0.9511,
+       null,
+       null,
+       0.9587,
+       0.9559,
+       null
+      ],
+      "capacity_ratio": 0.9545,
+      "losses": {
+       "absence": 0.0,
+       "fatigue": 0.0321,
+       "heat": 0.0,
+       "presenteeism": 0.0134,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group K",
+      "pattern": "Night routes",
+      "suppressed": false,
+      "events_per_1000km": 1.52,
+      "size": 5,
+      "unit": null,
+      "cells": [
+       0.9581,
+       0.8191,
+       null,
+       null,
+       0.9596,
+       0.9515,
+       0.9614,
+       0.9526,
+       0.9554,
+       null,
+       null,
+       0.9561,
+       0.955,
+       null
+      ],
+      "capacity_ratio": 0.941,
+      "losses": {
+       "absence": 0.0,
+       "fatigue": 0.0287,
+       "heat": 0.0,
+       "presenteeism": 0.0135,
+       "disruption": 0.0168
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Route group L",
+      "pattern": "Back-to-back nights",
+      "suppressed": false,
+      "events_per_1000km": 2.32,
+      "size": 8,
+      "unit": null,
+      "cells": [
+       0.9396,
+       0.9385,
+       0.83,
+       null,
+       0.8308,
+       0.7315,
+       0.9364,
+       0.9388,
+       0.9293,
+       0.8257,
+       null,
+       0.8338,
+       0.9424,
+       0.6416
+      ],
+      "capacity_ratio": 0.8547,
+      "losses": {
+       "absence": 0.0896,
+       "fatigue": 0.0437,
+       "heat": 0.0,
+       "presenteeism": 0.012,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Route group M",
+      "pattern": "Back-to-back nights",
+      "suppressed": true
+     }
+    ]
+   },
+   {
+    "key": "jhb",
+    "name": "Johannesburg \u00b7 long haul",
+    "capacity_ratio": 0.8692,
+    "crews": [
+     {
+      "name": "Route group A",
+      "pattern": "Long haul",
+      "suppressed": false,
+      "events_per_1000km": 2.28,
+      "size": 8,
+      "unit": null,
+      "cells": [
+       0.9322,
+       0.9403,
+       null,
+       null,
+       0.647,
+       0.9457,
+       0.7152,
+       0.9392,
+       0.7256,
+       null,
+       null,
+       0.9384,
+       0.9333,
+       null
+      ],
+      "capacity_ratio": 0.8514,
+      "losses": {
+       "absence": 0.0671,
+       "fatigue": 0.0438,
+       "heat": 0.0,
+       "presenteeism": 0.0133,
+       "disruption": 0.0244
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Route group B",
+      "pattern": "Long haul",
+      "suppressed": false,
+      "events_per_1000km": 2.31,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.9421,
+       0.9424,
+       null,
+       null,
+       0.9328,
+       0.9371,
+       0.8438,
+       0.9375,
+       0.8382,
+       null,
+       null,
+       0.747,
+       0.8386,
+       null
+      ],
+      "capacity_ratio": 0.882,
+      "losses": {
+       "absence": 0.0599,
+       "fatigue": 0.0448,
+       "heat": 0.0,
+       "presenteeism": 0.0134,
+       "disruption": 0.0
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Route group C",
+      "pattern": "Long haul",
+      "suppressed": false,
+      "events_per_1000km": 2.32,
+      "size": 7,
+      "unit": null,
+      "cells": [
+       0.7088,
+       0.818,
+       null,
+       null,
+       0.8088,
+       0.9392,
+       0.8156,
+       0.9435,
+       0.8011,
+       null,
+       null,
+       0.9345,
+       0.8134,
+       null
+      ],
+      "capacity_ratio": 0.8394,
+      "losses": {
+       "absence": 0.1053,
+       "fatigue": 0.0427,
+       "heat": 0.0,
+       "presenteeism": 0.0127,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Route group D",
+      "pattern": "Long haul",
+      "suppressed": false,
+      "events_per_1000km": 2.39,
+      "size": 8,
+      "unit": null,
+      "cells": [
+       0.8257,
+       0.8202,
+       null,
+       null,
+       0.8219,
+       0.8314,
+       0.7366,
+       0.8265,
+       0.9295,
+       null,
+       null,
+       0.8276,
+       0.9409,
+       null
+      ],
+      "capacity_ratio": 0.8381,
+      "losses": {
+       "absence": 0.1053,
+       "fatigue": 0.0439,
+       "heat": 0.0,
+       "presenteeism": 0.0127,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Route group E",
+      "pattern": "Long haul",
+      "suppressed": false,
+      "events_per_1000km": 2.33,
+      "size": 7,
+      "unit": null,
+      "cells": [
+       0.929,
+       0.9417,
+       null,
+       null,
+       0.705,
+       0.9371,
+       0.9367,
+       0.8212,
+       0.7019,
+       null,
+       null,
+       0.8157,
+       0.9314,
+       null
+      ],
+      "capacity_ratio": 0.8525,
+      "losses": {
+       "absence": 0.0909,
+       "fatigue": 0.0437,
+       "heat": 0.0,
+       "presenteeism": 0.0129,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Route group F",
+      "pattern": "Long haul",
+      "suppressed": false,
+      "events_per_1000km": 2.24,
+      "size": 8,
+      "unit": null,
+      "cells": [
+       0.9455,
+       0.9413,
+       null,
+       null,
+       0.9429,
+       0.5978,
+       0.9413,
+       0.7226,
+       0.8302,
+       null,
+       null,
+       0.7307,
+       0.9354,
+       null
+      ],
+      "capacity_ratio": 0.8383,
+      "losses": {
+       "absence": 0.08,
+       "fatigue": 0.0424,
+       "heat": 0.0,
+       "presenteeism": 0.0131,
+       "disruption": 0.0262
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Route group G",
+      "pattern": "Long haul",
+      "suppressed": false,
+      "events_per_1000km": 2.22,
+      "size": 7,
+      "unit": null,
+      "cells": [
+       0.9331,
+       0.8118,
+       null,
+       null,
+       0.8192,
+       0.6652,
+       0.8195,
+       0.9438,
+       0.616,
+       null,
+       null,
+       0.9357,
+       0.9501,
+       null
+      ],
+      "capacity_ratio": 0.8311,
+      "losses": {
+       "absence": 0.0615,
+       "fatigue": 0.0429,
+       "heat": 0.0,
+       "presenteeism": 0.0134,
+       "disruption": 0.0511
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Route group H",
+      "pattern": "Night routes",
+      "suppressed": false,
+      "events_per_1000km": 1.58,
+      "size": 5,
+      "unit": null,
+      "cells": [
+       0.9507,
+       0.9554,
+       null,
+       null,
+       0.9485,
+       0.9613,
+       0.7817,
+       0.9558,
+       0.9557,
+       null,
+       null,
+       0.9566,
+       0.9561,
+       null
+      ],
+      "capacity_ratio": 0.934,
+      "losses": {
+       "absence": 0.022,
+       "fatigue": 0.0298,
+       "heat": 0.0,
+       "presenteeism": 0.0141,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group J",
+      "pattern": "Long haul",
+      "suppressed": false,
+      "events_per_1000km": 2.45,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.9446,
+       0.9333,
+       null,
+       null,
+       0.835,
+       0.7412,
+       0.8374,
+       0.9378,
+       0.9353,
+       null,
+       null,
+       0.9385,
+       0.9348,
+       null
+      ],
+      "capacity_ratio": 0.8906,
+      "losses": {
+       "absence": 0.0482,
+       "fatigue": 0.0477,
+       "heat": 0.0,
+       "presenteeism": 0.0135,
+       "disruption": 0.0
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Route group K",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 1.02,
+      "size": 7,
+      "unit": null,
+      "cells": [
+       0.9789,
+       0.9745,
+       null,
+       null,
+       0.7329,
+       0.8442,
+       0.9742,
+       0.9697,
+       0.9729,
+       null,
+       null,
+       0.8409,
+       0.9762,
+       null
+      ],
+      "capacity_ratio": 0.9142,
+      "losses": {
+       "absence": 0.0615,
+       "fatigue": 0.0104,
+       "heat": 0.0,
+       "presenteeism": 0.0138,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group L",
+      "pattern": "Long haul",
+      "suppressed": false,
+      "events_per_1000km": 2.43,
+      "size": 8,
+      "unit": null,
+      "cells": [
+       0.6852,
+       0.9345,
+       null,
+       null,
+       0.9325,
+       0.9393,
+       0.9359,
+       0.937,
+       0.9345,
+       null,
+       null,
+       0.7326,
+       0.7255,
+       null
+      ],
+      "capacity_ratio": 0.8583,
+      "losses": {
+       "absence": 0.0541,
+       "fatigue": 0.0473,
+       "heat": 0.0,
+       "presenteeism": 0.0134,
+       "disruption": 0.0269
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Route group M",
+      "pattern": "Long haul",
+      "suppressed": false,
+      "events_per_1000km": 2.31,
+      "size": 7,
+      "unit": null,
+      "cells": [
+       0.9465,
+       0.9295,
+       null,
+       null,
+       0.9378,
+       0.9429,
+       0.9375,
+       0.9392,
+       0.8127,
+       null,
+       null,
+       0.9373,
+       0.9356,
+       null
+      ],
+      "capacity_ratio": 0.9234,
+      "losses": {
+       "absence": 0.0157,
+       "fatigue": 0.0468,
+       "heat": 0.0,
+       "presenteeism": 0.014,
+       "disruption": 0.0
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Route group N",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 1.11,
+      "size": 7,
+      "unit": null,
+      "cells": [
+       0.8425,
+       0.8431,
+       null,
+       null,
+       0.8396,
+       0.8263,
+       0.8452,
+       0.9698,
+       0.9705,
+       null,
+       null,
+       0.9675,
+       0.9705,
+       null
+      ],
+      "capacity_ratio": 0.8955,
+      "losses": {
+       "absence": 0.0615,
+       "fatigue": 0.0139,
+       "heat": 0.0,
+       "presenteeism": 0.0138,
+       "disruption": 0.0153
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group P",
+      "pattern": "Long haul",
+      "suppressed": false,
+      "events_per_1000km": 2.39,
+      "size": 6,
+      "unit": null,
+      "cells": [
+       0.6661,
+       0.7877,
+       null,
+       null,
+       0.9396,
+       0.9325,
+       0.9334,
+       0.9385,
+       0.6767,
+       null,
+       null,
+       0.9354,
+       0.9396,
+       null
+      ],
+      "capacity_ratio": 0.8537,
+      "losses": {
+       "absence": 0.0885,
+       "fatigue": 0.0449,
+       "heat": 0.0,
+       "presenteeism": 0.0129,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Route group Q",
+      "pattern": "Night routes",
+      "suppressed": false,
+      "events_per_1000km": 1.66,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.9544,
+       0.769,
+       null,
+       null,
+       0.9494,
+       0.956,
+       0.9529,
+       0.9536,
+       0.9591,
+       null,
+       null,
+       0.954,
+       0.9493,
+       null
+      ],
+      "capacity_ratio": 0.9331,
+      "losses": {
+       "absence": 0.0,
+       "fatigue": 0.0327,
+       "heat": 0.0,
+       "presenteeism": 0.0144,
+       "disruption": 0.0198
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Route group R",
+      "pattern": "Long haul",
+      "suppressed": false,
+      "events_per_1000km": 2.26,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.8392,
+       0.8438,
+       null,
+       null,
+       0.9427,
+       0.942,
+       0.8374,
+       0.9375,
+       0.663,
+       null,
+       null,
+       0.8338,
+       0.5516,
+       null
+      ],
+      "capacity_ratio": 0.8182,
+      "losses": {
+       "absence": 0.0828,
+       "fatigue": 0.0427,
+       "heat": 0.0,
+       "presenteeism": 0.013,
+       "disruption": 0.0432
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Route group S",
+      "pattern": "Night routes",
+      "suppressed": false,
+      "events_per_1000km": 1.57,
+      "size": 5,
+      "unit": null,
+      "cells": [
+       0.9563,
+       0.7839,
+       null,
+       null,
+       0.9526,
+       0.7885,
+       0.9522,
+       0.7814,
+       0.9483,
+       null,
+       null,
+       0.6896,
+       0.9532,
+       null
+      ],
+      "capacity_ratio": 0.8647,
+      "losses": {
+       "absence": 0.0645,
+       "fatigue": 0.0284,
+       "heat": 0.0,
+       "presenteeism": 0.0135,
+       "disruption": 0.0289
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Route group T",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 1.09,
+      "size": 5,
+      "unit": null,
+      "cells": [
+       0.9703,
+       0.9813,
+       null,
+       null,
+       0.9736,
+       0.9761,
+       0.8448,
+       0.9644,
+       0.9694,
+       null,
+       null,
+       0.788,
+       0.9686,
+       null
+      ],
+      "capacity_ratio": 0.9357,
+      "losses": {
+       "absence": 0.022,
+       "fatigue": 0.0133,
+       "heat": 0.0,
+       "presenteeism": 0.0144,
+       "disruption": 0.0146
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     }
+    ]
+   },
+   {
+    "key": "dal",
+    "name": "Dallas \u00b7 regional",
+    "capacity_ratio": 0.91,
+    "crews": [
+     {
+      "name": "Route group A",
+      "pattern": "Long haul",
+      "suppressed": false,
+      "events_per_1000km": 2.03,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.8508,
+       0.9428,
+       null,
+       null,
+       0.8459,
+       0.9448,
+       0.947,
+       0.7513,
+       0.949,
+       null,
+       null,
+       0.9393,
+       0.9523,
+       0.9432
+      ],
+      "capacity_ratio": 0.9043,
+      "losses": {
+       "absence": 0.0435,
+       "fatigue": 0.04,
+       "heat": 0.0,
+       "presenteeism": 0.0122,
+       "disruption": 0.0
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Route group B",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 0.99,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.9772,
+       0.9778,
+       null,
+       null,
+       0.8829,
+       0.9752,
+       0.9819,
+       0.8753,
+       0.9724,
+       null,
+       null,
+       0.9724,
+       0.9746,
+       0.9777
+      ],
+      "capacity_ratio": 0.9559,
+      "losses": {
+       "absence": 0.022,
+       "fatigue": 0.0093,
+       "heat": 0.0,
+       "presenteeism": 0.0129,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group C",
+      "pattern": "Night routes",
+      "suppressed": false,
+      "events_per_1000km": 1.49,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.7664,
+       0.9633,
+       null,
+       null,
+       0.8597,
+       0.957,
+       0.954,
+       0.9579,
+       0.8639,
+       null,
+       null,
+       0.9538,
+       0.8614,
+       0.7254
+      ],
+      "capacity_ratio": 0.8846,
+      "losses": {
+       "absence": 0.0541,
+       "fatigue": 0.0266,
+       "heat": 0.0,
+       "presenteeism": 0.0122,
+       "disruption": 0.0226
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Route group D",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 0.97,
+      "size": 8,
+      "unit": null,
+      "cells": [
+       0.8645,
+       0.9782,
+       null,
+       null,
+       0.9836,
+       0.9774,
+       0.9777,
+       0.9858,
+       0.9777,
+       null,
+       null,
+       0.9803,
+       0.9718,
+       0.8559
+      ],
+      "capacity_ratio": 0.9541,
+      "losses": {
+       "absence": 0.0247,
+       "fatigue": 0.0084,
+       "heat": 0.0,
+       "presenteeism": 0.0128,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group E",
+      "pattern": "Long haul",
+      "suppressed": false,
+      "events_per_1000km": 2.12,
+      "size": 5,
+      "unit": null,
+      "cells": [
+       0.6342,
+       0.9412,
+       null,
+       null,
+       0.9479,
+       0.9387,
+       0.9373,
+       0.9437,
+       0.6327,
+       null,
+       null,
+       0.9398,
+       0.9428,
+       0.9474
+      ],
+      "capacity_ratio": 0.8758,
+      "losses": {
+       "absence": 0.0392,
+       "fatigue": 0.0422,
+       "heat": 0.0,
+       "presenteeism": 0.0122,
+       "disruption": 0.0306
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Route group F",
+      "pattern": "Night routes",
+      "suppressed": false,
+      "events_per_1000km": 1.48,
+      "size": 8,
+      "unit": null,
+      "cells": [
+       0.9588,
+       0.959,
+       null,
+       null,
+       0.9573,
+       0.9619,
+       0.9579,
+       0.9559,
+       0.9595,
+       null,
+       null,
+       0.8463,
+       0.9627,
+       0.9632
+      ],
+      "capacity_ratio": 0.9476,
+      "losses": {
+       "absence": 0.0124,
+       "fatigue": 0.0272,
+       "heat": 0.0,
+       "presenteeism": 0.0127,
+       "disruption": 0.0
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Route group G",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 0.96,
+      "size": 7,
+      "unit": null,
+      "cells": [
+       0.9867,
+       0.9741,
+       null,
+       null,
+       0.7328,
+       0.6605,
+       0.9782,
+       0.8436,
+       0.9743,
+       null,
+       null,
+       0.9783,
+       0.9793,
+       0.9721
+      ],
+      "capacity_ratio": 0.9021,
+      "losses": {
+       "absence": 0.0556,
+       "fatigue": 0.0077,
+       "heat": 0.0,
+       "presenteeism": 0.0124,
+       "disruption": 0.0222
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Route group H",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 0.95,
+      "size": 7,
+      "unit": null,
+      "cells": [
+       0.9861,
+       0.7334,
+       null,
+       null,
+       0.9777,
+       0.9816,
+       0.6281,
+       0.9856,
+       0.9775,
+       null,
+       null,
+       0.7486,
+       0.9754,
+       0.9778
+      ],
+      "capacity_ratio": 0.8939,
+      "losses": {
+       "absence": 0.042,
+       "fatigue": 0.0071,
+       "heat": 0.0,
+       "presenteeism": 0.0126,
+       "disruption": 0.0445
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Route group J",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 0.98,
+      "size": 5,
+      "unit": null,
+      "cells": [
+       0.9774,
+       0.9802,
+       null,
+       null,
+       0.7985,
+       0.9764,
+       0.7956,
+       0.9833,
+       0.9757,
+       null,
+       null,
+       0.9799,
+       0.9802,
+       0.9775
+      ],
+      "capacity_ratio": 0.9396,
+      "losses": {
+       "absence": 0.0392,
+       "fatigue": 0.0085,
+       "heat": 0.0,
+       "presenteeism": 0.0126,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group K",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 0.98,
+      "size": 8,
+      "unit": null,
+      "cells": [
+       0.7589,
+       0.8616,
+       null,
+       null,
+       0.9824,
+       0.9839,
+       0.862,
+       0.9744,
+       0.8664,
+       null,
+       null,
+       0.9719,
+       0.98,
+       0.7261
+      ],
+      "capacity_ratio": 0.8945,
+      "losses": {
+       "absence": 0.0606,
+       "fatigue": 0.0083,
+       "heat": 0.0,
+       "presenteeism": 0.0124,
+       "disruption": 0.0243
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Route group L",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 0.94,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.8734,
+       0.9855,
+       null,
+       null,
+       0.9749,
+       0.9724,
+       0.8739,
+       0.9785,
+       0.9811,
+       null,
+       null,
+       0.9835,
+       0.8812,
+       0.9819
+      ],
+      "capacity_ratio": 0.9474,
+      "losses": {
+       "absence": 0.0328,
+       "fatigue": 0.007,
+       "heat": 0.0,
+       "presenteeism": 0.0127,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group M",
+      "pattern": "Long haul",
+      "suppressed": false,
+      "events_per_1000km": 2.05,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.9451,
+       0.9479,
+       null,
+       null,
+       0.7518,
+       0.9471,
+       0.669,
+       0.603,
+       0.6948,
+       null,
+       null,
+       0.9495,
+       0.951,
+       0.9445
+      ],
+      "capacity_ratio": 0.8366,
+      "losses": {
+       "absence": 0.0541,
+       "fatigue": 0.0399,
+       "heat": 0.0,
+       "presenteeism": 0.012,
+       "disruption": 0.0574
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Route group N",
+      "pattern": "Night routes",
+      "suppressed": false,
+      "events_per_1000km": 1.52,
+      "size": 6,
+      "unit": null,
+      "cells": [
+       0.9554,
+       0.9615,
+       null,
+       null,
+       0.9557,
+       0.9549,
+       0.9624,
+       0.9554,
+       0.9657,
+       null,
+       null,
+       0.9607,
+       0.8103,
+       0.9526
+      ],
+      "capacity_ratio": 0.9424,
+      "losses": {
+       "absence": 0.0165,
+       "fatigue": 0.0284,
+       "heat": 0.0,
+       "presenteeism": 0.0127,
+       "disruption": 0.0
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Route group P",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 0.93,
+      "size": 6,
+      "unit": null,
+      "cells": [
+       0.9727,
+       0.8269,
+       null,
+       null,
+       0.9842,
+       0.9808,
+       0.8287,
+       0.9791,
+       0.8328,
+       null,
+       null,
+       0.9805,
+       0.8299,
+       0.9824
+      ],
+      "capacity_ratio": 0.9169,
+      "losses": {
+       "absence": 0.0645,
+       "fatigue": 0.0063,
+       "heat": 0.0,
+       "presenteeism": 0.0123,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     }
+    ]
+   },
+   {
+    "key": "atl",
+    "name": "Atlanta \u00b7 regional",
+    "capacity_ratio": 0.9052,
+    "crews": [
+     {
+      "name": "Route group A",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 0.94,
+      "size": 6,
+      "unit": null,
+      "cells": [
+       0.8273,
+       0.9824,
+       null,
+       null,
+       0.977,
+       0.8271,
+       0.9761,
+       0.9842,
+       0.7686,
+       null,
+       null,
+       0.9798,
+       0.887,
+       0.701
+      ],
+      "capacity_ratio": 0.8869,
+      "losses": {
+       "absence": 0.0645,
+       "fatigue": 0.0065,
+       "heat": 0.0,
+       "presenteeism": 0.0137,
+       "disruption": 0.0283
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Route group B",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 0.98,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.7013,
+       0.9719,
+       null,
+       null,
+       0.7411,
+       0.974,
+       0.981,
+       0.86,
+       0.9734,
+       null,
+       null,
+       0.9729,
+       0.87,
+       0.9803
+      ],
+      "capacity_ratio": 0.8983,
+      "losses": {
+       "absence": 0.0541,
+       "fatigue": 0.0086,
+       "heat": 0.0,
+       "presenteeism": 0.0138,
+       "disruption": 0.0253
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Route group C",
+      "pattern": "Night routes",
+      "suppressed": false,
+      "events_per_1000km": 1.54,
+      "size": 5,
+      "unit": null,
+      "cells": [
+       0.9522,
+       0.9582,
+       null,
+       null,
+       0.9493,
+       0.7769,
+       0.9588,
+       0.7869,
+       0.9585,
+       null,
+       null,
+       0.96,
+       0.9611,
+       0.9547
+      ],
+      "capacity_ratio": 0.9189,
+      "losses": {
+       "absence": 0.0392,
+       "fatigue": 0.0281,
+       "heat": 0.0,
+       "presenteeism": 0.0138,
+       "disruption": 0.0
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Route group D",
+      "pattern": "Night routes",
+      "suppressed": false,
+      "events_per_1000km": 1.5,
+      "size": 5,
+      "unit": null,
+      "cells": [
+       0.9635,
+       0.7843,
+       null,
+       null,
+       0.9661,
+       0.9599,
+       0.7823,
+       0.953,
+       0.6402,
+       null,
+       null,
+       0.6707,
+       0.946,
+       0.9524
+      ],
+      "capacity_ratio": 0.8561,
+      "losses": {
+       "absence": 0.0769,
+       "fatigue": 0.026,
+       "heat": 0.0,
+       "presenteeism": 0.0132,
+       "disruption": 0.0278
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Route group E",
+      "pattern": "Long haul",
+      "suppressed": false,
+      "events_per_1000km": 1.97,
+      "size": 7,
+      "unit": null,
+      "cells": [
+       0.9421,
+       0.9424,
+       null,
+       null,
+       0.9454,
+       0.713,
+       0.8177,
+       0.709,
+       0.5334,
+       null,
+       null,
+       0.8199,
+       0.8189,
+       0.8251
+      ],
+      "capacity_ratio": 0.8027,
+      "losses": {
+       "absence": 0.1208,
+       "fatigue": 0.0358,
+       "heat": 0.0,
+       "presenteeism": 0.0124,
+       "disruption": 0.0283
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Route group F",
+      "pattern": "Night routes",
+      "suppressed": false,
+      "events_per_1000km": 1.51,
+      "size": 7,
+      "unit": null,
+      "cells": [
+       0.9504,
+       0.8246,
+       null,
+       null,
+       0.9563,
+       0.8361,
+       0.9611,
+       0.9574,
+       0.9555,
+       null,
+       null,
+       0.8684,
+       0.9499,
+       0.9658
+      ],
+      "capacity_ratio": 0.9212,
+      "losses": {
+       "absence": 0.0282,
+       "fatigue": 0.0275,
+       "heat": 0.0,
+       "presenteeism": 0.0139,
+       "disruption": 0.0091
+      },
+      "why": "Fatigue above the site average for its roster.",
+      "action": "Review rest between shifts"
+     },
+     {
+      "name": "Route group G",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 0.99,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.8815,
+       0.9764,
+       null,
+       null,
+       0.972,
+       0.977,
+       0.8714,
+       0.9745,
+       0.9768,
+       null,
+       null,
+       0.8705,
+       0.9814,
+       0.9694
+      ],
+      "capacity_ratio": 0.9439,
+      "losses": {
+       "absence": 0.0328,
+       "fatigue": 0.0091,
+       "heat": 0.0,
+       "presenteeism": 0.0141,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group H",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 0.98,
+      "size": 7,
+      "unit": null,
+      "cells": [
+       0.9689,
+       0.8482,
+       null,
+       null,
+       0.9772,
+       0.9845,
+       0.9823,
+       0.8388,
+       0.8413,
+       null,
+       null,
+       0.9835,
+       0.9695,
+       0.9837
+      ],
+      "capacity_ratio": 0.9358,
+      "losses": {
+       "absence": 0.042,
+       "fatigue": 0.0082,
+       "heat": 0.0,
+       "presenteeism": 0.014,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group J",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 0.97,
+      "size": 8,
+      "unit": null,
+      "cells": [
+       0.9764,
+       0.8669,
+       null,
+       null,
+       0.9806,
+       0.9761,
+       0.9793,
+       0.8594,
+       0.8586,
+       null,
+       null,
+       0.9748,
+       0.9756,
+       0.9762
+      ],
+      "capacity_ratio": 0.9409,
+      "losses": {
+       "absence": 0.0368,
+       "fatigue": 0.0082,
+       "heat": 0.0,
+       "presenteeism": 0.0141,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group K",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 0.89,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.6907,
+       0.9823,
+       null,
+       null,
+       0.9845,
+       0.9745,
+       0.9817,
+       0.9779,
+       0.9852,
+       null,
+       null,
+       0.9793,
+       0.9824,
+       0.9761
+      ],
+      "capacity_ratio": 0.95,
+      "losses": {
+       "absence": 0.011,
+       "fatigue": 0.0049,
+       "heat": 0.0,
+       "presenteeism": 0.0145,
+       "disruption": 0.0195
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group L",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 0.87,
+      "size": 7,
+      "unit": null,
+      "cells": [
+       0.9852,
+       0.8481,
+       null,
+       null,
+       0.9803,
+       0.9795,
+       0.9768,
+       0.8516,
+       0.9789,
+       null,
+       null,
+       0.9852,
+       0.9789,
+       0.98
+      ],
+      "capacity_ratio": 0.953,
+      "losses": {
+       "absence": 0.0282,
+       "fatigue": 0.0046,
+       "heat": 0.0,
+       "presenteeism": 0.0143,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group M",
+      "pattern": "Day routes",
+      "suppressed": false,
+      "events_per_1000km": 0.96,
+      "size": 9,
+      "unit": null,
+      "cells": [
+       0.5247,
+       0.881,
+       null,
+       null,
+       0.7822,
+       0.9795,
+       0.8723,
+       0.9722,
+       0.9711,
+       null,
+       null,
+       0.9754,
+       0.8714,
+       0.9809
+      ],
+      "capacity_ratio": 0.8761,
+      "losses": {
+       "absence": 0.0749,
+       "fatigue": 0.0074,
+       "heat": 0.0,
+       "presenteeism": 0.0135,
+       "disruption": 0.0281
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     }
+    ]
+   },
+   {
+    "key": "cpt",
+    "name": "Cape Town \u00b7 city",
+    "capacity_ratio": 0.9221,
+    "crews": [
+     {
+      "name": "Route group A",
+      "pattern": "City routes",
+      "suppressed": false,
+      "events_per_1000km": 0.91,
+      "size": 5,
+      "unit": null,
+      "cells": [
+       0.9761,
+       0.982,
+       0.9797,
+       null,
+       0.9809,
+       0.9829,
+       0.9833,
+       0.9834,
+       0.9847,
+       0.8064,
+       null,
+       0.7971,
+       0.9789,
+       null
+      ],
+      "capacity_ratio": 0.946,
+      "losses": {
+       "absence": 0.0357,
+       "fatigue": 0.0056,
+       "heat": 0.0,
+       "presenteeism": 0.0126,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group B",
+      "pattern": "City routes",
+      "suppressed": false,
+      "events_per_1000km": 0.98,
+      "size": 6,
+      "unit": null,
+      "cells": [
+       0.9815,
+       0.829,
+       0.9719,
+       null,
+       0.8325,
+       0.977,
+       0.979,
+       0.9766,
+       0.9786,
+       0.9776,
+       null,
+       0.9759,
+       0.9758,
+       null
+      ],
+      "capacity_ratio": 0.9487,
+      "losses": {
+       "absence": 0.0299,
+       "fatigue": 0.0088,
+       "heat": 0.0,
+       "presenteeism": 0.0126,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group C",
+      "pattern": "City routes",
+      "suppressed": false,
+      "events_per_1000km": 0.93,
+      "size": 6,
+      "unit": null,
+      "cells": [
+       0.9829,
+       0.9836,
+       0.9822,
+       null,
+       0.9854,
+       0.9805,
+       0.9747,
+       0.9811,
+       0.8288,
+       0.9747,
+       null,
+       0.9781,
+       0.9823,
+       null
+      ],
+      "capacity_ratio": 0.9657,
+      "losses": {
+       "absence": 0.015,
+       "fatigue": 0.0064,
+       "heat": 0.0,
+       "presenteeism": 0.0129,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group D",
+      "pattern": "City routes",
+      "suppressed": false,
+      "events_per_1000km": 0.95,
+      "size": 7,
+      "unit": null,
+      "cells": [
+       0.9803,
+       0.8504,
+       0.977,
+       null,
+       0.9759,
+       0.9795,
+       0.8426,
+       0.9815,
+       0.9868,
+       0.9812,
+       null,
+       0.8512,
+       0.9761,
+       null
+      ],
+      "capacity_ratio": 0.942,
+      "losses": {
+       "absence": 0.0382,
+       "fatigue": 0.0072,
+       "heat": 0.0,
+       "presenteeism": 0.0126,
+       "disruption": 0.0
+      },
+      "why": "Steady roster with normal rest between shifts.",
+      "action": "No action needed"
+     },
+     {
+      "name": "Route group E",
+      "pattern": "City routes",
+      "suppressed": false,
+      "events_per_1000km": 0.94,
+      "size": 5,
+      "unit": null,
+      "cells": [
+       0.6818,
+       0.9803,
+       0.9776,
+       null,
+       0.9798,
+       0.9756,
+       0.9842,
+       0.8044,
+       0.9809,
+       0.6517,
+       null,
+       0.9764,
+       0.9795,
+       null
+      ],
+      "capacity_ratio": 0.9011,
+      "losses": {
+       "absence": 0.0531,
+       "fatigue": 0.0066,
+       "heat": 0.0,
+       "presenteeism": 0.0124,
+       "disruption": 0.0268
+      },
+      "why": "More stoppages than the site average. Not a health loss.",
+      "action": "Check planned maintenance"
+     },
+     {
+      "name": "Route group F",
+      "pattern": "City routes",
+      "suppressed": false,
+      "events_per_1000km": 0.94,
+      "size": 6,
+      "unit": null,
+      "cells": [
+       0.9808,
+       0.9789,
+       0.9868,
+       null,
+       0.9792,
+       0.9786,
+       0.8267,
+       0.835,
+       0.8214,
+       0.9805,
+       null,
+       0.8308,
+       0.9756,
+       null
+      ],
+      "capacity_ratio": 0.9221,
+      "losses": {
+       "absence": 0.0588,
+       "fatigue": 0.0068,
+       "heat": 0.0,
+       "presenteeism": 0.0123,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Route group G",
+      "pattern": "City routes",
+      "suppressed": false,
+      "events_per_1000km": 0.95,
+      "size": 5,
+      "unit": null,
+      "cells": [
+       0.9831,
+       0.9822,
+       0.7979,
+       null,
+       0.6521,
+       0.9795,
+       0.9783,
+       0.9868,
+       0.8032,
+       0.9711,
+       null,
+       0.9723,
+       0.6563,
+       null
+      ],
+      "capacity_ratio": 0.878,
+      "losses": {
+       "absence": 0.1034,
+       "fatigue": 0.0069,
+       "heat": 0.0,
+       "presenteeism": 0.0117,
+       "disruption": 0.0
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     },
+     {
+      "name": "Route group H",
+      "pattern": "City routes",
+      "suppressed": false,
+      "events_per_1000km": 0.97,
+      "size": 7,
+      "unit": null,
+      "cells": [
+       0.8454,
+       0.9739,
+       0.8523,
+       null,
+       0.7613,
+       0.7369,
+       0.8499,
+       0.8466,
+       0.9766,
+       0.9786,
+       null,
+       0.8453,
+       0.9781,
+       null
+      ],
+      "capacity_ratio": 0.8742,
+      "losses": {
+       "absence": 0.087,
+       "fatigue": 0.0077,
+       "heat": 0.0,
+       "presenteeism": 0.0119,
+       "disruption": 0.0193
+      },
+      "why": "Absence above the site average, highest on Mondays.",
+      "action": "Watch Monday absence"
+     }
+    ]
+   }
+  ]
+ },
+ "opportunities": [
+  {
+   "key": "open-fatigue-pairings",
+   "driver": "fatigue",
+   "site": "dbn",
+   "title": "Durban runs 4 route groups on back-to-back nights, with rests under 10 hours between duties",
+   "action": "Rebalance night pairings across the depot's 72 drivers",
+   "crews": 4,
+   "owner": "Depot manager",
+   "recoverable_hours_month": 160,
+   "recoverable_range": [
+    50,
+    290
+   ],
+   "start": "2026-12-21",
+   "site_name": "Durban \u00b7 port runs"
+  },
+  {
+   "key": "open-fatigue-screening",
+   "driver": "fatigue",
+   "site": "jhb",
+   "title": "Sleep apnoea screening covers 61% of Johannesburg drivers",
+   "action": "Run a screening drive at the depot; results stay with the clinic",
+   "crews": 18,
+   "owner": "Occupational health",
+   "recoverable_hours_month": 250,
+   "recoverable_range": [
+    210,
+    280
+   ],
+   "start": "2026-12-21",
+   "site_name": "Johannesburg \u00b7 long haul"
+  },
+  {
+   "key": "open-absence-monday",
+   "driver": "absence",
+   "site": "jhb",
+   "title": "Monday absence in Johannesburg peaks after weekend long-haul returns",
+   "action": "Move returning drivers' first shift to Tuesday",
+   "crews": 12,
+   "owner": "Depot manager",
+   "recoverable_hours_month": 130,
+   "recoverable_range": [
+    80,
+    180
+   ],
+   "start": "2026-12-21",
+   "site_name": "Johannesburg \u00b7 long haul"
+  }
+ ],
+ "recoverable_hours_month": 540,
+ "action_horizon": "a month",
+ "forecast": {
+  "start": "2026-12-17",
+  "end": "2026-12-30",
+  "target": 0.88,
+  "days": [
+   {
+    "date": "2026-12-17",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-18",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-19",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-20",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-21",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-22",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-23",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-24",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-25",
+    "holiday": true
+   },
+   {
+    "date": "2026-12-26",
+    "holiday": true
+   },
+   {
+    "date": "2026-12-27",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-28",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-29",
+    "holiday": false
+   },
+   {
+    "date": "2026-12-30",
+    "holiday": false
+   }
+  ],
+  "sites": {
+   "all": {
+    "name": "All sites",
+    "planned": [
+     {
+      "ratio": 0.8937,
+      "low": 0.8787,
+      "high": 0.9089,
+      "planned_hours": 4867
+     },
+     {
+      "ratio": 0.8965,
+      "low": 0.8811,
+      "high": 0.9115,
+      "planned_hours": 4833
+     },
+     {
+      "ratio": 0.905,
+      "low": 0.8681,
+      "high": 0.9367,
+      "planned_hours": 712
+     },
+     {
+      "ratio": 0.8793,
+      "low": 0.8074,
+      "high": 0.936,
+      "planned_hours": 214
+     },
+     {
+      "ratio": 0.8796,
+      "low": 0.8631,
+      "high": 0.8965,
+      "planned_hours": 4844
+     },
+     {
+      "ratio": 0.9002,
+      "low": 0.8857,
+      "high": 0.9154,
+      "planned_hours": 4715
+     },
+     {
+      "ratio": 0.9007,
+      "low": 0.8854,
+      "high": 0.9142,
+      "planned_hours": 4845
+     },
+     {
+      "ratio": 0.9004,
+      "low": 0.8852,
+      "high": 0.916,
+      "planned_hours": 4845
+     },
+     {
+      "ratio": 0.8772,
+      "low": 0.8132,
+      "high": 0.9351,
+      "planned_hours": 281
+     },
+     {
+      "ratio": 0.8791,
+      "low": 0.8148,
+      "high": 0.937,
+      "planned_hours": 304
+     },
+     {
+      "ratio": 0.8714,
+      "low": 0.7941,
+      "high": 0.936,
+      "planned_hours": 214
+     },
+     {
+      "ratio": 0.8589,
+      "low": 0.8426,
+      "high": 0.8761,
+      "planned_hours": 4902
+     },
+     {
+      "ratio": 0.9007,
+      "low": 0.8852,
+      "high": 0.9157,
+      "planned_hours": 4714
+     },
+     {
+      "ratio": 0.9011,
+      "low": 0.8869,
+      "high": 0.9149,
+      "planned_hours": 4843
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.8937,
+      "low": 0.8787,
+      "high": 0.9089,
+      "planned_hours": 4867
+     },
+     {
+      "ratio": 0.8965,
+      "low": 0.8811,
+      "high": 0.9115,
+      "planned_hours": 4833
+     },
+     {
+      "ratio": 0.905,
+      "low": 0.8681,
+      "high": 0.9367,
+      "planned_hours": 712
+     },
+     {
+      "ratio": 0.8793,
+      "low": 0.8074,
+      "high": 0.936,
+      "planned_hours": 214
+     },
+     {
+      "ratio": 0.881,
+      "low": 0.8666,
+      "high": 0.897,
+      "planned_hours": 4872
+     },
+     {
+      "ratio": 0.9019,
+      "low": 0.8864,
+      "high": 0.9171,
+      "planned_hours": 4822
+     },
+     {
+      "ratio": 0.9023,
+      "low": 0.8861,
+      "high": 0.9168,
+      "planned_hours": 4818
+     },
+     {
+      "ratio": 0.9018,
+      "low": 0.8855,
+      "high": 0.9167,
+      "planned_hours": 4818
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8785,
+      "low": 0.6695,
+      "high": 0.9336,
+      "planned_hours": 22
+     },
+     {
+      "ratio": 0.871,
+      "low": 0.6233,
+      "high": 0.926,
+      "planned_hours": 22
+     },
+     {
+      "ratio": 0.8608,
+      "low": 0.8436,
+      "high": 0.8783,
+      "planned_hours": 4928
+     },
+     {
+      "ratio": 0.9029,
+      "low": 0.8885,
+      "high": 0.9165,
+      "planned_hours": 4821
+     },
+     {
+      "ratio": 0.9012,
+      "low": 0.8862,
+      "high": 0.9154,
+      "planned_hours": 4821
+     }
+    ]
+   },
+   "dbn": {
+    "name": "Durban \u00b7 port runs",
+    "planned": [
+     {
+      "ratio": 0.8882,
+      "low": 0.8471,
+      "high": 0.9286,
+      "planned_hours": 754
+     },
+     {
+      "ratio": 0.899,
+      "low": 0.8642,
+      "high": 0.9296,
+      "planned_hours": 728
+     },
+     {
+      "ratio": 0.8798,
+      "low": 0.8158,
+      "high": 0.9377,
+      "planned_hours": 304
+     },
+     {
+      "ratio": 0.8793,
+      "low": 0.8074,
+      "high": 0.936,
+      "planned_hours": 214
+     },
+     {
+      "ratio": 0.8921,
+      "low": 0.8502,
+      "high": 0.9301,
+      "planned_hours": 697
+     },
+     {
+      "ratio": 0.9043,
+      "low": 0.8645,
+      "high": 0.9439,
+      "planned_hours": 615
+     },
+     {
+      "ratio": 0.9005,
+      "low": 0.8718,
+      "high": 0.9293,
+      "planned_hours": 749
+     },
+     {
+      "ratio": 0.896,
+      "low": 0.8605,
+      "high": 0.9312,
+      "planned_hours": 750
+     },
+     {
+      "ratio": 0.8772,
+      "low": 0.8132,
+      "high": 0.9351,
+      "planned_hours": 281
+     },
+     {
+      "ratio": 0.8791,
+      "low": 0.8148,
+      "high": 0.937,
+      "planned_hours": 304
+     },
+     {
+      "ratio": 0.8714,
+      "low": 0.7941,
+      "high": 0.936,
+      "planned_hours": 214
+     },
+     {
+      "ratio": 0.8714,
+      "low": 0.8277,
+      "high": 0.9127,
+      "planned_hours": 703
+     },
+     {
+      "ratio": 0.905,
+      "low": 0.8628,
+      "high": 0.9452,
+      "planned_hours": 614
+     },
+     {
+      "ratio": 0.8985,
+      "low": 0.859,
+      "high": 0.9322,
+      "planned_hours": 749
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.8882,
+      "low": 0.8471,
+      "high": 0.9286,
+      "planned_hours": 754
+     },
+     {
+      "ratio": 0.899,
+      "low": 0.8642,
+      "high": 0.9296,
+      "planned_hours": 728
+     },
+     {
+      "ratio": 0.8798,
+      "low": 0.8158,
+      "high": 0.9377,
+      "planned_hours": 304
+     },
+     {
+      "ratio": 0.8793,
+      "low": 0.8074,
+      "high": 0.936,
+      "planned_hours": 214
+     },
+     {
+      "ratio": 0.9003,
+      "low": 0.8581,
+      "high": 0.9368,
+      "planned_hours": 727
+     },
+     {
+      "ratio": 0.9082,
+      "low": 0.8713,
+      "high": 0.9411,
+      "planned_hours": 723
+     },
+     {
+      "ratio": 0.9112,
+      "low": 0.8731,
+      "high": 0.9431,
+      "planned_hours": 722
+     },
+     {
+      "ratio": 0.9054,
+      "low": 0.8654,
+      "high": 0.9394,
+      "planned_hours": 723
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8785,
+      "low": 0.6695,
+      "high": 0.9336,
+      "planned_hours": 22
+     },
+     {
+      "ratio": 0.871,
+      "low": 0.6233,
+      "high": 0.926,
+      "planned_hours": 22
+     },
+     {
+      "ratio": 0.8802,
+      "low": 0.8383,
+      "high": 0.9214,
+      "planned_hours": 733
+     },
+     {
+      "ratio": 0.9113,
+      "low": 0.8767,
+      "high": 0.9455,
+      "planned_hours": 723
+     },
+     {
+      "ratio": 0.907,
+      "low": 0.8716,
+      "high": 0.9427,
+      "planned_hours": 723
+     }
+    ]
+   },
+   "jhb": {
+    "name": "Johannesburg \u00b7 long haul",
+    "planned": [
+     {
+      "ratio": 0.8655,
+      "low": 0.8359,
+      "high": 0.8965,
+      "planned_hours": 1685
+     },
+     {
+      "ratio": 0.8785,
+      "low": 0.8497,
+      "high": 0.9057,
+      "planned_hours": 1672
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8482,
+      "low": 0.8116,
+      "high": 0.8799,
+      "planned_hours": 1699
+     },
+     {
+      "ratio": 0.8801,
+      "low": 0.8512,
+      "high": 0.9096,
+      "planned_hours": 1671
+     },
+     {
+      "ratio": 0.8813,
+      "low": 0.8533,
+      "high": 0.9097,
+      "planned_hours": 1670
+     },
+     {
+      "ratio": 0.881,
+      "low": 0.8523,
+      "high": 0.9089,
+      "planned_hours": 1669
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8221,
+      "low": 0.7892,
+      "high": 0.8544,
+      "planned_hours": 1725
+     },
+     {
+      "ratio": 0.8801,
+      "low": 0.8523,
+      "high": 0.9059,
+      "planned_hours": 1672
+     },
+     {
+      "ratio": 0.8829,
+      "low": 0.8548,
+      "high": 0.9078,
+      "planned_hours": 1668
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.8655,
+      "low": 0.8359,
+      "high": 0.8965,
+      "planned_hours": 1685
+     },
+     {
+      "ratio": 0.8785,
+      "low": 0.8497,
+      "high": 0.9057,
+      "planned_hours": 1672
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8498,
+      "low": 0.8181,
+      "high": 0.8794,
+      "planned_hours": 1697
+     },
+     {
+      "ratio": 0.8826,
+      "low": 0.8553,
+      "high": 0.9096,
+      "planned_hours": 1670
+     },
+     {
+      "ratio": 0.8811,
+      "low": 0.849,
+      "high": 0.9097,
+      "planned_hours": 1669
+     },
+     {
+      "ratio": 0.8801,
+      "low": 0.8489,
+      "high": 0.9069,
+      "planned_hours": 1669
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8253,
+      "low": 0.7908,
+      "high": 0.8604,
+      "planned_hours": 1720
+     },
+     {
+      "ratio": 0.8812,
+      "low": 0.8534,
+      "high": 0.9087,
+      "planned_hours": 1670
+     },
+     {
+      "ratio": 0.8805,
+      "low": 0.8481,
+      "high": 0.9092,
+      "planned_hours": 1670
+     }
+    ]
+   },
+   "dal": {
+    "name": "Dallas \u00b7 regional",
+    "planned": [
+     {
+      "ratio": 0.9112,
+      "low": 0.8808,
+      "high": 0.9417,
+      "planned_hours": 1126
+     },
+     {
+      "ratio": 0.9005,
+      "low": 0.8694,
+      "high": 0.9352,
+      "planned_hours": 1130
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8875,
+      "low": 0.8548,
+      "high": 0.9219,
+      "planned_hours": 1139
+     },
+     {
+      "ratio": 0.9064,
+      "low": 0.8771,
+      "high": 0.9359,
+      "planned_hours": 1127
+     },
+     {
+      "ratio": 0.9077,
+      "low": 0.8749,
+      "high": 0.9349,
+      "planned_hours": 1126
+     },
+     {
+      "ratio": 0.9106,
+      "low": 0.8784,
+      "high": 0.9405,
+      "planned_hours": 1127
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8726,
+      "low": 0.8351,
+      "high": 0.9088,
+      "planned_hours": 1150
+     },
+     {
+      "ratio": 0.9073,
+      "low": 0.8793,
+      "high": 0.9335,
+      "planned_hours": 1127
+     },
+     {
+      "ratio": 0.9092,
+      "low": 0.8797,
+      "high": 0.9389,
+      "planned_hours": 1127
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.9112,
+      "low": 0.8808,
+      "high": 0.9417,
+      "planned_hours": 1126
+     },
+     {
+      "ratio": 0.9005,
+      "low": 0.8694,
+      "high": 0.9352,
+      "planned_hours": 1130
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8871,
+      "low": 0.8526,
+      "high": 0.9212,
+      "planned_hours": 1139
+     },
+     {
+      "ratio": 0.9059,
+      "low": 0.8742,
+      "high": 0.9387,
+      "planned_hours": 1128
+     },
+     {
+      "ratio": 0.907,
+      "low": 0.8777,
+      "high": 0.9348,
+      "planned_hours": 1127
+     },
+     {
+      "ratio": 0.9113,
+      "low": 0.8794,
+      "high": 0.9413,
+      "planned_hours": 1126
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8707,
+      "low": 0.8342,
+      "high": 0.9084,
+      "planned_hours": 1152
+     },
+     {
+      "ratio": 0.9101,
+      "low": 0.8786,
+      "high": 0.94,
+      "planned_hours": 1127
+     },
+     {
+      "ratio": 0.9087,
+      "low": 0.876,
+      "high": 0.9393,
+      "planned_hours": 1127
+     }
+    ]
+   },
+   "atl": {
+    "name": "Atlanta \u00b7 regional",
+    "planned": [
+     {
+      "ratio": 0.9178,
+      "low": 0.8847,
+      "high": 0.9481,
+      "planned_hours": 891
+     },
+     {
+      "ratio": 0.9101,
+      "low": 0.8784,
+      "high": 0.9391,
+      "planned_hours": 894
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.9015,
+      "low": 0.8666,
+      "high": 0.9379,
+      "planned_hours": 899
+     },
+     {
+      "ratio": 0.9134,
+      "low": 0.8804,
+      "high": 0.9484,
+      "planned_hours": 893
+     },
+     {
+      "ratio": 0.913,
+      "low": 0.8811,
+      "high": 0.9475,
+      "planned_hours": 893
+     },
+     {
+      "ratio": 0.9135,
+      "low": 0.8812,
+      "high": 0.9467,
+      "planned_hours": 892
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8805,
+      "low": 0.8408,
+      "high": 0.9183,
+      "planned_hours": 909
+     },
+     {
+      "ratio": 0.9161,
+      "low": 0.8825,
+      "high": 0.9491,
+      "planned_hours": 892
+     },
+     {
+      "ratio": 0.9161,
+      "low": 0.8814,
+      "high": 0.9479,
+      "planned_hours": 891
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.9178,
+      "low": 0.8847,
+      "high": 0.9481,
+      "planned_hours": 891
+     },
+     {
+      "ratio": 0.9101,
+      "low": 0.8784,
+      "high": 0.9391,
+      "planned_hours": 894
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8999,
+      "low": 0.8629,
+      "high": 0.9354,
+      "planned_hours": 899
+     },
+     {
+      "ratio": 0.914,
+      "low": 0.8836,
+      "high": 0.9484,
+      "planned_hours": 893
+     },
+     {
+      "ratio": 0.9144,
+      "low": 0.8778,
+      "high": 0.9475,
+      "planned_hours": 892
+     },
+     {
+      "ratio": 0.9145,
+      "low": 0.8849,
+      "high": 0.9368,
+      "planned_hours": 891
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8821,
+      "low": 0.8443,
+      "high": 0.9177,
+      "planned_hours": 908
+     },
+     {
+      "ratio": 0.9172,
+      "low": 0.8857,
+      "high": 0.9492,
+      "planned_hours": 892
+     },
+     {
+      "ratio": 0.9125,
+      "low": 0.8767,
+      "high": 0.9474,
+      "planned_hours": 893
+     }
+    ]
+   },
+   "cpt": {
+    "name": "Cape Town \u00b7 city",
+    "planned": [
+     {
+      "ratio": 0.9191,
+      "low": 0.8734,
+      "high": 0.9609,
+      "planned_hours": 410
+     },
+     {
+      "ratio": 0.9245,
+      "low": 0.8816,
+      "high": 0.9604,
+      "planned_hours": 409
+     },
+     {
+      "ratio": 0.9237,
+      "low": 0.8826,
+      "high": 0.956,
+      "planned_hours": 408
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.9182,
+      "low": 0.8698,
+      "high": 0.9589,
+      "planned_hours": 410
+     },
+     {
+      "ratio": 0.93,
+      "low": 0.8827,
+      "high": 0.9612,
+      "planned_hours": 408
+     },
+     {
+      "ratio": 0.9344,
+      "low": 0.8893,
+      "high": 0.9634,
+      "planned_hours": 407
+     },
+     {
+      "ratio": 0.9313,
+      "low": 0.8926,
+      "high": 0.9805,
+      "planned_hours": 407
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.9051,
+      "low": 0.8547,
+      "high": 0.962,
+      "planned_hours": 414
+     },
+     {
+      "ratio": 0.9274,
+      "low": 0.8798,
+      "high": 0.958,
+      "planned_hours": 408
+     },
+     {
+      "ratio": 0.9254,
+      "low": 0.8852,
+      "high": 0.9588,
+      "planned_hours": 408
+     }
+    ],
+    "with_actions": [
+     {
+      "ratio": 0.9191,
+      "low": 0.8734,
+      "high": 0.9609,
+      "planned_hours": 410
+     },
+     {
+      "ratio": 0.9245,
+      "low": 0.8816,
+      "high": 0.9604,
+      "planned_hours": 409
+     },
+     {
+      "ratio": 0.9237,
+      "low": 0.8826,
+      "high": 0.956,
+      "planned_hours": 408
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.9181,
+      "low": 0.8695,
+      "high": 0.9588,
+      "planned_hours": 410
+     },
+     {
+      "ratio": 0.9323,
+      "low": 0.8894,
+      "high": 0.9613,
+      "planned_hours": 408
+     },
+     {
+      "ratio": 0.9335,
+      "low": 0.8933,
+      "high": 0.968,
+      "planned_hours": 408
+     },
+     {
+      "ratio": 0.9297,
+      "low": 0.8889,
+      "high": 0.9599,
+      "planned_hours": 408
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": null,
+      "low": null,
+      "high": null,
+      "planned_hours": 0
+     },
+     {
+      "ratio": 0.8998,
+      "low": 0.8466,
+      "high": 0.9418,
+      "planned_hours": 414
+     },
+     {
+      "ratio": 0.9254,
+      "low": 0.8767,
+      "high": 0.9786,
+      "planned_hours": 408
+     },
+     {
+      "ratio": 0.9297,
+      "low": 0.8806,
+      "high": 0.9669,
+      "planned_hours": 408
+     }
+    ]
+   }
+  },
+  "pressure_points": [
+   {
+    "date": "2026-12-28",
+    "site": "Johannesburg \u00b7 long haul",
+    "ratio": 0.8221,
+    "short_hours": 100,
+    "driver": "Post-festive return",
+    "response": "Pre-book a relief crew"
+   },
+   {
+    "date": "2026-12-21",
+    "site": "Johannesburg \u00b7 long haul",
+    "ratio": 0.8482,
+    "short_hours": 54,
+    "driver": "Monday absence peak",
+    "response": "Pre-book a relief crew"
+   },
+   {
+    "date": "2026-12-17",
+    "site": "Johannesburg \u00b7 long haul",
+    "ratio": 0.8655,
+    "short_hours": 24,
+    "driver": "Return after the public holiday",
+    "response": "Pre-book a relief crew"
+   },
+   {
+    "date": "2026-12-28",
+    "site": "Dallas \u00b7 regional",
+    "ratio": 0.8726,
+    "short_hours": 9,
+    "driver": "Post-festive return",
+    "response": "Pre-book a relief crew"
+   },
+   {
+    "date": "2026-12-28",
+    "site": "Durban \u00b7 port runs",
+    "ratio": 0.8714,
+    "short_hours": 6,
+    "driver": "Post-festive return",
+    "response": "Pre-book a relief crew"
+   },
+   {
+    "date": "2026-12-18",
+    "site": "Johannesburg \u00b7 long haul",
+    "ratio": 0.8785,
+    "short_hours": 3,
+    "driver": "Fatigue above the site's usual level",
+    "response": "Review the roster"
+   }
+  ],
+  "actions_from": "2026-12-21",
+  "draws": 300,
+  "range_percentiles": [
+   10,
+   90
+  ]
+ },
+ "drivers": {
+  "absence": {
+   "hours": 5242,
+   "share": 0.0548,
+   "sick_share": 0.6851,
+   "monday_uplift": 0.446,
+   "return_uplift": 0.249,
+   "weeks": [
+    "2026-09-23",
+    "2026-09-30",
+    "2026-10-07",
+    "2026-10-14",
+    "2026-10-21",
+    "2026-10-28",
+    "2026-11-04",
+    "2026-11-11",
+    "2026-11-18",
+    "2026-11-25",
+    "2026-12-02",
+    "2026-12-09",
+    "2026-12-16"
+   ],
+   "by_site": [
+    {
+     "site": "Durban \u00b7 port runs",
+     "values": [
+      0.0326,
+      0.0459,
+      0.0301,
+      0.0366,
+      0.0434,
+      0.0412,
+      0.0383,
+      0.044,
+      0.0481,
+      0.0272,
+      0.0481,
+      0.0262,
+      0.0419
+     ]
+    },
+    {
+     "site": "Johannesburg \u00b7 long haul",
+     "values": [
+      0.0654,
+      0.0525,
+      0.051,
+      0.0623,
+      0.068,
+      0.0652,
+      0.0569,
+      0.0543,
+      0.0591,
+      0.0885,
+      0.0728,
+      0.063,
+      0.0646
+     ]
+    },
+    {
+     "site": "Dallas \u00b7 regional",
+     "values": [
+      0.0573,
+      0.0448,
+      0.0537,
+      0.0581,
+      0.07,
+      0.0671,
+      0.0496,
+      0.059,
+      0.0572,
+      0.0598,
+      0.0447,
+      0.0569,
+      0.024
+     ]
+    },
+    {
+     "site": "Atlanta \u00b7 regional",
+     "values": [
+      0.0481,
+      0.0493,
+      0.0602,
+      0.0551,
+      0.0431,
+      0.0642,
+      0.0383,
+      0.063,
+      0.0605,
+      0.0405,
+      0.0662,
+      0.0582,
+      0.0461
+     ]
+    },
+    {
+     "site": "Cape Town \u00b7 city",
+     "values": [
+      0.0552,
+      0.0376,
+      0.0348,
+      0.0383,
+      0.0585,
+      0.0348,
+      0.0451,
+      0.0619,
+      0.0314,
+      0.0585,
+      0.0348,
+      0.0451,
+      0.0619
+     ]
+    }
+   ],
+   "weekday": [
+    0.0719,
+    0.0492,
+    0.0486,
+    0.0482,
+    0.0529,
+    0.042,
+    0.0358
+   ],
+   "rising": [
+    {
+     "group": "Atlanta \u00b7 regional \u00b7 long haul, over 13 h duty",
+     "crews": 1,
+     "now": 0.1063,
+     "before": 0.0488,
+     "rise_points": 5.7
+    },
+    {
+     "group": "Durban \u00b7 port runs \u00b7 back-to-back nights, under 10 h rest",
+     "crews": 4,
+     "now": 0.0562,
+     "before": 0.0408,
+     "rise_points": 1.5
+    },
+    {
+     "group": "Johannesburg \u00b7 long haul \u00b7 long haul, over 13 h duty",
+     "crews": 12,
+     "now": 0.0747,
+     "before": 0.0643,
+     "rise_points": 1.0
+    },
+    {
+     "group": "Johannesburg \u00b7 long haul \u00b7 day routes, under 10 h duty",
+     "crews": 3,
+     "now": 0.0513,
+     "before": 0.045,
+     "rise_points": 0.6
+    },
+    {
+     "group": "Cape Town \u00b7 city \u00b7 city routes",
+     "crews": 8,
+     "now": 0.0465,
+     "before": 0.0455,
+     "rise_points": 0.1
+    }
+   ]
+  },
+  "pulse": {
+   "level": "site",
+   "sites_reported": 5,
+   "sites": 5,
+   "month": "December",
+   "answered": 273,
+   "people": 441,
+   "response_rate": 0.619,
+   "crews_reported": 63,
+   "crews_reportable": 63,
+   "share": 0.0131,
+   "trend": [
+    {
+     "month": "Jul",
+     "share": 0.0125
+    },
+    {
+     "month": "Aug",
+     "share": 0.0128
+    },
+    {
+     "month": "Sep",
+     "share": 0.0127
+    },
+    {
+     "month": "Oct",
+     "share": 0.0129
+    },
+    {
+     "month": "Nov",
+     "share": 0.0136
+    },
+    {
+     "month": "Dec",
+     "share": 0.0131
+    }
+   ],
+   "causes": [
+    "Sleep",
+    "Back, neck",
+    "Colds, flu",
+    "Stress"
+   ],
+   "by_site": [
+    {
+     "site": "Atlanta \u00b7 regional",
+     "total": 0.0138,
+     "causes": {
+      "Sleep": 0.0047,
+      "Back, neck": 0.0041,
+      "Colds, flu": 0.0025,
+      "Stress": 0.0025
+     }
+    },
+    {
+     "site": "Johannesburg \u00b7 long haul",
+     "total": 0.0134,
+     "causes": {
+      "Sleep": 0.0046,
+      "Back, neck": 0.004,
+      "Colds, flu": 0.0024,
+      "Stress": 0.0024
+     }
+    },
+    {
+     "site": "Durban \u00b7 port runs",
+     "total": 0.0129,
+     "causes": {
+      "Sleep": 0.0044,
+      "Back, neck": 0.0039,
+      "Colds, flu": 0.0023,
+      "Stress": 0.0023
+     }
+    },
+    {
+     "site": "Dallas \u00b7 regional",
+     "total": 0.0125,
+     "causes": {
+      "Sleep": 0.0043,
+      "Back, neck": 0.0037,
+      "Colds, flu": 0.0022,
+      "Stress": 0.0022
+     }
+    },
+    {
+     "site": "Cape Town \u00b7 city",
+     "total": 0.0124,
+     "causes": {
+      "Sleep": 0.0042,
+      "Back, neck": 0.0037,
+      "Colds, flu": 0.0022,
+      "Stress": 0.0022
+     }
+    }
+   ],
+   "worked_unwell": 0.372
+  },
+  "fatigue": {
+   "variant": "duty-hours",
+   "hours": 2509,
+   "share": 0.0262,
+   "planned_hours": 95641,
+   "short_rests_28d": 957,
+   "night_duty": 0.186,
+   "screened": 0.76,
+   "curve": [
+    {
+     "hour": 1,
+     "events": 0.97
+    },
+    {
+     "hour": 2,
+     "events": 0.97
+    },
+    {
+     "hour": 3,
+     "events": 0.97
+    },
+    {
+     "hour": 4,
+     "events": 0.97
+    },
+    {
+     "hour": 5,
+     "events": 0.97
+    },
+    {
+     "hour": 6,
+     "events": 0.97
+    },
+    {
+     "hour": 7,
+     "events": 0.97
+    },
+    {
+     "hour": 8,
+     "events": 0.97
+    },
+    {
+     "hour": 9,
+     "events": 0.97
+    },
+    {
+     "hour": 10,
+     "events": 0.97
+    },
+    {
+     "hour": 11,
+     "events": 1.12
+    },
+    {
+     "hour": 12,
+     "events": 1.29
+    },
+    {
+     "hour": 13,
+     "events": 1.48
+    },
+    {
+     "hour": 14,
+     "events": 1.71
+    }
+   ],
+   "by_depot": [
+    {
+     "depot": "Johannesburg",
+     "drivers": 131,
+     "duties_over_13h": 0.71,
+     "short_rests": 336,
+     "night_duty": 0.092,
+     "screened": 0.61,
+     "fatigue_loss": 0.039
+    },
+    {
+     "depot": "Durban",
+     "drivers": 70,
+     "duties_over_13h": 0.0,
+     "short_rests": 290,
+     "night_duty": 0.559,
+     "screened": 0.79,
+     "fatigue_loss": 0.0307
+    },
+    {
+     "depot": "Dallas",
+     "drivers": 105,
+     "duties_over_13h": 0.219,
+     "short_rests": 174,
+     "night_duty": 0.167,
+     "screened": 0.82,
+     "fatigue_loss": 0.0214
+    },
+    {
+     "depot": "Atlanta",
+     "drivers": 88,
+     "duties_over_13h": 0.08,
+     "short_rests": 119,
+     "night_duty": 0.156,
+     "screened": 0.84,
+     "fatigue_loss": 0.0145
+    },
+    {
+     "depot": "Cape Town",
+     "drivers": 47,
+     "duties_over_13h": 0.0,
+     "short_rests": 38,
+     "night_duty": 0.0,
+     "screened": 0.88,
+     "fatigue_loss": 0.0065
+    }
+   ],
+   "patterns": [
+    {
+     "pattern": "City routes",
+     "crews": 8,
+     "fatigue_loss": 0.0065,
+     "events": 0.93
+    },
+    {
+     "pattern": "Day routes, under 10 h duty",
+     "crews": 23,
+     "fatigue_loss": 0.0085,
+     "events": 0.98
+    },
+    {
+     "pattern": "Night routes",
+     "crews": 12,
+     "fatigue_loss": 0.0288,
+     "events": 1.57
+    },
+    {
+     "pattern": "Long haul, over 13 h duty",
+     "crews": 16,
+     "fatigue_loss": 0.0428,
+     "events": 2.25
+    },
+    {
+     "pattern": "Back-to-back nights, under 10 h rest",
+     "crews": 4,
+     "fatigue_loss": 0.0462,
+     "events": 2.35
+    }
+   ],
+   "pairing_check": {
+    "group": "Durban night pairings",
+    "crews": 4,
+    "now": {
+     "rests_week": 9.0,
+     "nights_in_a_row": 6,
+     "events": 2.35,
+     "fatigue_loss": 0.0462
+    },
+    "proposed": {
+     "rests_week": 2.0,
+     "nights_in_a_row": 5,
+     "events": 1.55,
+     "fatigue_loss": 0.0286
+    },
+    "relief_drivers": 5,
+    "recoverable_hours_month": 160
+   }
+  }
+ },
+ "actions": [
+  {
+   "key": "open-fatigue-pairings",
+   "status": "Waiting for approval",
+   "driver": "fatigue",
+   "site": "Durban \u00b7 port runs",
+   "title": "Rebalance night pairings across the depot's 72 drivers",
+   "why": "Durban runs 4 route groups on back-to-back nights, with rests under 10 hours between duties",
+   "change": "Rebalance night pairings across the depot's 72 drivers",
+   "crews": 4,
+   "owner": "Depot manager",
+   "expected_hours_month": 160,
+   "expected_range": [
+    50,
+    290
+   ],
+   "measured_by": "Capacity of these crews against comparison crews in the same department, with crews fixed at the start; first read 30 days after the change.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "none"
+   }
+  },
+  {
+   "key": "open-fatigue-screening",
+   "status": "Waiting for approval",
+   "driver": "fatigue",
+   "site": "Johannesburg \u00b7 long haul",
+   "title": "Run a screening drive at the depot; results stay with the clinic",
+   "why": "Sleep apnoea screening covers 61% of Johannesburg drivers",
+   "change": "Run a screening drive at the depot; results stay with the clinic",
+   "crews": 18,
+   "owner": "Occupational health",
+   "expected_hours_month": 250,
+   "expected_range": [
+    210,
+    280
+   ],
+   "measured_by": "Capacity of these crews against comparison crews in the same department, with crews fixed at the start; first read 30 days after the change.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "occupational health"
+   }
+  },
+  {
+   "key": "open-absence-monday",
+   "status": "Waiting for approval",
+   "driver": "absence",
+   "site": "Johannesburg \u00b7 long haul",
+   "title": "Move returning drivers' first shift to Tuesday",
+   "why": "Monday absence in Johannesburg peaks after weekend long-haul returns",
+   "change": "Move returning drivers' first shift to Tuesday",
+   "crews": 12,
+   "owner": "Depot manager",
+   "expected_hours_month": 130,
+   "expected_range": [
+    80,
+    180
+   ],
+   "measured_by": "Capacity of these crews against comparison crews in the same department, with crews fixed at the start; first read 30 days after the change.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "none"
+   }
+  },
+  {
+   "key": "flu-dbn",
+   "status": "Measured",
+   "result": "Inconclusive",
+   "driver": "absence",
+   "site": "Durban \u00b7 port runs",
+   "title": "Flu vaccination drive, Durban",
+   "why": null,
+   "change": "On-site flu vaccination for every driver before winter",
+   "crews": 11,
+   "owner": "Occupational health",
+   "start": "2026-05-04",
+   "expected_hours_month": 150,
+   "expected_range": [
+    110,
+    210
+   ],
+   "measured_hours_month": 130,
+   "measured_range": [
+    -10,
+    280
+   ],
+   "first_read": null,
+   "measured_by": "Capacity of these crews against 23 comparison crews in the same department, with crews fixed at the start.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "occupational health"
+   }
+  },
+  {
+   "key": "fatigue-atl",
+   "status": "Measured",
+   "result": "Confirmed",
+   "driver": "fatigue",
+   "site": "Atlanta \u00b7 regional",
+   "title": "Fatigue training for Atlanta night routes",
+   "why": null,
+   "change": "A fatigue-management course for night drivers and dispatchers",
+   "crews": 3,
+   "owner": "Depot manager",
+   "start": "2026-07-06",
+   "expected_hours_month": 80,
+   "expected_range": [
+    70,
+    110
+   ],
+   "measured_hours_month": 110,
+   "measured_range": [
+    70,
+    170
+   ],
+   "first_read": null,
+   "measured_by": "Capacity of these crews against 23 comparison crews in the same department, with crews fixed at the start.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "none"
+   }
+  },
+  {
+   "key": "rest-jhb",
+   "status": "Measured",
+   "result": "Confirmed",
+   "driver": "fatigue",
+   "site": "Johannesburg \u00b7 long haul",
+   "title": "Booked rest stops for Johannesburg long haul",
+   "why": null,
+   "change": "Rest stops booked into every long-haul trip plan",
+   "crews": 12,
+   "owner": "Depot manager",
+   "start": "2026-09-07",
+   "expected_hours_month": 590,
+   "expected_range": [
+    540,
+    640
+   ],
+   "measured_hours_month": 620,
+   "measured_range": [
+    470,
+    780
+   ],
+   "first_read": null,
+   "measured_by": "Capacity of these crews against 23 comparison crews in the same department, with crews fixed at the start.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "none"
+   }
+  },
+  {
+   "key": "stretch-dal",
+   "status": "Measuring",
+   "result": "Measuring",
+   "driver": "presenteeism",
+   "site": "Dallas \u00b7 regional",
+   "title": "Pre-trip stretch briefing, Dallas",
+   "why": null,
+   "change": "A five-minute stretch and walk-round before the first trip",
+   "crews": 14,
+   "owner": "Depot manager",
+   "start": "2026-12-01",
+   "expected_hours_month": 10,
+   "expected_range": [
+    10,
+    10
+   ],
+   "measured_hours_month": null,
+   "measured_range": null,
+   "first_read": "2026-12-31",
+   "measured_by": "Capacity of these crews against 23 comparison crews in the same department, with crews fixed at the start.",
+   "checks": {
+    "crews_only": true,
+    "min_group": true,
+    "clinical": "none"
+   }
+  }
+ ],
+ "recovered": {
+  "since": "2026-05-04",
+  "hours_recovered": 2220,
+  "value_rand": 1396380,
+  "measured": 3,
+  "confirmed": 2,
+  "inconclusive": 1,
+  "worse": 0,
+  "measuring": 1,
+  "first_read": "2026-12-31",
+  "actions": [
+   {
+    "key": "flu-dbn",
+    "title": "Flu vaccination drive, Durban",
+    "driver": "absence",
+    "site": "Durban \u00b7 port runs",
+    "start": "2026-05-04",
+    "crews": 11,
+    "comparison_crews": 23,
+    "change": "On-site flu vaccination for every driver before winter",
+    "owner": "Occupational health",
+    "expected_hours_month": 150,
+    "expected_range": [
+     110,
+     210
+    ],
+    "result": "Inconclusive",
+    "difference_points": 0.75,
+    "measured_hours_month": 130,
+    "measured_range": [
+     -10,
+     280
+    ],
+    "recovered_hours": 0,
+    "post_days": 91
+   },
+   {
+    "key": "fatigue-atl",
+    "title": "Fatigue training for Atlanta night routes",
+    "driver": "fatigue",
+    "site": "Atlanta \u00b7 regional",
+    "start": "2026-07-06",
+    "crews": 3,
+    "comparison_crews": 23,
+    "change": "A fatigue-management course for night drivers and dispatchers",
+    "owner": "Depot manager",
+    "expected_hours_month": 80,
+    "expected_range": [
+     70,
+     110
+    ],
+    "result": "Confirmed",
+    "difference_points": 3.07,
+    "measured_hours_month": 110,
+    "measured_range": [
+     70,
+     170
+    ],
+    "recovered_hours": 340,
+    "post_days": 91
+   },
+   {
+    "key": "rest-jhb",
+    "title": "Booked rest stops for Johannesburg long haul",
+    "driver": "fatigue",
+    "site": "Johannesburg \u00b7 long haul",
+    "start": "2026-09-07",
+    "crews": 12,
+    "comparison_crews": 23,
+    "change": "Rest stops booked into every long-haul trip plan",
+    "owner": "Depot manager",
+    "expected_hours_month": 590,
+    "expected_range": [
+     540,
+     640
+    ],
+    "result": "Confirmed",
+    "difference_points": 2.27,
+    "measured_hours_month": 620,
+    "measured_range": [
+     470,
+     780
+    ],
+    "recovered_hours": 1880,
+    "post_days": 91
+   },
+   {
+    "key": "stretch-dal",
+    "title": "Pre-trip stretch briefing, Dallas",
+    "driver": "presenteeism",
+    "site": "Dallas \u00b7 regional",
+    "start": "2026-12-01",
+    "crews": 14,
+    "comparison_crews": 23,
+    "change": "A five-minute stretch and walk-round before the first trip",
+    "owner": "Depot manager",
+    "expected_hours_month": 10,
+    "expected_range": [
+     10,
+     10
+    ],
+    "result": "Measuring",
+    "first_read": "2026-12-31"
+   }
+  ],
+  "series": {
+   "key": "fatigue-atl",
+   "title": "Fatigue training for Atlanta night routes",
+   "months": [
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+   ],
+   "start_month": "Jul",
+   "target": [
+    0.8876,
+    0.8761,
+    0.8333,
+    0.8986,
+    0.8854,
+    0.8966,
+    0.8666,
+    0.8875,
+    0.9005
+   ],
+   "comparison": [
+    0.9205,
+    0.9227,
+    0.9124,
+    0.9163,
+    0.9096,
+    0.9207,
+    0.9195,
+    0.9078,
+    0.9139
+   ],
+   "target_label": "Atlanta \u00b7 regional (3 crews)",
+   "comparison_label": "23 comparison crews in the same department"
+  }
+ },
+ "method": {
+  "driver": "fatigue",
+  "unit": "point",
+  "true_per_point": 0.0016,
+  "estimated_per_point": 0.00158,
+  "ci90": [
+   0.0015,
+   0.00167
+  ],
+  "applied": true,
+  "reference_score": 50.0,
+  "rows": 16215,
+  "capacity_ratio_estimated": 0.8914,
+  "capacity_ratio_true": 0.891
+ }
+}
