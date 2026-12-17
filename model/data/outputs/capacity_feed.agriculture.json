@@ -6,6 +6,7 @@
  "suppression_threshold": 5,
  "cost_per_hour_rand": 786.25,
  "cost_basis": "of piece-rate output per crew-hour",
+ "output_label": "Output vs plan",
  "target_ratio": 0.88,
  "sites": 5,
  "crews": 48,
@@ -385,6 +386,7 @@
       "name": "Crew A",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 15,
       "unit": null,
       "cells": [
@@ -418,6 +420,7 @@
       "name": "Crew B",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 13,
       "unit": null,
       "cells": [
@@ -451,6 +454,7 @@
       "name": "Crew C",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 15,
       "unit": null,
       "cells": [
@@ -484,6 +488,7 @@
       "name": "Crew D",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 18,
       "unit": null,
       "cells": [
@@ -517,6 +522,7 @@
       "name": "Crew E",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 14,
       "unit": null,
       "cells": [
@@ -550,6 +556,7 @@
       "name": "Crew F",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 15,
       "unit": null,
       "cells": [
@@ -583,6 +590,7 @@
       "name": "Crew G",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 13,
       "unit": null,
       "cells": [
@@ -616,6 +624,7 @@
       "name": "Crew H",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 16,
       "unit": null,
       "cells": [
@@ -649,6 +658,7 @@
       "name": "Crew J",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 20,
       "unit": null,
       "cells": [
@@ -689,6 +699,7 @@
       "name": "Crew A",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 20,
       "unit": null,
       "cells": [
@@ -722,6 +733,7 @@
       "name": "Crew B",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 18,
       "unit": null,
       "cells": [
@@ -755,6 +767,7 @@
       "name": "Crew C",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 18,
       "unit": null,
       "cells": [
@@ -788,6 +801,7 @@
       "name": "Crew D",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 18,
       "unit": null,
       "cells": [
@@ -821,6 +835,7 @@
       "name": "Crew E",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 12,
       "unit": null,
       "cells": [
@@ -854,6 +869,7 @@
       "name": "Crew F",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 13,
       "unit": null,
       "cells": [
@@ -887,6 +903,7 @@
       "name": "Crew G",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 15,
       "unit": null,
       "cells": [
@@ -920,6 +937,7 @@
       "name": "Crew H",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 19,
       "unit": null,
       "cells": [
@@ -953,6 +971,7 @@
       "name": "Crew J",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 20,
       "unit": null,
       "cells": [
@@ -986,6 +1005,7 @@
       "name": "Crew K",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 15,
       "unit": null,
       "cells": [
@@ -1019,6 +1039,7 @@
       "name": "Crew L",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 15,
       "unit": null,
       "cells": [
@@ -1052,6 +1073,7 @@
       "name": "Crew M",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 16,
       "unit": null,
       "cells": [
@@ -1085,6 +1107,7 @@
       "name": "Crew N",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 20,
       "unit": null,
       "cells": [
@@ -1118,6 +1141,7 @@
       "name": "Crew P",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 13,
       "unit": null,
       "cells": [
@@ -1158,6 +1182,7 @@
       "name": "Crew A",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 17,
       "unit": null,
       "cells": [
@@ -1191,6 +1216,7 @@
       "name": "Crew B",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 13,
       "unit": null,
       "cells": [
@@ -1224,6 +1250,7 @@
       "name": "Crew C",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 14,
       "unit": null,
       "cells": [
@@ -1257,6 +1284,7 @@
       "name": "Crew D",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 17,
       "unit": null,
       "cells": [
@@ -1290,6 +1318,7 @@
       "name": "Crew E",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 17,
       "unit": null,
       "cells": [
@@ -1323,6 +1352,7 @@
       "name": "Crew F",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 18,
       "unit": null,
       "cells": [
@@ -1356,6 +1386,7 @@
       "name": "Crew G",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 17,
       "unit": null,
       "cells": [
@@ -1389,6 +1420,7 @@
       "name": "Crew H",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 13,
       "unit": null,
       "cells": [
@@ -1422,6 +1454,7 @@
       "name": "Crew J",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 20,
       "unit": null,
       "cells": [
@@ -1455,6 +1488,7 @@
       "name": "Crew K",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 14,
       "unit": null,
       "cells": [
@@ -1488,6 +1522,7 @@
       "name": "Crew L",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 17,
       "unit": null,
       "cells": [
@@ -1528,6 +1563,7 @@
       "name": "Crew A",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 17,
       "unit": null,
       "cells": [
@@ -1561,6 +1597,7 @@
       "name": "Crew B",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 17,
       "unit": null,
       "cells": [
@@ -1594,6 +1631,7 @@
       "name": "Crew C",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 17,
       "unit": null,
       "cells": [
@@ -1627,6 +1665,7 @@
       "name": "Crew D",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 12,
       "unit": null,
       "cells": [
@@ -1660,6 +1699,7 @@
       "name": "Crew E",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 17,
       "unit": null,
       "cells": [
@@ -1693,6 +1733,7 @@
       "name": "Crew F",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 19,
       "unit": null,
       "cells": [
@@ -1726,6 +1767,7 @@
       "name": "Crew G",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 18,
       "unit": null,
       "cells": [
@@ -1759,6 +1801,7 @@
       "name": "Crew H",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 17,
       "unit": null,
       "cells": [
@@ -1799,6 +1842,7 @@
       "name": "Crew A",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 8,
       "unit": null,
       "cells": [
@@ -1832,6 +1876,7 @@
       "name": "Crew B",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 13,
       "unit": null,
       "cells": [
@@ -1865,6 +1910,7 @@
       "name": "Crew C",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 12,
       "unit": null,
       "cells": [
@@ -1898,6 +1944,7 @@
       "name": "Crew D",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 12,
       "unit": null,
       "cells": [
@@ -1931,6 +1978,7 @@
       "name": "Crew E",
       "pattern": "Day shift",
       "suppressed": false,
+      "events_per_1000km": null,
       "size": 9,
       "unit": null,
       "cells": [
@@ -3326,6 +3374,9 @@
    ]
   },
   "pulse": {
+   "level": "crew",
+   "sites_reported": null,
+   "sites": 5,
    "month": "August",
    "answered": 418,
    "people": 736,

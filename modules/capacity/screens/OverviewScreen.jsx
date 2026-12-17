@@ -120,7 +120,7 @@ export default function CapacityOverview({ feed, tenant }) {
       <section aria-labelledby="cap-where" className="cap-panel">
         <div className="cap-panel-head">
           <h2 id="cap-where">Where the planned hours went</h2>
-          <span>Share of {hours(w.planned_hours).replace(" h", "")} planned crew hours (rostered plus overtime)</span>
+          <span>Share of {hours(w.planned_hours).replace(" h", "")} planned hours (rostered plus overtime)</span>
         </div>
         <div
           className="cap-stack"
@@ -162,6 +162,7 @@ export default function CapacityOverview({ feed, tenant }) {
       </section>
 
       {feed.drivers?.heat ? <HeatOutlook heat={feed.drivers.heat} units={tenant.units} /> : null}
+      {feed.drivers?.fatigue?.variant === "duty-hours" ? <DutyPatterns duty={feed.drivers.fatigue} /> : null}
 
       <section aria-labelledby="cap-sites" className="cap-panel is-flush">
         <div className="cap-panel-head is-padded">
@@ -180,7 +181,7 @@ export default function CapacityOverview({ feed, tenant }) {
                 {losses.filter((k) => k !== "disruption").map((k) => (
                   <th key={k} scope="col" className="num">{LOSS_META[k].label}</th>
                 ))}
-                <th scope="col" className="num">Output vs plan</th>
+                <th scope="col" className="num">{feed.output_label || "Output vs plan"}</th>
                 <th scope="col" className="num">Trend</th>
               </tr>
             </thead>
@@ -205,7 +206,8 @@ export default function CapacityOverview({ feed, tenant }) {
           </table>
         </div>
         <p className="cap-foot">
-          Output vs plan is measured in {units.join(", ").replace(/, ([^,]*)$/, " and $1")}, depending on the {site}.
+          {feed.output_label || "Output vs plan"} is measured in {units.join(", ").replace(/, ([^,]*)$/, " and $1")}
+          {units.length > 1 ? `, depending on the ${site}` : ""}.
           Trend is points of capacity against the previous period. Red marks a {site} below the{" "}
           {pct(feed.target_ratio, 0)} target.
         </p>
@@ -259,6 +261,33 @@ function MethodNote({ method, units }) {
       {" "}This data is synthetic, so the true value is known: {asPct(method.true_per_point)}.
       {method.applied ? "" : " The interval includes no effect, so none is applied."}
     </p>
+  );
+}
+
+function DutyPatterns({ duty }) {
+  const max = Math.max(...duty.patterns.map((p) => p.fatigue_loss || 0), 0.001);
+  return (
+    <section aria-labelledby="cap-duty" className="cap-panel">
+      <div className="cap-panel-head">
+        <h2 id="cap-duty">Fatigue by duty pattern</h2>
+        <span>Capacity lost, and telematics events per 1,000 km</span>
+      </div>
+      <div className="cap-duty">
+        {duty.patterns.map((p) => (
+          <div key={p.pattern} className="cap-duty-row">
+            <span>{p.pattern}</span>
+            <span className="cap-meter"><span style={{ width: `${Math.round(((p.fatigue_loss || 0) / max) * 100)}%` }} /></span>
+            <strong>{pct(p.fatigue_loss)}</strong>
+            <span className="cap-duty-events">{p.events} events</span>
+          </div>
+        ))}
+      </div>
+      <p className="cap-foot">
+        Duty hours from rosters and trip logs. Events are harsh braking and lane departures, counted per route group, not per
+        driver.{" "}
+        <Link href="/drivers/fatigue" className="cap-link">Fatigue and hours of service →</Link>
+      </p>
+    </section>
   );
 }
 

@@ -1340,3 +1340,8 @@ section > .cap-foot { margin-top: 10px; }
 .cap-outlook-loss { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .cap-outlook .cap-meter > span { display: block; height: 6px; border-radius: 3px; background: #E59A5C; }
 .cap-chart-day.is-rest { background: repeating-linear-gradient(135deg, transparent 0 6px, #F4EFE7 6px 8px); }
+.cap-duty { display: flex; flex-direction: column; gap: 10px; }
+.cap-duty-row { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr) 64px 90px; gap: 14px; align-items: center; font-size: 14px; }
+.cap-duty-row .cap-meter > span { display: block; height: 6px; border-radius: 3px; background: #E0796B; }
+.cap-duty-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+.cap-duty-events { color: #5E5E5E; font-size: 13px; text-align: right; }

@@ -387,9 +387,13 @@ def groups(cap: pd.DataFrame, crews: pd.DataFrame, profile: S.TenantProfile, end
                                  if r["planned_minutes"] > 0 else None)
                 else:
                     cells.append(None)
+            events = None
+            if profile.variant == "duty" and len(gc):
+                events = round(float(S.events_per_1000km(gc.loc[gc["planned_minutes"] > 0, "fatigue_score"]).mean()), 2)
             rows.append({
                 **base,
                 "suppressed": False,
+                "events_per_1000km": events,
                 "size": int(c.size),
                 "unit": c.unit if isinstance(c.unit, str) else None,
                 "cells": cells,
@@ -588,6 +592,84 @@ def heat_opportunities(cap: pd.DataFrame, crews: pd.DataFrame, profile: S.Tenant
         sc_ = o["scenario"]
         o["crew_ids"] = sorted(set(sc_.get("early_start", {})) | set(sc_.get("heat_scale", {}))
                                | set(sc_.get("acclimatization_staged", [])) | set(o.get("crew_ids", [])))
+    return found
+
+
+def duty_opportunities(cap: pd.DataFrame, crews: pd.DataFrame, profile: S.TenantProfile, rates: dict,
+                       params: CapacityParams, end: pd.Timestamp) -> list:
+    """Where a driving tenant can recover capacity: night pairings, sleep
+    apnoea screening, and the first shift after a long-haul weekend."""
+    start = _next_monday(profile.as_of)
+    sites = {x.key: x for x in profile.sites}
+    rep = crews[crews["size"] >= THRESHOLD]
+    found = []
+
+    b2b = rep[rep["pattern"] == "b2b_nights"]
+    if len(b2b):
+        site_key = b2b.groupby("site").size().idxmax()
+        b2b = b2b[b2b["site"] == site_key]
+        drivers = int(crews.loc[crews["site"] == site_key, "size"].sum())
+        found.append({
+            "key": "open-fatigue-pairings", "driver": "fatigue", "site": site_key,
+            "title": f"{sites[site_key].name.split(' ·')[0]} runs {len(b2b)} route groups on back-to-back nights, "
+                     "with rests under 10 hours between duties",
+            "action": f"Rebalance night pairings across the depot's {drivers} drivers",
+            "crews": int(len(b2b)), "owner": "Depot manager", "group_label": f"{sites[site_key].name.split(' ·')[0]} night pairings",
+            "scenario": {"pattern_swap": {cid: "night_route" for cid in b2b["crew_id"]}},
+        })
+
+    worst = max(profile.sites, key=lambda x: x.unscreened)
+    if worst.unscreened > 0.2:
+        ids = rep.loc[rep["site"] == worst.key, "crew_id"].tolist()
+        found.append({
+            "key": "open-fatigue-screening", "driver": "fatigue", "site": worst.key,
+            "title": f"Sleep apnoea screening covers {1 - worst.unscreened:.0%} of {worst.name.split(' ·')[0]} drivers",
+            "action": "Run a screening drive at the depot; results stay with the clinic",
+            "crews": len(ids), "owner": "Occupational health", "clinical": "occupational health",
+            # screening to 90% coverage, and treating what it finds
+            "scenario": {"fatigue_shift": {c: -S.OSA_POINTS * (worst.unscreened - 0.10) for c in ids}},
+        })
+
+    long = rep[rep["pattern"] == "long_haul"]
+    if len(long):
+        mondays = cap[cap["period_date"].dt.weekday == 0]
+        mondays = mondays[mondays["crew_id"].isin(long["crew_id"])]
+        by = mondays.merge(crews[["crew_id", "site"]], on="crew_id", suffixes=("", "_c"))
+        rate = by.groupby("site").apply(lambda x: x["absence_minutes"].sum() / x["planned_minutes"].sum(),
+                                        include_groups=False)
+        site_key = rate.idxmax()
+        ids = long.loc[long["site"] == site_key, "crew_id"].tolist()
+        found.append({
+            "key": "open-absence-monday", "driver": "absence", "site": site_key,
+            "title": f"Monday absence in {sites[site_key].name.split(' ·')[0]} peaks after weekend long-haul returns",
+            "action": "Move returning drivers' first shift to Tuesday",
+            "crews": len(ids), "owner": "Depot manager",
+            "scenario": {"monday_absence_scale": {c: 1 / S.PATTERNS["long_haul"].monday_extra for c in ids}},
+        })
+
+    horizon = pd.date_range(start=start, periods=profile.action_horizon_days)
+    base_acc, _ = _sum_effective(profile, crews, horizon, rates, params, S.Scenario(), ACTION_DRAWS, 101)
+    for o in found:
+        sc = S.Scenario(start=start, **o["scenario"])
+        acc, sim_after = _sum_effective(profile, crews, horizon, rates, params, sc, ACTION_DRAWS, 101)
+        # Priced on the groups the change touches: a roster change moves the
+        # random draws for every group after it, and counting the others
+        # would add their noise and nothing else.
+        sc_ = o["scenario"]
+        touched = sorted(set(sc_.get("pattern_swap", {})) | set(sc_.get("fatigue_shift", {}))
+                         | set(sc_.get("monday_absence_scale", {})))
+        mask = np.isin(crews["crew_id"].to_numpy(), touched)
+        o["recoverable_hours_month"], o["recoverable_range"] = recovered_range(base_acc, acc, mask)
+        o["start"] = start.isoformat()
+        o["site_name"] = sites[o["site"]].name
+        sc_ = o["scenario"]
+        o["crew_ids"] = sorted(set(sc_.get("pattern_swap", {})) | set(sc_.get("fatigue_shift", {}))
+                               | set(sc_.get("monday_absence_scale", {})))
+        if o["key"] == "open-fatigue-pairings":
+            mask = np.isin(crews["crew_id"].to_numpy(), o["crew_ids"])
+            o["after_fatigue_share"] = float(acc["fatigue"][:, mask, :].sum() / acc["planned"][:, mask, :].sum())
+            worked = sim_after["on"][mask]
+            o["after_fatigue_score"] = float(sim_after["fatigue"][mask][worked].mean())
     return found
 
 
@@ -792,6 +874,8 @@ def build(tenant: str = "base") -> dict:
                for k, n in profile.windows.items()}
     if profile.heat is not None:
         found = heat_opportunities(cap, crews, profile, rates, params, end)
+    elif profile.variant == "duty":
+        found = duty_opportunities(cap, crews, profile, rates, params, end)
     else:
         found = opportunities(cap, crews, profile, rates, params, end, month_label)
     fc = forecast(crews, profile, rates, params, found)
@@ -805,13 +889,15 @@ def build(tenant: str = "base") -> dict:
     }
     if profile.heat is not None:
         drivers["heat"] = C.heat_section(cap, crews, profile, rates, params, found)
+    elif profile.variant == "duty":
+        drivers["fatigue"] = C.duty_section(cap, crews, profile, rates, params, end, found)
     else:
         fatigue_opp = next((o for o in found if o["driver"] == "fatigue"), None)
         check = C.roster_check(cap, crews, end, fatigue_opp, fatigue_opp["after_fatigue_share"]) if fatigue_opp else None
         drivers["fatigue"] = C.fatigue_section(cap, crews, profile, end, found, check)
     queue = C.action_queue(found, measured, crews)
     for o in found:
-        for k in ("scenario", "crew_ids", "after_fatigue_share", "group_label", "clinical"):
+        for k in ("scenario", "crew_ids", "after_fatigue_share", "after_fatigue_score", "group_label", "clinical"):
             o.pop(k, None)
 
     reportable = crews[crews["size"] >= THRESHOLD]
@@ -829,6 +915,7 @@ def build(tenant: str = "base") -> dict:
         "suppression_threshold": THRESHOLD,
         "cost_per_hour_rand": profile.cost_per_hour_rand,
         "cost_basis": profile.cost_basis,
+        "output_label": profile.output_label,
         "target_ratio": profile.target_ratio,
         "sites": len(profile.sites),
         "crews": int(len(crews)),

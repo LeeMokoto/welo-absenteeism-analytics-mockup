@@ -245,7 +245,15 @@ def pulse_section(cap: pd.DataFrame, crews: pd.DataFrame, profile, end: pd.Times
     by_site.sort(key=lambda r: -r["total"])
     weights = {s.key: int(rep.loc[rep["site"] == s.key, "size"].sum()) for s in profile.sites}
     unwell = sum(profile.worked_unwell.get(k, 0) * w for k, w in weights.items()) / max(sum(weights.values()), 1)
+    # Where groups are too small for 5 answers each, the pulse is reported by site.
+    sites_reported = None
+    if profile.pulse_level == "site":
+        site_codes = crews["site"].to_numpy()
+        sites_reported = int(len({site_codes[i] for i in np.flatnonzero(rep_mask & ~np.isnan(sim["impairment"][:, j]))}))
     return {
+        "level": profile.pulse_level,
+        "sites_reported": sites_reported,
+        "sites": len(profile.sites),
         "month": latest.strftime("%B"),
         "answered": int(round(people * (rate or 0))),
         "people": people,
@@ -492,3 +500,99 @@ def heat_section(cap: pd.DataFrame, crews: pd.DataFrame, profile, rates: dict, p
             for g, d, m, plan in groups
         ],
     }
+
+
+# --- Hours of service (driving) ----------------------------------------------------
+
+def _events(frame: pd.DataFrame) -> float | None:
+    worked = frame[frame["planned_minutes"] > 0]
+    if not len(worked):
+        return None
+    return round(float(S.events_per_1000km(worked["fatigue_score"]).mean()), 2)
+
+
+def duty_section(cap: pd.DataFrame, crews: pd.DataFrame, profile, rates: dict, params, end: pd.Timestamp,
+                 found: list) -> dict:
+    """The hours-of-service page: duty length, rest between duties, night
+    duty and sleep apnoea screening, by depot and by duty pattern, with the
+    pairing check for the night proposal. Route groups, never drivers."""
+    last28 = _window(cap, end, 28)
+    rep = _reportable(crews)
+    lr = last28.merge(rep[["crew_id", "pattern", "site", "size"]], on="crew_id", suffixes=("", "_c"))
+    planned = last28["planned_minutes"].sum()
+    pat = lambda k: S.PATTERNS[k]  # noqa: E731
+    night_share = lambda g: float((g.loc[g["pattern"].map(lambda k: pat(k).night), "planned_minutes"].sum() * 0.8)  # noqa: E731
+                                  / g["planned_minutes"].sum()) if g["planned_minutes"].sum() else None
+    long_share = lambda g: float(g.loc[g["pattern"].map(lambda k: (pat(k).duty_hours or 0) > 13), "scheduled_headcount"].sum()  # noqa: E731
+                                 / g["scheduled_headcount"].sum()) if g["scheduled_headcount"].sum() else None
+    rests = lambda c: int(round((c["size"] * c["pattern"].map(lambda k: pat(k).short_rests_28d)).sum()))  # noqa: E731
+    sizes = {x.key: int(rep.loc[rep["site"] == x.key, "size"].sum()) for x in profile.sites}
+    screened = 1 - sum(x.unscreened * sizes[x.key] for x in profile.sites) / max(sum(sizes.values()), 1)
+
+    day = lr[lr["pattern"] == "day_route"]
+    ref = float(day["fatigue_score"].mean()) if len(day) else S.FATIGUE_REFERENCE + 5
+    curve = [{"hour": n, "events": round(float(S.events_per_1000km(ref + S.HOUR_POINTS * max(0, n - 10))), 2)}
+             for n in range(1, 15)]
+
+    by_depot = []
+    for x in profile.sites:
+        g = lr[lr["site"] == x.key]
+        by_depot.append({
+            "depot": x.name.split(" ·")[0], "drivers": sizes[x.key],
+            "duties_over_13h": round(long_share(g), 3) if long_share(g) is not None else None,
+            "short_rests": rests(rep[rep["site"] == x.key]),
+            "night_duty": round(night_share(g), 3) if night_share(g) is not None else None,
+            "screened": round(1 - x.unscreened, 2),
+            "fatigue_loss": _share(g["fatigue_minutes"].sum(), g["planned_minutes"].sum()),
+        })
+    by_depot.sort(key=lambda r: -(r["fatigue_loss"] or 0))
+
+    patterns = []
+    for key, g in lr.groupby("pattern"):
+        patterns.append({"pattern": S.PATTERN_NAMES.get(key, key), "crews": int(rep["pattern"].eq(key).sum()),
+                         "fatigue_loss": _share(g["fatigue_minutes"].sum(), g["planned_minutes"].sum()),
+                         "events": _events(g)})
+    patterns.sort(key=lambda p: p["fatigue_loss"] or 0)
+
+    check = None
+    opp = next((o for o in found if o.get("key") == "open-fatigue-pairings"), None)
+    if opp:
+        ids = opp["crew_ids"]
+        t = rep[rep["crew_id"].isin(ids)]
+        g = lr[lr["crew_id"].isin(ids)]
+        new = next(iter(opp["scenario"]["pattern_swap"].values()))
+        on_now = np.mean([sum(pat(k).cycle) / len(pat(k).cycle) for k in t["pattern"]])
+        on_new = sum(pat(new).cycle) / len(pat(new).cycle)
+        extra_groups = len(t) * (on_now / on_new - 1)
+        check = {
+            "group": opp["group_label"],
+            "crews": int(len(t)),
+            "now": {"rests_week": round(float(t["pattern"].map(lambda k: pat(k).short_rests_28d).sum() / 4), 1),
+                    "nights_in_a_row": max(_run(k) for k in t["pattern"]),
+                    "events": _events(g),
+                    "fatigue_loss": _share(g["fatigue_minutes"].sum(), g["planned_minutes"].sum())},
+            "proposed": {"rests_week": round(pat(new).short_rests_28d * len(t) / 4, 1),
+                         "nights_in_a_row": _run(new),
+                         "events": round(float(S.events_per_1000km(opp["after_fatigue_score"])), 2),
+                         "fatigue_loss": round(opp["after_fatigue_share"], 4)},
+            "relief_drivers": int(math.ceil(extra_groups * float(t["size"].mean()) - 1e-9)),
+            "recoverable_hours_month": opp["recoverable_hours_month"],
+        }
+
+    return {
+        "variant": "duty-hours",
+        "hours": round(_h(last28["fatigue_minutes"].sum())),
+        "share": _share(last28["fatigue_minutes"].sum(), planned),
+        "planned_hours": round(_h(planned)),
+        "short_rests_28d": rests(rep),
+        "night_duty": round(night_share(lr), 3),
+        "screened": round(screened, 2),
+        "curve": curve,
+        "by_depot": by_depot,
+        "patterns": patterns,
+        "pairing_check": check,
+    }
+
+
+def _run(key: str) -> int:
+    return _runs(key)

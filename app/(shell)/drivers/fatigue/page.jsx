@@ -1,4 +1,5 @@
 import FatigueDriver from "@/modules/capacity-drivers/screens/FatigueDriver";
+import DutyHoursDriver from "@/modules/capacity-drivers/screens/DutyHoursDriver";
 import { notFound } from "next/navigation";
 import { guard } from "@/lib/platform/guard";
 import { PERMISSIONS } from "@/lib/platform/roles";
@@ -12,5 +13,9 @@ export default async function Page() {
   const [feed, manifest] = await Promise.all([getCapacity(), getTenantManifest()]);
   // A heat tenant has the heat page instead.
   if (!feed.drivers?.fatigue) notFound();
+  // A driving tenant's fatigue is hours of service: duty length, rest and night duty.
+  if (feed.drivers.fatigue.variant === "duty-hours") {
+    return <DutyHoursDriver feed={feed} tenant={manifest.tenant} />;
+  }
   return <FatigueDriver feed={feed} tenant={manifest.tenant} modules={manifest.modules} />;
 }

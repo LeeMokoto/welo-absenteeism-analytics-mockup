@@ -36,6 +36,8 @@ export default function PulseDriver({ feed, tenant }) {
         : `Falling since ${first.month}`;
   const group = tenant.groupLabel.toLowerCase();
   const missing = p.crews_reportable - p.crews_reported;
+  // Small groups (a few drivers each) are reported by site, where answers reach 5.
+  const bySite = p.level === "site";
 
   return (
     <>
@@ -44,7 +46,7 @@ export default function PulseDriver({ feed, tenant }) {
           <h1 className="cap-title">Presenteeism pulse</h1>
           <p className="cap-sub">
             {p.month} pulse · {groupInt(p.answered)} of {groupInt(p.people)} people answered ·
-            results for {group} of 5 or more
+            {bySite ? `results by ${tenant.siteSingular}, from 5 or more answers` : `results for ${group} of 5 or more`}
           </p>
         </div>
       </div>
@@ -61,9 +63,13 @@ export default function PulseDriver({ feed, tenant }) {
           <div className="cap-tile-foot">anonymous link, no login</div>
         </div>
         <div className="cap-tile">
-          <div className="cap-tile-label">{tenant.groupLabel} reported</div>
-          <div className="cap-tile-value">{p.crews_reported} of {p.crews_reportable}</div>
-          <div className="cap-tile-foot">{missing} had fewer than 5 answers</div>
+          <div className="cap-tile-label">{bySite ? tenant.siteLabel : tenant.groupLabel} reported</div>
+          <div className="cap-tile-value">
+            {bySite ? `${p.sites_reported} of ${p.sites}` : `${p.crews_reported} of ${p.crews_reportable}`}
+          </div>
+          <div className="cap-tile-foot">
+            {bySite ? `${group} are too small to report on their own` : `${missing} had fewer than 5 answers`}
+          </div>
         </div>
         <div className="cap-tile">
           <div className="cap-tile-label">Worked while unwell</div>

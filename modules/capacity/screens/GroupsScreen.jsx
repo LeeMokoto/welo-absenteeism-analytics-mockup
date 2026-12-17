@@ -143,6 +143,12 @@ export default function GroupsScreen({ feed, tenant, initialSite = null }) {
               <span className={sel.capacity_ratio < feed.target_ratio ? "is-low" : ""}>{pct(sel.capacity_ratio)}</span>
               capacity, 14 days
             </div>
+            {sel.events_per_1000km != null ? (
+              <div className="cap-detail-big">
+                <span>{sel.events_per_1000km}</span>
+                events per 1,000 km
+              </div>
+            ) : null}
             <div className="cap-detail-losses">
               {measured.map((k) => (
                 <div key={k}>
@@ -166,7 +172,8 @@ export default function GroupsScreen({ feed, tenant, initialSite = null }) {
               <div className="cap-sub">No action needed</div>
             )}
             <p className="cap-foot">
-              Figures are for the {singular} as a group. Who was absent or reported impairment is never shown here.
+              Figures are for the {singular} as a group. Who was absent or reported impairment is never shown here
+              {sel.events_per_1000km != null ? ", and telematics events are never attached to a named driver" : ""}.
             </p>
           </aside>
         ) : null}

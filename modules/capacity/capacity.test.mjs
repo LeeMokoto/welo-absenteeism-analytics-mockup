@@ -29,6 +29,15 @@ test("the Agriculture feed passes the build's check and measures heat, not fatig
   assert.ok(!lossesFor(agFeed).includes("fatigue"));
 });
 
+const TR = fileURLToPath(new URL("../../model/data/outputs/capacity_feed.transport.json", import.meta.url));
+const trFeed = existsSync(TR) ? JSON.parse(readFileSync(TR, "utf8")) : null;
+
+test("the Transport feed passes the build's check and carries hours of service", { skip: !trFeed && "transport feed not built" }, () => {
+  assert.deepEqual(check("transport", trFeed), []);
+  assert.equal(trFeed.drivers.fatigue.variant, "duty-hours");
+  assert.equal(trFeed.output_label, "On time vs plan");
+});
+
 test("temperatures follow the tenant's units", async () => {
   const { temp } = await import("./format.js");
   assert.equal(temp(31.11, "imperial"), "88\u00b0F");

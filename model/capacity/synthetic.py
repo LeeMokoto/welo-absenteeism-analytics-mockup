@@ -66,6 +66,16 @@ ABSENCE_PER_FATIGUE_POINT = 0.012      # relative rise in absence per point abov
 NIGHT_RUN_POINTS = 3.0                 # fatigue points per consecutive night beyond the sixth
 DAY_RUN_POINTS = 0.8                   # per consecutive day shift beyond the fourth
 DAILY_FATIGUE_SD = 3.0                 # day-to-day variation: sleep, travel, the shift itself
+HOUR_POINTS = 4.0                      # fatigue points per duty hour beyond the tenth
+OSA_POINTS = 14.0                      # fatigue points for a wholly unscreened group (untreated sleep apnoea)
+EVENT_BASE = 0.8                       # telematics events per 1,000 km at the fatigue reference
+EVENT_PER_POINT = 0.035                # relative rise in events per fatigue point
+
+
+def events_per_1000km(fatigue):
+    """Harsh braking and lane departures per 1,000 km, from a group's fatigue
+    score. Modelled: a real tenant's telematics replace it."""
+    return EVENT_BASE * np.exp(EVENT_PER_POINT * (np.asarray(fatigue, dtype=float) - FATIGUE_REFERENCE))
 SICK_SHARE = 0.71                      # share of unplanned absence that is sick leave
 
 
@@ -80,6 +90,9 @@ class Pattern:
     short_rests_28d: float
     short_notice_28d: float
     split_28d: float = 0.4
+    duty_hours: float | None = None      # length of the duty, where it sets the shift (driving)
+    late: float | None = None            # share of duties finishing late; default from `night`
+    monday_extra: float = 1.0            # extra absence on Mondays (a weekend long-haul return)
 
     def on(self, day_index: np.ndarray, weekday: np.ndarray, offset: int) -> np.ndarray:
         c = np.asarray(self.cycle)
@@ -109,6 +122,13 @@ PATTERNS = {
     "night10": Pattern("Night shift", [1] * 10 + [0] * 4, False, True, 3.0, 1.0),
     "night11": Pattern("Night shift", [1] * 11 + [0] * 3, False, True, 4.0, 1.2),
     "swing": Pattern("Swing shift", [1, 1, 1, 0, 1, 1, 1, 0], False, False, 2.2, 3.0, 1.2),
+    # Driving duties: the duty length sets the shift.
+    "day_route": Pattern("Day routes", [1, 1, 1, 1, 1, 0, 0], True, False, 1.0, 1.0, duty_hours=9.5),
+    "city_day": Pattern("City routes", [1, 1, 1, 1, 1, 1, 0], True, False, 0.8, 1.0, duty_hours=8.5),
+    "night_route": Pattern("Night routes", [1, 1, 1, 1, 1, 0, 0], True, True, 2.0, 1.0, duty_hours=10.0),
+    "long_haul": Pattern("Long haul", [1, 1, 1, 1, 1, 0, 0], True, False, 3.0, 1.2, duty_hours=13.5,
+                         late=0.35, monday_extra=1.35),
+    "b2b_nights": Pattern("Back-to-back nights", [1, 1, 1, 1, 1, 1, 0], False, True, 9.0, 1.5, duty_hours=11.0),
 }
 
 
@@ -208,6 +228,8 @@ class Site:
     units: tuple = ()               # named units within the site, if any
     ranch: str | None = None        # the weather station a heat tenant's site reads
     indoor: bool = False            # under a roof: heat from the outdoor reading, damped
+    holidays: frozenset | None = None   # the site's own public holidays, where they differ from the tenant's
+    unscreened: float = 0.0         # share of drivers without a sleep apnoea screen in 2 years
 
 
 @dataclass
@@ -299,6 +321,12 @@ class TenantProfile:
     season_start: date | None = None
     join_spread_days: int = 0
     late_joiners: list = field(default_factory=list)   # (site key, crew letter, ISO date)
+    group_prefix: str = "Crew"       # how a group is named: Crew A, Route group A
+    variant: str = "roster"          # the fatigue-type driver: roster, heat or duty (hours of service)
+    output_label: str = "Output vs plan"
+    # Where the pulse is reported: by crew, or by site where groups are too
+    # small to reach 5 answers each (route groups of a few drivers).
+    pulse_level: str = "crew"
 
 
 MINING_AND_POWER = TenantProfile(
@@ -363,7 +391,8 @@ MINING_AND_POWER = TenantProfile(
     ],
 )
 
-US_PUBLIC_HOLIDAYS = frozenset({"2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07"})
+US_PUBLIC_HOLIDAYS = frozenset({"2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07", "2026-11-26",
+                                "2026-12-25", "2027-01-01"})
 
 VALLEY_GROWERS = TenantProfile(
     key="agriculture",
@@ -391,6 +420,7 @@ VALLEY_GROWERS = TenantProfile(
         "Packhouse": {"absence_rate": 0.040, "mean_fatigue": 50.0},
     },
     fatigue_measured=False,
+    variant="heat",
     heat=HeatModel(
         true_per_degree=0.04,
         peak_c=29.0,
@@ -434,7 +464,60 @@ VALLEY_GROWERS = TenantProfile(
                   ("ranch-b-3", "J", "2026-08-15"), ("ranch-a-7", "L", "2026-08-16")],
 )
 
-PROFILES = {"base": MINING_AND_POWER, "agriculture": VALLEY_GROWERS}
+FREIGHT_LINES = TenantProfile(
+    key="transport",
+    name="Demo Freight Lines",
+    # $34 per loaded driver hour, held in Rand like every amount
+    cost_per_hour_rand=34.0 * 18.5,
+    cost_basis="per loaded driver hour",
+    target_ratio=0.88,
+    group_prefix="Route group",
+    variant="duty",
+    output_label="On time vs plan",
+    pulse_level="site",
+    sites=[
+        Site("dbn", "Durban · port runs", "Drivers", 12, "on-time loads",
+             {"day_route": 0.3, "night_route": 0.25, "b2b_nights": 0.45}, size=(5, 9),
+             disruption_rate=0.09, presenteeism=0.015, unscreened=0.21),
+        Site("jhb", "Johannesburg · long haul", "Drivers", 18, "on-time loads",
+             {"long_haul": 0.6, "night_route": 0.2, "day_route": 0.2}, size=(5, 9),
+             disruption_rate=0.07, presenteeism=0.014, unscreened=0.39),
+        Site("dal", "Dallas · regional", "Drivers", 14, "on-time loads",
+             {"day_route": 0.5, "night_route": 0.25, "long_haul": 0.25}, size=(5, 9),
+             disruption_rate=0.06, presenteeism=0.014, unscreened=0.18, holidays=US_PUBLIC_HOLIDAYS),
+        Site("atl", "Atlanta · regional", "Drivers", 12, "on-time loads",
+             {"day_route": 0.6, "night_route": 0.25, "long_haul": 0.15}, size=(5, 9),
+             disruption_rate=0.06, presenteeism=0.013, unscreened=0.16, holidays=US_PUBLIC_HOLIDAYS),
+        Site("cpt", "Cape Town · city", "Drivers", 8, "on-time loads", {"city_day": 1.0}, size=(5, 8),
+             disruption_rate=0.05, presenteeism=0.013, unscreened=0.12),
+    ],
+    small_crews={"dbn": 1},
+    department_rates={"Drivers": {"absence_rate": 0.046, "mean_fatigue": 55.0}},
+    fatigue_note="Night runs and short rest between duties",
+    disruption_note="Loading delays and breakdowns",
+    pulse_languages="English, isiZulu, Afrikaans or Spanish",
+    pulse_response_rate=0.61,
+    pulse_causes={k: {"Sleep": 0.34, "Back, neck": 0.30, "Colds, flu": 0.18, "Stress": 0.18}
+                  for k in ("dbn", "jhb", "dal", "atl", "cpt")},
+    worked_unwell={"dbn": 0.39, "jhb": 0.42, "dal": 0.36, "atl": 0.34, "cpt": 0.30},
+    past_actions=[
+        PastAction("flu-dbn", "Flu vaccination drive, Durban", "absence", "dbn", "2026-05-04",
+                   change="On-site flu vaccination for every driver before winter", owner="Occupational health",
+                   absence_scale=0.80),
+        PastAction("fatigue-atl", "Fatigue training for Atlanta night routes", "fatigue", "atl", "2026-07-06",
+                   patterns=("night_route",), change="A fatigue-management course for night drivers and dispatchers",
+                   owner="Depot manager", fatigue_points_before=12.0),
+        PastAction("rest-jhb", "Booked rest stops for Johannesburg long haul", "fatigue", "jhb", "2026-09-07",
+                   patterns=("long_haul",), change="Rest stops booked into every long-haul trip plan",
+                   owner="Depot manager", fatigue_points_before=12.0),
+        PastAction("stretch-dal", "Pre-trip stretch briefing, Dallas", "presenteeism", "dal", "2026-12-01",
+                   change="A five-minute stretch and walk-round before the first trip", owner="Depot manager",
+                   impairment_scale=0.95),
+    ],
+    seed=63,
+)
+
+PROFILES = {"base": MINING_AND_POWER, "agriculture": VALLEY_GROWERS, "transport": FREIGHT_LINES}
 
 # How each pattern reads on a screen.
 PATTERN_NAMES = {
@@ -446,16 +529,21 @@ PATTERN_NAMES = {
     "night10": "Night, 10 on 4 off",
     "night11": "Night, 11 on 3 off",
     "swing": "Swing shift",
+    "day_route": "Day routes, under 10 h duty",
+    "city_day": "City routes",
+    "night_route": "Night routes",
+    "long_haul": "Long haul, over 13 h duty",
+    "b2b_nights": "Back-to-back nights, under 10 h rest",
 }
 
 # Crew letters, without I and O, which read as numbers.
 _LETTERS = [c for c in "ABCDEFGHJKLMNPQRSTUVWXYZ"]
 
 
-def crew_name(i: int) -> str:
+def crew_name(i: int, prefix: str = "Crew") -> str:
     if i < len(_LETTERS):
-        return f"Crew {_LETTERS[i]}"
-    return f"Crew {_LETTERS[i // len(_LETTERS) - 1]}{_LETTERS[i % len(_LETTERS)]}"
+        return f"{prefix} {_LETTERS[i]}"
+    return f"{prefix} {_LETTERS[i // len(_LETTERS) - 1]}{_LETTERS[i % len(_LETTERS)]}"
 
 
 WEATHER_DIR = ROOT / "data" / "public" / "weather"
@@ -504,7 +592,7 @@ def build_crews(profile: TenantProfile, threshold: int = 5) -> pd.DataFrame:
         forced = profile.forced.get(site.key, {})
         small = profile.small_crews.get(site.key, 0)
         for i in range(site.crews):
-            name = crew_name(i)
+            name = crew_name(i, profile.group_prefix)
             pattern = forced.get(name.split()[-1], assigned[i])
             size = int(rng.integers(site.size[0], site.size[1] + 1))
             # the last crews of a site are the small ones, so the forced cases keep their size
@@ -531,7 +619,7 @@ def build_crews(profile: TenantProfile, threshold: int = 5) -> pd.DataFrame:
         start = pd.Timestamp(profile.season_start)
         crews["joined"] = [start + pd.Timedelta(days=int(d)) for d in jr.integers(0, profile.join_spread_days + 1, len(crews))]
         for site_key, letter, when in profile.late_joiners:
-            crews.loc[crews["crew_id"] == f"{site_key}:Crew {letter}", "joined"] = pd.Timestamp(when)
+            crews.loc[crews["crew_id"] == f"{site_key}:{profile.group_prefix} {letter}", "joined"] = pd.Timestamp(when)
     return crews
 
 
@@ -544,6 +632,8 @@ class Scenario:
     wave_relief: float = 0.0                               # share of the illness wave removed
     impairment_scale: dict = field(default_factory=dict)   # crew_id -> multiplier
     early_start: dict = field(default_factory=dict)        # crew_id -> list of ISO dates on the early window
+    fatigue_shift: dict = field(default_factory=dict)      # crew_id -> fatigue points added (negative: removed)
+    monday_absence_scale: dict = field(default_factory=dict)  # crew_id -> multiplier on Monday absence
     heat_scale: dict = field(default_factory=dict)         # crew_id -> multiplier on heat loss (breaks, shade)
     acclimatization_staged: list = field(default_factory=list)  # crews whose first days are staged up
 
@@ -551,6 +641,13 @@ class Scenario:
         if self.start is None:
             return np.zeros(len(days), dtype=bool)
         return np.asarray(days >= pd.Timestamp(self.start))
+
+
+def _monday_scale(sc, ids, active, n_c, n_d) -> np.ndarray:
+    out = np.ones((n_c, n_d))
+    for crew_id, k in sc.monday_absence_scale.items():
+        out[int(np.flatnonzero(ids == crew_id)[0]), active] = k
+    return out
 
 
 def _is_holiday(d, holidays=None) -> bool:
@@ -604,9 +701,16 @@ def _impairment(profile: TenantProfile, crews: pd.DataFrame, days: pd.DatetimeIn
     month_drift = {m: month_rng[m].normal(0, 0.12, len(crews)) for m in uniq}
     responses = {m: month_rng[m].binomial(crews["size"].to_numpy(), profile.pulse_response_rate) for m in uniq}
     out = np.empty((len(crews), len(days)))
+    site_codes = pd.factorize(crews["site"])[0]
     for j, m in enumerate(months):
         v = crew_level * (1 + month_drift[m])
-        out[:, j] = np.where(responses[m] >= 5, np.clip(v, 0, 0.2), np.nan)
+        if profile.pulse_level == "site":
+            # one result per site, from all its answers, applied to its groups
+            n = np.bincount(site_codes, responses[m])
+            w = np.bincount(site_codes, v * responses[m]) / np.maximum(n, 1)
+            out[:, j] = np.where(n[site_codes] >= 5, np.clip(w[site_codes], 0, 0.2), np.nan)
+        else:
+            out[:, j] = np.where(responses[m] >= 5, np.clip(v, 0, 0.2), np.nan)
     sizes = crews["size"].to_numpy()
     response_rate = {str(m): round(float(responses[m].sum() / sizes.sum()), 3) for m in uniq}
     return out, response_rate
@@ -660,6 +764,19 @@ def simulate(
         impairment_after[np.ix_(rows, after)] *= a.impairment_scale
         heat_after[np.ix_(rows, after)] *= a.heat_scale
 
+    # Holidays by crew: a site may keep its own (a US depot in a South
+    # African tenant), and the return after one raises absence there only.
+    hol_c = np.repeat(holiday[None, :], n_c, axis=0)
+    ret_c = np.repeat(returning[None, :], n_c, axis=0)
+    for i, c in enumerate(crews.itertuples()):
+        own = sites[c.site].holidays
+        if own is not None:
+            hol_c[i] = [_is_holiday(d, own) for d in days]
+            ret_c[i] = _returns(days, own)
+    duty_min = np.full((n_c, n_d), np.nan)
+    duty_points = np.zeros((n_c, n_d))
+    monday = np.ones((n_c, n_d))
+
     for i, c in enumerate(crews.itertuples()):
         keys = base_keys[i].copy()
         if c.crew_id in sc.pattern_swap:
@@ -671,13 +788,17 @@ def simulate(
             r = p.run_length(day_index, weekday, c.offset)
             # weekday-bound day rosters do not work public holidays
             if p.weekday_bound:
-                o = o & ~holiday
+                o = o & ~hol_c[i]
             on[i, mask] = o[mask]
             run[i, mask] = r[mask]
             short_rest[i, mask] = p.short_rests_28d
             notice[i, mask] = p.short_notice_28d
             split[i, mask] = p.split_28d
-            late[i, mask] = 0.85 if p.night else 0.10
+            late[i, mask] = p.late if p.late is not None else (0.85 if p.night else 0.10)
+            if p.duty_hours:
+                duty_min[i, mask] = p.duty_hours * 60
+                duty_points[i, mask] = max(0.0, p.duty_hours - 10) * HOUR_POINTS
+            monday[i, mask] = p.monday_extra
 
     dept = crews["department"].map(lambda d: rates[d]).tolist()
     base_rate = np.array([d["absence_rate"] for d in dept])[:, None]
@@ -691,7 +812,13 @@ def simulate(
     # draw: it is part of the measured score, not of the uncertainty.
     daily = np.random.default_rng([profile.seed, 5]).normal(0, DAILY_FATIGUE_SD, (n_c, n_d))
     # a crew's fatigue sits at its department's mean, moved by its roster
-    fatigue = np.clip(dept_fatigue + roster_points + run_points + daily + fatigue_before, 0, 100)
+    # Untreated sleep apnoea among drivers never screened adds fatigue across a group.
+    osa = np.array([sites[k].unscreened for k in crews["site"]])[:, None] * OSA_POINTS
+    shift_pts = np.zeros((n_c, n_d))
+    for crew_id, pts in sc.fatigue_shift.items():
+        shift_pts[int(np.flatnonzero(ids == crew_id)[0]), active] += pts
+    fatigue = np.clip(dept_fatigue + roster_points + run_points + daily + fatigue_before + duty_points + osa + shift_pts,
+                      0, 100)
 
     # A crew is rostered only from the day it joined the season.
     joined = pd.to_datetime(crews["joined"]) if "joined" in crews else pd.Series(pd.NaT, index=crews.index)
@@ -703,6 +830,8 @@ def simulate(
             days_in[i] = d
 
     shift = np.repeat(np.array([sites[s].shift_minutes for s in crews["site"]], dtype=float)[:, None], n_d, axis=1)
+    # a driving duty's length is its shift
+    shift = np.where(np.isnan(duty_min), shift, duty_min)
     heat_excess = np.zeros((n_c, n_d))
     heat_sens = np.ones((n_c, n_d))
     wbgt_max = np.full((n_c, n_d), np.nan)
@@ -744,7 +873,7 @@ def simulate(
 
     size = crews["size"].to_numpy()[:, None].astype(float)
     scheduled = np.where(on, size, 0.0)
-    scheduled = np.where(on & holiday[None, :] & ~night, np.round(size * HOLIDAY_ROSTER), scheduled)
+    scheduled = np.where(on & hol_c & ~night, np.round(size * HOLIDAY_ROSTER), scheduled)
 
     wave = _wave_factor(profile, crews, days, as_of)
     if sc.wave_relief:
@@ -752,7 +881,8 @@ def simulate(
     p_abs = (
         base_rate
         * DOW_ABSENCE[weekday][None, :]
-        * np.where(returning, RETURN_FACTOR, 1.0)[None, :]
+        * np.where(ret_c, RETURN_FACTOR, 1.0)
+        * np.where(weekday[None, :] == 0, monday * _monday_scale(sc, ids, active, n_c, n_d), 1.0)
         * (1 + ABSENCE_PER_FATIGUE_POINT * (fatigue - dept_fatigue))
         * wave
         * absence_after
